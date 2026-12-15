@@ -4,9 +4,9 @@
 
 **Audience** Head of retail, regional managers, BI lead, data owner.
 
-**Status** Designed, not running; mockup at https://claude.ai/artifact/UMiFu3zYcJVa7knxWPGNjv . Baseline values are real (2010–2021 analysis); targets are proposals to be agreed.
+**Status** Designed, not running. Baseline values are real (2010–2021 analysis); targets are proposals to be agreed.
 
-## 1. What the mockup shows
+## 1. Proposed report pages
 
 | Page | Content |
 |---|---|

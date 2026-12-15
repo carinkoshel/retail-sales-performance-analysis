@@ -80,7 +80,3 @@ python tests/make_demo_data.py --out /tmp/demo_data && python run_sqlite.py --da
 - **Prices:** "current prices" means the amounts as recorded, which are assumed (not confirmed) to be in current prices; *real* means in 2010 prices, deflated with the average annual consumer price inflation of the Czech Statistical Office (ČSÚ, https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38-); values, method and cross-check in `5_Reference/CPI_Source_and_Method.md`.
 - **Names:** Czech source names are mapped to English model names in `4_BI_Model/Data_Catalogue.xlsx`, sheet Data Dictionary.
 - **Claims:** differences between groups are associations; a result is called an effect only after a controlled test.
-
-## Online versions
-
-The interactive dashboard (https://claude.ai/artifact/JQbeNXWot9aoVHxjTLDJA9), the presentation of 15 slides (https://claude.ai/artifact/CnA2WnQubDCSVr82Y1ma1g), the report (https://claude.ai/artifact/Ukk2gX3thdYeWFzgo4ibh1), the Czech summary (https://claude.ai/artifact/TvinvZuBteCDvhGXfpfe3C) and the KPI monitoring mockup (https://claude.ai/artifact/UMiFu3zYcJVa7knxWPGNjv) are also available online.
