@@ -1,0 +1,7 @@
+UserPrincipalName,AccessLevel,Region,StoreID,Note
+executive.one@example.com,Executive,,,Example user: whole chain
+manager.south@example.com,Region,Jihočeský,,Example user: one region
+manager.tworegions@example.com,Region,Jihočeský,,Example user: two regions (row 1 of 2)
+manager.tworegions@example.com,Region,Plzeňský,,Example user: two regions (row 2 of 2)
+store.as1@example.com,Store,,1,Example user: one store (ZDA Aš 1)
+store.as1@example.com,Store,,22,Example user: a second store (ZDA Cheb 1)

@@ -1,0 +1,9 @@
+# Core pipeline and analytics (versions the project was run with in brackets)
+pandas>=2.0        # 3.0.5
+numpy>=1.26        # 2.5.3
+openpyxl>=3.1      # 3.1.5  (workbooks)
+# Only for python/geo_region_check.py (spatial join to the official region boundaries)
+pyshp>=2.3         # 3.1.14
+shapely>=2.0       # 2.2.0
+pyproj>=3.6        # 3.8.0
+# run_sqlite.py uses the sqlite3 module of the standard library; no installation needed

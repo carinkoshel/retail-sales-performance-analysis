@@ -1,0 +1,45 @@
+name: CI Validation
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip -r 2_Analysis/requirements.txt ruff
+      - name: Lint and format check
+        working-directory: 2_Analysis
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Run unit, static and generated-data tests
+        # Lines marked [SKIPPED] need the original source files, which are not in the repository (personal data).
+        working-directory: 2_Analysis
+        run: |
+          python tests/test_date_validation.py
+          python tests/test_integrity_and_joins.py
+          python tests/test_period_and_flag.py
+          python tests/test_reference_and_cpi.py
+          python tests/test_rls_logic.py
+      - name: Generated test data is deterministic
+        working-directory: 2_Analysis
+        run: |
+          python tests/make_demo_data.py --out "${{ runner.temp }}/demo_a"
+          python tests/make_demo_data.py --out "${{ runner.temp }}/demo_b"
+          diff -r "${{ runner.temp }}/demo_a" "${{ runner.temp }}/demo_b"
+      - name: Run full SQL + Python pipeline on zero-PII demo data
+        working-directory: 2_Analysis
+        run: |
+          python tests/make_demo_data.py --out "${{ runner.temp }}/demo_source"
+          python run_sqlite.py --data "${{ runner.temp }}/demo_source" --db "${{ runner.temp }}/demo.db" --quiet
+          python run_sqlite.py --data "${{ runner.temp }}/demo_source" --db "${{ runner.temp }}/demo.db" --quiet  # second run on the same database must also succeed
+          python python/uncertainty_check.py --db "${{ runner.temp }}/demo.db"
+          python python/analytics.py --data "${{ runner.temp }}/demo_source"

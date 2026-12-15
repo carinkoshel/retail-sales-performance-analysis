@@ -1,0 +1,41 @@
+# Data notes
+
+**Purpose** Describe the source data, its formats and its limits.
+**Audience** Anyone who loads or reuses the data.
+**Status** Complete.
+
+## 1. Source files
+
+| File | Rows | Delimiter | Encoding | Content |
+|---|---|---|---|---|
+| `Uctenka.csv` | 787,422 | `;` | UTF-8 with BOM | One row per transaction |
+| `zamestnanec.csv` | 1,730 | `;` | Windows-1250 | Employees |
+| `zakaznik.csv` | 18,283 | `,` | Windows-1250 | Customers |
+| `Adresa.csv` | 21,032 | `;` | Windows-1250 | Addresses with coordinates |
+| `Prodejna.csv` | 175 | `,` | Windows-1250 | Stores |
+| `Sklad.csv` | 180 | `,` | Windows-1250 | Warehouses |
+| `SkladProdejna.csv` | 458 | `,` | UTF-8 with BOM | Warehouse–store link |
+| `ObecKraj.csv` | 1,291 | `,` | Windows-1250 | Town, district, region |
+| `dates.csv` | 3 | none | UTF-8 with BOM | Only 1–3 January 2022; not used |
+
+Formats: decimal comma, dates as text `dd.mm.yyyy`, Czech characters. A default import misreads half of the amounts; use explicit delimiter, encoding and the Czech locale (see `4_BI_Model/Power_Query_Import.m` and `2_Analysis/run_sqlite.py`).
+
+## 1a. Reference data added to the project
+
+`CPI_Czechia_2010_2021.csv` holds the average annual consumer price inflation of the Czech Republic and the cumulative CPI (2010 = 100; 2021: 124.7). It is **not** part of the source data: the amounts in `Uctenka.csv` are assumed to be in current prices (working assumption, clarification question 1) and the file contains no CPI.
+
+- **Source:** Czech Statistical Office (ČSÚ), *Průměrná roční míra inflace v ČR v roce 2021 byla 3,8 %* (updated 12 January 2022), https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38- ; cross-checked with OECD (via FRED CPALTT01CZA657N). Accessed 14 November 2026.
+- **Method, justification, cross-check and limits:** `CPI_Source_and_Method.md`.
+
+`Region_Corrections.csv` lists nine stores whose region from the town-name lookup contradicted their coordinates (identified in the geodata check, `3_Data_Quality/appendix/Geodata_Check.md`); the SQL view `ref_region_override` and the Power Query step apply it. `Address_Region_Polygon_Check.csv` lists the 858 addresses (21,000 tested) whose lookup region differs from the region of the official boundaries; the model uses the boundary region for these addresses (G7 in the geodata check; it holds address IDs and town names only).
+
+## 2. Why the raw files are not in this folder
+
+`zakaznik.csv` and `zamestnanec.csv` contain names, e-mail addresses and birth dates. They were therefore not copied here; the scripts read them from a local `5_Reference/Source_Data/` folder that each user fills from the original source. The model itself contains no direct identifiers.
+
+## 3. Limits of the data
+
+- `Uctenka.csv` holds 787,422 rows. Four rows dated 2023–2024 are anomalous and excluded from the model, which keeps 787,418 transactions. The continuous data runs from 1 January 2010 to 9 October 2022; September 2022 is the last complete month and October 2022 is partial. Comparisons use the full years 2010–2021.
+- The extract is closed, so findings describe the data provided and not the current business.
+- No product, cost or margin data exists. Amounts are assumed to be in current prices and in CZK; neither is confirmed; the real-terms view uses the CZSO consumer CPI.
+- The data dictionary (every model column with its Czech source name, description and sensitivity) is in `4_BI_Model/Data_Catalogue.xlsx`, sheet Data Dictionary.

@@ -1,0 +1,7 @@
+line-length = 88
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "B", "UP"]
+# Long SQL strings and compact numeric helpers are kept readable on one line
+ignore = ["E501", "E731", "B905", "UP031"]

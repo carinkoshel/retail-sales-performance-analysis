@@ -1,0 +1,13 @@
+year,inflation_pct_czso,inflation_pct_oecd_unrounded,cpi_2010_100,source
+2010,0,,100.0,Base year (2010 = 100)
+2011,1.9,1.9172,101.9,"CZSO Statistical Yearbook of the Czech Republic 2023, chapter Prices (inflation rate); cross-check OECD MEI via FRED CPALTT01CZA657N"
+2012,3.3,3.2876,105.26,"CZSO Statistical Yearbook of the Czech Republic 2023, chapter Prices (inflation rate); cross-check OECD MEI via FRED CPALTT01CZA657N"
+2013,1.4,1.4383,106.74,"CZSO Statistical Yearbook of the Czech Republic 2023, chapter Prices (inflation rate); cross-check OECD MEI via FRED CPALTT01CZA657N"
+2014,0.4,0.344,107.16,"CZSO Statistical Yearbook of the Czech Republic 2023, chapter Prices (inflation rate); cross-check OECD MEI via FRED CPALTT01CZA657N"
+2015,0.3,0.3094,107.48,"CZSO Statistical Yearbook of the Czech Republic 2023, chapter Prices (inflation rate); cross-check OECD MEI via FRED CPALTT01CZA657N"
+2016,0.7,0.6835,108.24,"CZSO Statistical Yearbook of the Czech Republic 2023, chapter Prices (inflation rate); cross-check OECD MEI via FRED CPALTT01CZA657N"
+2017,2.5,2.4505,110.94,"CZSO Statistical Yearbook of the Czech Republic 2023, chapter Prices (inflation rate); cross-check OECD MEI via FRED CPALTT01CZA657N"
+2018,2.1,2.1495,113.27,"CZSO Statistical Yearbook of the Czech Republic 2023, chapter Prices (inflation rate); cross-check OECD MEI via FRED CPALTT01CZA657N"
+2019,2.8,2.8479,116.44,"CZSO Statistical Yearbook of the Czech Republic 2023, chapter Prices (inflation rate); cross-check OECD MEI via FRED CPALTT01CZA657N"
+2020,3.2,3.1613,120.17,"CZSO Statistical Yearbook of the Czech Republic 2023, chapter Prices (inflation rate); cross-check OECD MEI via FRED CPALTT01CZA657N"
+2021,3.8,3.8398,124.74,"CZSO Statistical Yearbook of the Czech Republic 2023, chapter Prices (inflation rate); cross-check OECD MEI via FRED CPALTT01CZA657N"

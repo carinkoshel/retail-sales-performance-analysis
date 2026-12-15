@@ -1,0 +1,10 @@
+store_id,store_name,town,latitude,longitude,region_in_lookup,region_corrected,km_from_town_centre,identified
+70,ZDA Mikulov 1,Mikulov,48.800142,16.63143,Ústecký kraj,Jihomoravský kraj,0.8,named in the draft
+51,ZDA Kladno 1,Kladno,50.129602,14.113281,Pardubický kraj,Středočeský kraj,2.1,named in the draft
+52,ZDA Kladno 2,Kladno,50.146884,14.105276,Pardubický kraj,Středočeský kraj,0.2,named in the draft
+140,ZDA Sušice 1,Sušice,49.240317,13.521617,Zlínský kraj,Plzeňský kraj,1.0,named in the draft
+59,ZDA Kyjov 1,Kyjov,49.007013,17.124058,Kraj Vysočina,Jihomoravský kraj,0.4,named in the draft
+71,ZDA Mohelnice 1,Mohelnice,49.775226,16.930161,Plzeňský kraj,Olomoucký kraj,0.8,named in the draft
+18,ZDA Broumov 1,Broumov,50.588566,16.329981,Plzeňský kraj,Královéhradecký kraj,0.3,found in this check
+130,ZDA Rudná 1,Rudná,50.035271,14.230492,Pardubický kraj,Středočeský kraj,0.4,found in this check
+36,ZDA Hlinsko 1,Hlinsko,49.764209,15.914108,Olomoucký kraj,Pardubický kraj,0.6,found in this check
