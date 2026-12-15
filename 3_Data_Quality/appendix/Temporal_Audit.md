@@ -1,7 +1,9 @@
 # Date validation and temporal integrity audit
 
 **Purpose** Check that every date is a real calendar date, and that the dates agree with each other and with business logic.
+
 **Audience** BI lead, data owner, reviewers.
+
 **Status** Controls and audit checks run on the extract (`2_Analysis/sql/05_Date_and_Temporal_Checks.sql`); the control logic is covered by a test (`2_Analysis/tests/test_date_validation.py`).
 
 ## 1. The gap that was found

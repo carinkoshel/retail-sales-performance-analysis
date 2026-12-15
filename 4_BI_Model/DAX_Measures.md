@@ -1,7 +1,9 @@
 # DAX measures
 
 **Purpose** One definition for every KPI, ready to paste into the model.
+
 **Audience** BI developers; business readers can use the business question column.
+
 **Status** Written for the rebuilt model; each measure has an expected value (section 4) to confirm after loading.
 
 ## 1. Conventions

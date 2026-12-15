@@ -1,7 +1,9 @@
 # BI model and Power BI specification
 
 **Purpose** Specify the proposed Power BI monitoring report: model, import code, measures, security and the steps to build it.
+
 **Audience** BI developers.
+
 **Status** The analysis dashboard (`../1_Results/Dashboard_Interactive_Demo.html`) is a demonstration of a one-time analysis and stays HTML. The recurring KPI monitoring dashboard is proposed for Power BI, because it is refreshed repeatedly (`KPI_Monitoring_Guide.md`); the build guide, import code and DAX below specify it, and its numbers have to match the expected values in `DAX_Measures.md`.
 
 ## 1. Files

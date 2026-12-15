@@ -1,7 +1,9 @@
 # AI-augmented workflow and cross-validation
 
 **Purpose** Describe how this human-directed, AI-assisted analytical project was produced, which controls kept the output reliable, which results were reproduced with more than one method, and what is still unverified.
+
 **Audience** Reviewers and anyone maintaining the project.
+
 **Status** Updated after the remediation pass of version 36 (section 5, last rows). Validation labels are defined in section 3.
 
 ## 1. Roles

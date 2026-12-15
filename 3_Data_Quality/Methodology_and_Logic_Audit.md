@@ -1,7 +1,9 @@
 # Methodological and business-logic audit, acceptance and lessons learned
 
 **Scope** All analytical steps from the source files to the recommendations, and the project against the full analytics lifecycle.
+
 **Method** Every statement below was recomputed on the SQLite database built by `2_Analysis/run_sqlite.py` from the source files (174 operating stores, 2010–2021). Intervals are 95% store-level bootstrap intervals (5,000 resamples of stores); they describe variation between stores, with stores treated as exchangeable and years and price basis fixed, and are descriptive, not causal.
+
 **Status of the findings** Section 4 gives the status of F1–F8 after the fixes; section 3 covers the lifecycle; sections 5–6 give the acceptance criteria and lessons learned.
 
 ## 1. What holds

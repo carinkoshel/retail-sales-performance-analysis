@@ -1,8 +1,11 @@
 # Retail Sales Performance Analysis
 
 **Question** Why did the chain's revenue decline, and which stores should management investigate first?
+
 **Audience** Head of retail and BI lead (decision: which stores to review and how to plan staffing); analysts and reviewers for the method.
+
 **Tools** SQL (SQLite), Python (pandas, NumPy, Shapely), Power Query M and DAX (specified), Excel, HTML/JavaScript (demonstration dashboard).
+
 **How it was made** A human-directed, AI-assisted analytical project: the analyst set the question, scope, definitions and conclusions; Claude (Anthropic) implemented most of the code and documents under that direction. Roles and controls: `3_Data_Quality/AI_Augmented_Workflow_and_Validation.md`.
 
 ## The answer

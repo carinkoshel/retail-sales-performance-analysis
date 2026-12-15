@@ -1,7 +1,9 @@
 # Terminology standard
 
 **Purpose** One vocabulary for every document, workbook, query and report in the project.
+
 **Audience** Anyone who writes, reads or extends the project.
+
 **Status** Applied to all files; a term in the left column replaces every term in the right column.
 
 ## 1. Retail and sales terms

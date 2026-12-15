@@ -1,7 +1,9 @@
 # Row-level security: design and test plan
 
 **Purpose** Define who may see which stores and customers in the proposed Power BI monitoring report, how the rules are built, and how they must be tested.
+
 **Audience** BI administrators and developers.
+
 **Status** **Designed, not implemented in Power BI, not tested in Power BI Service.** No `.pbix` exists. The access rule itself (which stores, customers and transactions a given `UserAccess` grant should reveal) was re-implemented in Python and run on the original source data and on generated test data (`2_Analysis/tests/test_rls_logic.py`); that checks the logic of the design, not Power BI's enforcement of it. In Power BI, tests T1–T12 below are **Not yet verified**.
 
 ## 1. Requirement

@@ -1,7 +1,9 @@
 # Code
 
 **Purpose** Make every number in the project reproducible from the source files.
+
 **Audience** Analysts and BI developers.
+
 **Status** All scripts were run on the nine source files; the SQL reproduced the 32 quality rules and the headline figures exactly.
 
 ## Contents

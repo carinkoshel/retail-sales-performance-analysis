@@ -1,7 +1,9 @@
 # Data model description
 
 **Purpose** Explain how the nine source tables became one star schema, and why.
+
 **Audience** BI developers and anyone who maintains or extends the model.
+
 **Status** Design completed; the Power BI file has to be reconciled with `2_Analysis/Analysis_Evidence.xlsx` (sheet Reconciliation).
 
 ![Data model: was and is](Data_Model.png)

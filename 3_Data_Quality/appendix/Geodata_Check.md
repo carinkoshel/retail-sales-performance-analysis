@@ -1,7 +1,9 @@
 # Geodata check: coordinates and regions
 
 **Purpose** Test whether the coordinates and the region assigned to each address agree with real geography, and size the effect on quality scores, the map and aggregation.
+
 **Audience** BI lead, data owner, reviewers.
+
 **Status** Stores and customer addresses checked against the official region boundaries (spatial join): the 9 store corrections were confirmed, 858 addresses have a lookup region that differs from the boundary region, and 734 customers (4.0%) live at one of them; the customer regions are corrected in the model from the boundary file. Units and denominators: section 1a.
 
 ## 1. What was tested

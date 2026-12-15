@@ -1,7 +1,9 @@
 # CPI: source, method and justification
 
 **Purpose** Document where the inflation adjustment comes from, why it was applied and how far it can be trusted.
+
 **Audience** Analysts, reviewers and the data owner.
+
 **Status** Source values checked directly on the publisher's page and against an independent series (accessed 14 November 2026).
 
 ## 1. Why the amounts were adjusted

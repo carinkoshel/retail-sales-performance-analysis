@@ -1,7 +1,9 @@
 # Data quality report
 
 **Purpose** State how reliable the data was, what was wrong, what was done and what is still open.
+
 **Audience** Quality and BI leads, and the data owner.
+
 **Status** Completed for the nine source files; two issues rest on working assumptions that a data owner would confirm (see `Data_Owner_Questions.md`).
 
 ## 1. Summary
