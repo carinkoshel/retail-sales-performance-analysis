@@ -60,5 +60,3 @@ ruff check . && ruff format --check .                        # code style (PEP 8
 # No raw CSVs locally? Generate a zero-PII demo dataset and run the full pipeline:
 python tests/make_demo_data.py --out /tmp/demo_data && python run_sqlite.py --data /tmp/demo_data --quiet && python python/analytics.py --data /tmp/demo_data
 ```
-
-
