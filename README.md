@@ -62,4 +62,3 @@ python tests/make_demo_data.py --out /tmp/demo_data && python run_sqlite.py --da
 ```
 
 
-- **Claims:** differences between groups are associations; a result is called an effect only after a controlled test.
