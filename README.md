@@ -61,22 +61,5 @@ ruff check . && ruff format --check .                        # code style (PEP 8
 python tests/make_demo_data.py --out /tmp/demo_data && python run_sqlite.py --data /tmp/demo_data --quiet && python python/analytics.py --data /tmp/demo_data
 ```
 
-## Status
 
-| Component | Status |
-|---|---|
-| Analysis, SQL, documentation, interactive demo | Completed; SQL reproduced the quality rules and headline figures. The HTML dashboard is a prototype for one-time use, not a production report |
-| Power BI monitoring report | Proposed for recurring use; specified in `4_BI_Model` (build guide, import code, DAX). The HTML dashboard demonstrates the one-time analysis |
-| Reconciliation with the Power BI model | Pending, with the Power BI monitoring report (yellow cells in `Analysis_Evidence.xlsx`, sheet Reconciliation) |
-| Row-level security | Designed; access logic tested in Python on the source data (`tests/test_rls_logic.py`); not implemented or tested in Power BI (T1–T12 Pending) |
-| Stakeholder clarification | Modelled: questions, working assumptions and effects documented (`3_Data_Quality/Data_Owner_Questions.md`); no answers exist |
-| Data quality | Index 94.8% over 32 rules; 38 issues logged (24 resolved, 6 mitigated, 3 accepted, 5 open); regions set from coordinates and the official boundaries; date controls C01–C06 pass |
-
-## Conventions
-
-- **Terms:** one vocabulary throughout (transaction, average transaction value, revenue, CPI, driver, issue, conclusion); the standard and the terms it replaces are in `5_Reference/Terminology.md`.
-- **Voice:** work done is described in the past tense; open items are marked *Pending*.
-- **Numbers:** thousands separated by commas, percentages to one decimal, full years 2010–2021 unless stated; 2022 is partial (continuous data to 9 October 2022, last complete month September 2022).
-- **Prices:** "current prices" means the amounts as recorded, which are assumed (not confirmed) to be in current prices; *real* means in 2010 prices, deflated with the average annual consumer price inflation of the Czech Statistical Office (ČSÚ, https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38-); values, method and cross-check in `5_Reference/CPI_Source_and_Method.md`.
-- **Names:** Czech source names are mapped to English model names in `4_BI_Model/Data_Catalogue.xlsx`, sheet Data Dictionary.
 - **Claims:** differences between groups are associations; a result is called an effect only after a controlled test.
