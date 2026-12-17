@@ -1,12 +1,16 @@
 # Retail Sales Performance Analysis
 
-**Question** Why did the chain's revenue decline, and which stores should management investigate first?
+[![CI](https://github.com/carinkoshel/retail-sales-performance-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/carinkoshel/retail-sales-performance-analysis/actions/workflows/ci.yml)
 
-**Audience** Head of retail and BI lead (decision: which stores to review and how to plan staffing); analysts and reviewers for the method.
+**A 174-store retail chain's revenue fell between 2010 and 2021. This case study traces where the revenue went, tests 13 candidate drivers, and gives management a short, evidence-based list of stores to review first. The data is checked before it is used, every assumption is stated, and every figure can be reproduced from the raw files.**
 
-**Tools** SQL (SQLite), Python (pandas, NumPy, Shapely), Power Query M and DAX (specified), Excel, HTML/JavaScript (demonstration dashboard).
+![Interactive dashboard: revenue and drivers](1_Results/images/dashboard_overview.png)
 
-**How it was made** A human-directed, AI-assisted analytical project: the analyst set the question, scope, definitions and conclusions; Claude (Anthropic) implemented most of the code and documents under that direction. Roles and controls: `3_Data_Quality/AI_Augmented_Workflow_and_Validation.md`.
+**Business question** Why did the chain's revenue decline, and which stores should management investigate first?
+
+**Decision supported** Which stores to review first, and what the staffing plan should be checked against.
+
+**Data** Nine source files from the chain's systems: 787,418 transactions, 174 operating stores, 1,730 employees and 18,283 customers, January 2010 to October 2022.
 
 ## The answer
 
@@ -15,9 +19,31 @@
 - **Stores differed 21×** in revenue per m². **29 of 174** met the review criteria (bottom-quartile revenue per m² and growth at or below the median) and were flagged for review; the flag marks stores to look at, it does not establish operational underperformance. All 29 were below their staffing plan. The plan follows floor area (r = +0.96), not revenue (r = −0.09), so this is an association, not a cause.
 - **13 drivers were tested** (driver tree on page 3 of `1_Results/Business_Case.pdf`): region, store size, seasonality, weekday, opening hours, customer segments and home region were not supported by the data; pricing, discounts, product mix and competition cannot be tested with this data. The +17% average transaction value of identified customers is probably selection bias.
 - **Data quality:** 51 checks, 38 issues logged, index 94.8% over 32 rules; 9 store regions corrected from coordinates. Integrity, period and calendar checks run in CI.
-- **Explore:** [`1_Results/Dashboard_Interactive_Demo.html`](1_Results/Dashboard_Interactive_Demo.html) (English and Czech; the *View as* selector previews row-level security).
+- **Explore:** [`1_Results/Dashboard_Interactive_Demo.html`](1_Results/Dashboard_Interactive_Demo.html) (English and Czech; the *View as* selector previews row-level security). GitHub shows HTML as code: download the file and open it in a browser.
 
 Scope: 174 operating stores in 14 regions. The transactions file holds 787,422 rows; 4 anomalous rows dated 2023–2024 are excluded, leaving 787,418 transactions in the model. Continuous data: 1 January 2010 to 9 October 2022; last complete month: September 2022; comparison period: the full years 2010–2021. Staffing snapshots: 31 December 2021 (period end) and 30 September 2022 (reference date).
+
+## What this project demonstrates
+
+| Capability | Evidence |
+|---|---|
+| Business framing | One question, one audience, one decision; findings stated as associations, not causes (`1_Results/Business_Case.pdf`) |
+| Data quality | 51 checks, 32 scored rules, 38 logged issues with a treatment each; store regions corrected from coordinates and official boundaries (`3_Data_Quality`) |
+| SQL | Staging, star schema, integrity and join gates, analytical queries, run end to end from the raw files (`2_Analysis/sql`) |
+| Analytical method | Price adjustment with official CPI, exact decomposition of the decline, 13 hypotheses tested, descriptive uncertainty intervals (`2_Analysis/Analysis_Evidence.xlsx`) |
+| BI design | Star-schema model, DAX measures, Power Query import, row-level security design, KPI monitoring plan (`4_BI_Model`) |
+| Reproducibility | One command rebuilds the database; automated tests and lint run in CI on generated data |
+| Communication | Business case PDF, bilingual interactive dashboard (English and Czech), Czech executive summary (`1_Results`) |
+
+## Limits
+
+- **Power BI:** the recurring monitoring report is proposed and specified (model, DAX, Power Query, security), not built.
+- **Row-level security:** designed; its access logic is tested in Python, not in Power BI.
+- **Real terms:** the −27.5% holds only if the recorded amounts are in current prices, which the data does not confirm.
+
+## How it was made
+
+A human-directed, AI-assisted analytical project: the analyst set the question, scope, definitions and conclusions; Claude (Anthropic) implemented most of the code and documents under that direction. Roles and controls: `3_Data_Quality/AI_Augmented_Workflow_and_Validation.md`.
 
 ## What is in this folder
 
@@ -25,7 +51,7 @@ Each folder answers one question.
 
 | Folder | Question | Contents |
 |---|---|---|
-| `1_Results` | What was found? | `Business_Case.pdf` (start here), `Dashboard_Interactive_Demo.html` (English and Czech), `Executive_Summary_CS.md` |
+| `1_Results` | What was found? | `Business_Case.pdf` (start here), `Dashboard_Interactive_Demo.html` (English and Czech), `Executive_Summary_CS.md`, `images/` (dashboard screenshot) |
 | `2_Analysis` | How was it computed? | `Analysis_Evidence.xlsx` (calculations, hypotheses, uncertainty), five SQL scripts, Python, tests, `run_sqlite.py` |
 | `3_Data_Quality` | Can the numbers be trusted? | `Data_Quality_Report.md` (start here), quality tracker, method audit, clarification questions, AI-augmented workflow and validation, `appendix/` (geodata, temporal audit) |
 | `4_BI_Model` | How is it built and run? | Data model, lineage, DAX, Power Query, security, data catalogue, KPI monitoring and roadmap; `README.md` is the build guide |
