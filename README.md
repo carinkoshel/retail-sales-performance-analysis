@@ -18,10 +18,31 @@
 - **If the amounts are in current prices**, revenue fell **27.5% in 2010 prices** (consumer prices +24.7%, ČSÚ): about a third from fewer transactions, two thirds from a real average transaction value that fell 19.9%. The price basis is a working assumption, not confirmed; if the amounts are already in constant prices, only the −9.6% applies. Both readings: `5_Reference/CPI_Source_and_Method.md`.
 - **Stores differed 21×** in revenue per m². **29 of 174** met the review criteria (bottom-quartile revenue per m² and growth at or below the median) and were flagged for review; the flag marks stores to look at, it does not establish operational underperformance. All 29 were below their staffing plan. The plan follows floor area (r = +0.96), not revenue (r = −0.09), so this is an association, not a cause.
 - **13 drivers were tested** (driver tree on page 3 of `1_Results/Business_Case.pdf`): region, store size, seasonality, weekday, opening hours, customer segments and home region were not supported by the data; pricing, discounts, product mix and competition cannot be tested with this data. The +17% average transaction value of identified customers is probably selection bias.
-- **Data quality:** 51 checks, 38 issues logged, index 94.8% over 32 rules; 9 store regions corrected from coordinates. Integrity, period and calendar checks run in CI.
+- **Data quality:** checked before any analysis; see below.
 - **Explore:** [`1_Results/Dashboard_Interactive_Demo.html`](1_Results/Dashboard_Interactive_Demo.html) (English and Czech; the *View as* selector previews row-level security). GitHub shows HTML as code: download the file and open it in a browser.
 
 Scope: 174 operating stores in 14 regions. The transactions file holds 787,422 rows; 4 anomalous rows dated 2023–2024 are excluded, leaving 787,418 transactions in the model. Continuous data: 1 January 2010 to 9 October 2022; last complete month: September 2022; comparison period: the full years 2010–2021. Staffing snapshots: 31 December 2021 (period end) and 30 September 2022 (reference date).
+
+## Data checked before it was trusted
+
+Nothing was analysed before it was checked.
+
+- **51 validation checks, 32 scored rules, 7 quality dimensions:** data quality index 94.8%.
+- **38 issues logged,** each with evidence, impact and a treatment: 24 resolved, 6 mitigated, 3 accepted, 5 open.
+- **18 pass/fail controls** for integrity, join preservation and calendar validity run on every build; all at zero violations.
+- **21,000 addresses matched to official region boundaries:** 9 stores had been placed in a town of the same name in another region.
+
+Five problems that would have changed a headline if missed:
+
+| Problem found | Effect if ignored |
+|---|---|
+| Decimal comma in 49.9% of amounts | Revenue misread on import |
+| 4 transactions dated 2023–2024 | A false trend at the end of the series |
+| 198 former employees still in the staff table | Headcount inflated by 13% |
+| 50.9% of transactions dated before the employee's hire date | Revenue per employee unusable, so the analysis stays at store level |
+| Region taken from a town-name lookup | 9 stores and 5.3% of revenue in the wrong region; regional growth off by up to 6.6 points |
+
+Details: `3_Data_Quality/Data_Quality_Report.md`.
 
 ## What this project demonstrates
 
