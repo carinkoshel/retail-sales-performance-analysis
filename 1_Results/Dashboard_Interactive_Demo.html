@@ -569,10 +569,12 @@ function quadrantSvg(l,defl,q25,medG){
     if(on&&p.an)s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7.5" fill="none" stroke="var(--ink)" stroke-dasharray="2 2"/>`;
   });
   if(l.length>20){
-    [{id:11,dx:8,dy:-4,lbl:'Brno 4'},{id:151,dx:8,dy:10,lbl:'Uherský Brod 1'},{id:131,dx:8,dy:3,lbl:'Rumburk 1'}].forEach(c=>{
+    // Labelled stores: Rumburk 1 above its dot and Brno 4 below its own, so the two labels (4 growth points apart) never meet;
+    // a panel-coloured outline keeps each label readable where it crosses other dots.
+    [{id:11,dx:9,dy:14,lbl:'Brno 4'},{id:151,dx:9,dy:12,lbl:'Uherský Brod 1'},{id:131,dx:9,dy:-8,lbl:'Rumburk 1'}].forEach(c=>{
       const p=S.find(x=>x.id===c.id);if(!p||!ids.has(p.id))return;
       const px=X(p.rpmNom/defl),py=Y((st.real?p.gReal:p.gNom)*100);
-      s+=`<text x="${(px+c.dx).toFixed(1)}" y="${(py+c.dy).toFixed(1)}" style="fill:var(--accx);font-size:10px;font-weight:700">${c.lbl}</text>`;
+      s+=`<text x="${(px+c.dx).toFixed(1)}" y="${(py+c.dy).toFixed(1)}" style="fill:var(--accx);font-size:10px;font-weight:700;paint-order:stroke;stroke:var(--pn);stroke-width:3px;stroke-linejoin:round">${c.lbl}</text>`;
     });
   }
   s+=`<text class="mt" x="${(x0+x1)/2}" y="${H-6}" text-anchor="middle">${t('ax_rpm')} (${st.real?(lang==='cs'?'ceny 2010':'2010 prices'):(lang==='cs'?'běžné ceny':'current prices')})</text>`;
