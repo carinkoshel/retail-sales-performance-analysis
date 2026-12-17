@@ -193,7 +193,7 @@ report(
     f"{rounded:.4f}",
 )
 a_rates = re.search(
-    r"infl = \[([^\]]+)\]", open(ANALYTICS, encoding="utf-8").read()
+    r"ANNUAL_INFLATION_PCT = \[([^\]]+)\]", open(ANALYTICS, encoding="utf-8").read()
 ).group(1)
 a_rates = [float(x) for x in a_rates.split(",")]
 report(
