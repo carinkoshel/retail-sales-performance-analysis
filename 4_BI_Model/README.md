@@ -37,7 +37,7 @@
 | 2 Store map | Which stores perform worst? | Map of stores coloured by growth; table of flagged stores; store detail through drill-through | `Revenue per m2`, `Revenue Growth 2010-2021`, `Flagged Stores`, `Dim_Store[ReviewFlag]` |
 | 3 Customers | What is associated with the decline: customers? | Donut of transactions with and without a customer ID; average transaction value by group | `Anonymous Share`, `ATV Uplift` |
 | 4 Regions and staffing | What is associated with it: regions and staffing? | Bars of revenue per store by region; scatter of plan and headcount against revenue; table of largest gaps | `Planned Headcount`, `Active Headcount at Period End`, `Staffing Gap at Period End` |
-| 5 Data trust & roadmap *(HTML demo)* | Can management trust these numbers & what next? | DQI scorecard (94.8% across 32 rules), temporal controls (C01–C06, T01–T14), region fix log, action plan | — (governance & roadmap view) |
+| 5 Data trust & roadmap *(HTML demo)* | Can management trust these numbers & what next? | DQI scorecard (94.8% across 32 rules), temporal controls (C01–C06, T01–T14), region fix log, action plan | None (governance & roadmap view) |
 
 ## 4. Design rules
 

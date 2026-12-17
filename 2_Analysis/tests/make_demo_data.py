@@ -27,7 +27,7 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     rng = random.Random(42)
 
-    # 1. ObecKraj.csv (comma, cp1250) — includes case difference 'Františkovy lázně'
+    # 1. ObecKraj.csv (comma, cp1250): includes case difference 'Františkovy lázně'
     obec_rows = [
         ["Praha", "Hlavní město Praha", "Hlavní město Praha"],
         ["Brno", "Brno-město", "Jihomoravský kraj"],
@@ -49,7 +49,7 @@ def main():
         obec_rows,
     )
 
-    # 2. Adresa.csv (semicolon, cp1250) — comma decimal coordinates inside Czechia
+    # 2. Adresa.csv (semicolon, cp1250): comma decimal coordinates inside Czechia
     towns = [
         ("Praha", "110 00", "50,0755", "14,4378"),
         ("Brno", "602 00", "49,1951", "16,6068"),
@@ -78,7 +78,7 @@ def main():
         addr_rows,
     )
 
-    # 3. Prodejna.csv (comma, cp1250) — 12 operating stores (incl. Store 70 from Region_Corrections.csv) + non-operating Store 175
+    # 3. Prodejna.csv (comma, cp1250): 12 operating stores (incl. Store 70 from Region_Corrections.csv) + non-operating Store 175
     store_specs = [
         (1, "ZDA Demo Praha 1", 220, "7 - 20h", 6, 1),
         (2, "ZDA Demo Brno 1", 310, "7 - 21h", 8, 2),
@@ -113,7 +113,7 @@ def main():
         store_rows,
     )
 
-    # 4. zamestnanec.csv (semicolon, cp1250) — active + leavers, 'pokladni' vs 'pokladní', decimal comma FTE
+    # 4. zamestnanec.csv (semicolon, cp1250): active + leavers, 'pokladni' vs 'pokladní', decimal comma FTE
     emp_rows = []
     store_emp = {}
     eid = 100
@@ -160,7 +160,7 @@ def main():
         emp_rows,
     )
 
-    # 5. zakaznik.csv (comma, cp1250) — demo labels (zero PII)
+    # 5. zakaznik.csv (comma, cp1250): demo labels (zero PII)
     cust_rows = []
     for cid in range(1, 25):
         gender = "žena" if cid % 2 else "muž"
@@ -203,7 +203,7 @@ def main():
         [[str((i % 2) + 1), str(s[0])] for i, s in enumerate(store_specs[:-1])],
     )
 
-    # 7. Uctenka.csv (semicolon, utf-8-sig) — full monthly grid 2010..2021 + Jan..Oct 2022 + 4 post-period 2023 rows
+    # 7. Uctenka.csv (semicolon, utf-8-sig): full monthly grid 2010..2021 + Jan..Oct 2022 + 4 post-period 2023 rows
     tx_rows = []
     tid = 1
     for s_idx, (sid, _, _, _, _, _) in enumerate(store_specs[:-1]):
