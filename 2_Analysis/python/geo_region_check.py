@@ -32,6 +32,19 @@ def region_name(n):
     )
 
 
+def pick_region(hit, names):
+    """Return (region, status) for the polygon indices a point intersects.
+
+    status is "inside" (one polygon), "border" (on a shared border: the alphabetically first region is taken,
+    so the result does not depend on the order of the boundary file) or "outside" (no polygon).
+    """
+    if len(hit) == 0:
+        return None, "outside"
+    if len(hit) == 1:
+        return names[hit[0]], "inside"
+    return sorted(names[i] for i in hit)[0], "border"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
@@ -68,12 +81,18 @@ def main():
     tree = STRtree(geoms)
     to_krovak = Transformer.from_crs(4326, 5514, always_xy=True)
 
+    status_count = {"no coordinates": 0, "inside": 0, "border": 0, "outside": 0}
+
     def locate(lat, lon):
         if pd.isna(lat) or pd.isna(lon):
+            status_count["no coordinates"] += 1
             return None
         x, y = to_krovak.transform(lon, lat)
-        hit = tree.query(Point(x, y), predicate="intersects")
-        return names[hit[0]] if len(hit) else None
+        region, status = pick_region(
+            tree.query(Point(x, y), predicate="intersects"), names
+        )
+        status_count[status] += 1
+        return region
 
     addr = pd.read_sql(
         "SELECT address_id, town, latitude, longitude, region_lookup FROM stg_address",
@@ -85,7 +104,8 @@ def main():
     tested = addr.dropna(subset=["region_polygon"])
     diff = tested[tested.region_lookup != tested.region_polygon]
     print(
-        f"addresses tested: {len(tested):,} (without coordinates: {len(addr) - len(tested)})"
+        f"addresses tested: {len(tested):,} (without coordinates: {status_count['no coordinates']}; "
+        f"outside every region polygon: {status_count['outside']}; on a shared border: {status_count['border']})"
     )
     print(
         f"lookup region differs from the polygon region: {len(diff):,} ({100 * len(diff) / len(tested):.2f}%)"
