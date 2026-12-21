@@ -10,7 +10,7 @@
 
 **Decision supported** Which stores to review first, and what the staffing plan should be checked against.
 
-**Data** Nine source files from the chain's systems: 787,418 transactions, 174 operating stores, 1,730 employees and 18,283 customers, January 2010 to October 2022.
+**Data** Nine source files from the chain's systems: 787,422 source transaction records (787,418 transactions in the model after 4 out-of-period rows were excluded), 174 operating stores, 1,730 employees and 18,283 customers, January 2010 to October 2022.
 
 ## The answer
 
