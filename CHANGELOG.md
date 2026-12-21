@@ -2,8 +2,6 @@
 
 An **Impact** column marks how much each version mattered, so a reader can scan for what counts without reading every row: **High** = a headline figure, conclusion, or data-trust issue changed; **Medium** = methodology strengthened, a gap closed, or a non-headline figure corrected; **Low** = wording, structure, code hygiene, or presentation only.
 
-Versions 1–37 predate publication on GitHub; for version 38 onwards, the commit history gives the dates.
-
 | v | Impact | Change | Effect on the result |
 |---|---|---|---|
 | 1 | High | First analysis: data checks, star schema, store and staffing analysis, dashboard demonstration | Revenue −9.6%, fewer transactions as the driver |
