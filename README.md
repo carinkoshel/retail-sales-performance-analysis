@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/carinkoshel/retail-sales-performance-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/carinkoshel/retail-sales-performance-analysis/actions/workflows/ci.yml)
 
-**A 174-store retail chain's revenue fell between 2010 and 2021. This case study traces where the revenue went, tests 13 candidate drivers, and gives management a short, evidence-based list of stores to review first. The data is checked before it is used, every assumption is stated, and every figure can be reproduced from the raw files.**
+**A 174-store retail chain's revenue fell between 2010 and 2021. This case study traces where the revenue went, tests 13 candidate drivers, and gives management a short, evidence-based list of stores to review first. The data is checked before it is used, every assumption is stated, and every analytical figure is reproducible using the documented pipeline and the original source files (not included in the repository: personal data).**
 
 ![Interactive dashboard: revenue and drivers](1_Results/images/dashboard_overview.png)
 
