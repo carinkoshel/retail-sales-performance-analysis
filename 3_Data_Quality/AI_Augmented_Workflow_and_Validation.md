@@ -78,7 +78,7 @@ The tests print one of these labels on every line, and `[SKIPPED]` where the sou
 | Home-region share 9.6% stale in two documents | Search of every document for the figure | Updated to 9.9% |
 | "Proves" and "causes" wording | Terminology review | Associations only |
 | Inconsistent staffing count; claim that all cross-check years matched | Re-computation | Corrected in the evidence workbook |
-| Supplementary forecast's R² divided by zero on a flat sample | Running `analytics.py` on generated test data | Denominator guarded; R² reported as undefined |
+| Supplementary forecast's R² divided by zero on a flat sample; generated test data then gave a flat forecast with an undefined fit | Running `analytics.py` on generated test data | `trend_forecast()` produces no forecast on degenerate input (flat series, incomplete 2015–2021 window, zero counts, an exact straight line) and states the reason; the five cases are tested in `test_period_and_flag.py`; the output is labelled exploratory, not a business forecast. Figures on the source data unchanged |
 | Pipeline failed when re-run on an existing database (`DROP VIEW` on a table) | Running the pipeline twice | Statement removed; CI runs the pipeline twice |
 | Dashboard opened in the conditional real-terms view; its current-price headline reused the real-terms text | Rendering both price modes | Opens in recorded prices; separate headline |
 | Store map bubbles drawn unsorted | Chart-level review | Sorted largest first |

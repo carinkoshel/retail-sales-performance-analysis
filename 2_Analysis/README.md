@@ -15,11 +15,11 @@
 | `sql/03_Data_Quality_Checks.sql` | The 32 data quality rules (Q1), freshness (Q2), and referential integrity / join-multiplication gates (Q3: `I01–I07`, `J01–J05`) |
 | `sql/04_Analytical_Queries.sql` | Decomposition of the decline (current and 2010 prices), store performance and flags, staffing, regions, customers (`Q7`, `Q7b`), reconciliation |
 | `sql/05_Date_and_Temporal_Checks.sql` | Calendar-validity controls (`C01–C06`) and temporal integrity audit (`T01–T14`) |
-| `python/analytics.py` | Real-terms decomposition, robust outliers, correlations and the supplementary forecast |
+| `python/analytics.py` | Real-terms decomposition, robust outliers, correlations and the supplementary forecast (exploratory, not a business forecast; not produced on degenerate input) |
 | `python/geo_region_check.py` | Spatial join of address and store coordinates to the official region boundaries (needs `pyshp`, `shapely`, `pyproj` and the boundary layer; not part of CI) |
 | `run_sqlite.py` | Loads the CSV files into SQLite and runs all five SQL scripts (`01`–`05`) |
 | `tests/test_date_validation.py` | Unit tests for `C01–C06`, `T03`/`T08` completed-years ages, `T10`/`T10b` grid completeness, and `v_store_staffing` |
-| `tests/test_period_and_flag.py` | Unit tests for `Period Is Complete` bounds and `ReviewFlag` parity with `v_store_performance` |
+| `tests/test_period_and_flag.py` | Unit tests for `Period Is Complete` bounds, `ReviewFlag` parity with `v_store_performance`, and the guard that stops the supplementary forecast on degenerate input |
 | `tests/test_integrity_and_joins.py` | Unit tests for referential integrity gates (`I01–I07`), join row preservation (`J01–J05`), and M/DAX guards |
 | `tests/make_demo_data.py` | Zero-PII demo CSV generator allowing end-to-end execution of `run_sqlite.py` and `analytics.py` in CI or local clones |
 

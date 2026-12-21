@@ -53,6 +53,48 @@ def robust_z(x):
     return (x - m) / ((x - m).abs().median() * 1.4826)
 
 
+def trend_forecast(years, counts, horizon, t80=1.476, first=2015, last=2021):
+    """Supplementary straight-line forecast with an 80% prediction interval, or a reason why none is produced.
+
+    Exploratory only: 7 yearly points, no drivers, no seasonality; the interval assumes the trend simply continues.
+    Degenerate input returns (None, reason) instead of a misleading flat or exact forecast.
+    t80 = 1.476 is the two-sided 80% Student t value for 5 degrees of freedom (7 points - 2 parameters).
+    """
+    x = np.asarray(years, dtype=float)
+    v = np.asarray(counts, dtype=float)
+    expected = list(range(first, last + 1))
+    if sorted(int(y) for y in x) != expected:
+        return (
+            None,
+            f"the window {first}-{last} is not complete (years present: {len(x)} of {len(expected)})",
+        )
+    if not np.all(np.isfinite(v)) or np.any(v <= 0):
+        return None, "missing, zero or negative yearly counts in the window"
+    if np.ptp(v) == 0:
+        return (
+            None,
+            "no year-to-year variance in the window (flat series, typical of generated test data)",
+        )
+    b, a0 = np.polyfit(x, v, 1)
+    resid = v - (a0 + b * x)
+    sd = np.sqrt((resid**2).sum() / (len(x) - 2))
+    if sd <= 1e-9 * np.abs(v).mean():  # zero up to floating-point rounding
+        return (
+            None,
+            "the counts lie exactly on a straight line, so no prediction interval can be estimated",
+        )
+    r2 = 1 - (resid**2).sum() / ((v - v.mean()) ** 2).sum()
+    rows = []
+    for yr in horizon:
+        # standard error of a new observation at year yr (widens further from the fitted years)
+        se = sd * np.sqrt(
+            1 + 1 / len(x) + (yr - x.mean()) ** 2 / ((x - x.mean()) ** 2).sum()
+        )
+        fc = a0 + b * yr
+        rows.append((yr, fc, fc - t80 * se, fc + t80 * se))
+    return {"slope": b, "r2": r2, "rows": rows}, None
+
+
 def main():
     # Command line: --data is the folder with the source CSV files.
     ap = argparse.ArgumentParser()
@@ -219,29 +261,20 @@ def main():
         f"r(plan, area) = {s.plan.corr(s.area):.2f}: the plan follows floor area, so the staffing gap is larger in larger stores"
     )
 
-    # supplementary forecast of transactions: OLS on 2015-2021, 80% prediction interval (t = 1.476, 5 d.f.)
-    # r = transactions per year 2015-2021; b = slope, a0 = intercept of the straight-line trend
+    # supplementary forecast of transactions: exploratory only, not a business forecast
+    # r = transactions per year 2015-2021; trend_forecast() refuses degenerate input instead of printing a flat forecast
     r = u.groupby(u.d.dt.year).size().loc[2015:2021]
-    x, v = r.index.values.astype(float), r.values.astype(float)
-    b, a0 = np.polyfit(x, v, 1)
-    resid = v - (a0 + b * x)
-    sd = np.sqrt((resid**2).sum() / (len(x) - 2))
-    # R2 is undefined when the counts do not change at all (guards against division by zero)
-    total_var = ((v - v.mean()) ** 2).sum()
-    r2_str = (
-        f"{1 - (resid**2).sum() / total_var:.3f}"
-        if total_var > 0
-        else "undefined (no year-to-year variance in the window)"
+    print(
+        "supplementary forecast (exploratory, not a business forecast): straight-line trend on 2015-2021, "
+        "7 yearly points, no drivers; the 80% interval assumes the trend continues"
     )
-    print(f"trend: {b:,.0f} transactions per year, R2 = {r2_str}")
-    for yr in (2022, 2023, 2024):
-        # standard error of a new observation at year yr (widens further from the fitted years)
-        se = sd * np.sqrt(
-            1 + 1 / len(x) + (yr - x.mean()) ** 2 / ((x - x.mean()) ** 2).sum()
-        )
-        print(
-            f"forecast {yr}: {a0 + b * yr:,.0f}  (80% interval {a0 + b * yr - 1.476 * se:,.0f} to {a0 + b * yr + 1.476 * se:,.0f})"
-        )
+    fc, why = trend_forecast(r.index.values, r.values, (2022, 2023, 2024))
+    if fc is None:
+        print(f"forecast not produced: {why}")
+    else:
+        print(f"trend: {fc['slope']:,.0f} transactions per year, R2 = {fc['r2']:.3f}")
+        for yr, mid, lo, hi in fc["rows"]:
+            print(f"forecast {yr}: {mid:,.0f}  (80% interval {lo:,.0f} to {hi:,.0f})")
 
 
 if __name__ == "__main__":

@@ -98,7 +98,7 @@ python run_sqlite.py --data ../5_Reference/Source_Data        # inspection, tran
 python python/analytics.py --data ../5_Reference/Source_Data   # outliers, correlations, supplementary forecast
 python tests/test_date_validation.py                         # calendar controls & completed-years age boundary tests
 python tests/test_integrity_and_joins.py                     # referential integrity & join-multiplication guard tests
-python tests/test_period_and_flag.py                         # period completeness & review flag equivalence tests
+python tests/test_period_and_flag.py                         # period completeness, review flag equivalence, forecast guard
 python tests/test_reference_and_cpi.py                       # Power Query reference paths, CPI base year, SQL = Power Query CPI
 python tests/test_rls_logic.py                               # access file and row-level security logic (not Power BI itself)
 # add --data ../5_Reference/Source_Data to the last four to check the source-data expectations; otherwise generated test data is used

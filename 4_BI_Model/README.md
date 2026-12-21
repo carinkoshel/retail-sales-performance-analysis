@@ -44,7 +44,7 @@
 - Each page title states the finding; the first visual answers the page question.
 - One colour for problems (orange), one for the reference (teal), grey for context; text contrast of at least 4.5:1.
 - A page title uses *transactions*, not *traffic*; differences between groups are described as associations, never as causes.
-- The indicative forecast is supplementary: off by default and never part of a headline.
+- The indicative forecast is supplementary and exploratory, not a business forecast: off by default and never part of a headline.
 
 ## 5. Where the review flag is calculated
 

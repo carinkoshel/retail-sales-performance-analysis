@@ -4,6 +4,8 @@ A. Period completeness (DAX: Period Is Complete = MAX ( Dim_Date[Date] ) <= Last
    MAX ( Dim_Date[IsCompleteMonth] ) = 1 treats a period as complete as soon as one month in it is complete.
 B. Review flag (Power Query: PercentileInc and List.Median over operating stores) must give the same stores as the SQL view
    v_store_performance, which is the reference.
+C. Supplementary forecast guard (analytics.trend_forecast): degenerate input (flat series, missing years, zero counts,
+   an exact straight line) must produce no forecast and a stated reason; a normal declining series must produce one.
 
 Run: python tests/test_period_and_flag.py [--data <folder with the source CSV files>]
 Without --data, part B runs on generated test data (tests/make_demo_data.py, seed 42) and checks that the Power Query rule
@@ -183,6 +185,32 @@ if True:
         )
         + f"; q25 = {q25:.0f}, median growth = {med * 100:.1f}%"
     )
+# C. supplementary forecast guard: degenerate input gives no forecast and a reason
+sys.path.insert(0, os.path.join(here, "..", "python"))
+from analytics import trend_forecast  # noqa: E402
+
+yrs = list(range(2015, 2022))
+cases = [
+    ("flat series", yrs, [216] * 7, False),
+    ("missing year", yrs[:-1], [60000 - 900 * i for i in range(6)], False),
+    ("zero count", yrs, [100, 90, 80, 0, 60, 50, 40], False),
+    ("exact straight line", yrs, [60000 - 900 * i for i in range(7)], False),
+    (
+        "declining with noise",
+        yrs,
+        [61916, 61191, 59084, 58631, 57915, 57100, 56500],
+        True,
+    ),
+]
+for name, x, v, expect_fc in cases:
+    fc, why = trend_forecast(x, v, (2022, 2023, 2024))
+    good = (fc is not None) == expect_fc and (expect_fc or bool(why))
+    ok &= good
+    shown = f"forecast 2022 = {fc['rows'][0][1]:,.0f}" if fc else f"not produced: {why}"
+    print(
+        f"[{'PASS' if good else 'FAIL'}] [Static/code-level validation only] forecast guard, {name}: {shown}"
+    )
+
 if not real:
     print(
         "[SKIPPED] [Not yet verified] expected values of the source data (29 stores, -2.8%): give --data"
