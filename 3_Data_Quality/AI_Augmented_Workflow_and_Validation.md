@@ -10,6 +10,8 @@
 
 The analyst directed the work and owned the decisions, using an AI assistant for the code implementation, documentation drafting and running the checks. Nothing was accepted because the AI produced it: each result needed a test or a second method (section 2).
 
+The code and documents were also audited by a separate AI tool. The analyst checked each of its findings and decided whether to apply it: for example, a median error in `Q15` was corrected, and a filter proposed for `analytics.py` alone was rejected because it would have broken parity with the SQL view and Power Query.
+
 | Area | Analyst | Use of the AI assistant |
 |---|---|---|
 | Problem framing and scope | Set the business question, the fictional case and its limits (no further data except public data; no data owner; the HTML dashboard is a one-time demonstration and the recurring report is proposed for Power BI); widened the staffing-only angle to a driver analysis | Proposed alternatives and questions on request |
@@ -102,4 +104,4 @@ The tests print one of these labels on every line, and `[SKIPPED]` where the sou
 
 ## 7. Limits of the method
 
-AI-drafted code can be consistent and still wrong. Cross-checks catch differences between two methods, not an error that both share (for example a wrong business definition). Definitions were therefore approved by the analyst and are documented in `5_Reference/Terminology.md` and `4_BI_Model/DAX_Measures.md`. A Python re-implementation of M or DAX checks the logic, not the behaviour of Power BI.
+AI-drafted code can be consistent and still wrong. Cross-checks catch differences between two methods, not an error that both share (for example a wrong business definition). Definitions were therefore approved by the analyst and are documented in `5_Reference/Terminology.md` and `4_BI_Model/DAX_Measures.md`. A Python re-implementation of M or DAX checks the logic, not the behaviour of Power BI. An audit by a second AI tool can share the blind spots of the first, so it complements the second-method checks on the data and does not replace them.
