@@ -64,7 +64,7 @@ Details: `3_Data_Quality/Data_Quality_Report.md`.
 
 ## How it was made
 
-A human-directed, AI-assisted analytical project: the analyst set the question, scope, definitions and conclusions; an AI assistant implemented most of the code and documents under that direction. Roles and controls: `3_Data_Quality/AI_Augmented_Workflow_and_Validation.md`.
+Analyst-owned analytical design (business question, scope, KPI definitions, hypothesis testing, association-only wording, and validation standards), accelerated with an AI assistant for drafting code, tests, and documentation under review. Roles and cross-validation controls: `3_Data_Quality/AI_Augmented_Workflow_and_Validation.md`.
 
 ## What is in this folder
 

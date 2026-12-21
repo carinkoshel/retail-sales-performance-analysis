@@ -79,7 +79,9 @@ The headline in every document states −9.6% as recorded and −27.5% as condit
 | Confirmed | Recorded amounts and their totals (787,418 transactions in the model); CPI values published by ČSÚ, cross-checked with OECD |
 | Working assumption | The amounts are in current prices and in CZK (Scenario A) |
 | Conditional result | Real revenue −27.5%, real average transaction value −19.9%, split 31% / 69%: valid only under the working assumption |
-| Open question | Price basis and currency (clarification questions 1 and 7); not answerable in this case study | The deflator in Scenario A is the all-items CPI; a food and goods index from ČSÚ would give a somewhat different level, but not a different direction, and it is not used.
+| Open question | Price basis and currency (clarification questions 1 and 7); not answerable in this case study |
+
+The deflator in Scenario A is the all-items CPI; a food and goods index from ČSÚ would give a somewhat different level, but not a different direction, and it is not used.
 
 ## 7. Limitations
 

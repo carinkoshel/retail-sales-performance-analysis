@@ -16,17 +16,20 @@
 | `sql/04_Analytical_Queries.sql` | Decomposition of the decline (current and 2010 prices), store performance and flags, staffing, regions, customers (`Q7`, `Q7b`), reconciliation |
 | `sql/05_Date_and_Temporal_Checks.sql` | Calendar-validity controls (`C01–C06`) and temporal integrity audit (`T01–T14`) |
 | `python/analytics.py` | Real-terms decomposition, robust outliers, correlations and the supplementary forecast (exploratory, not a business forecast; not produced on degenerate input) |
+| `python/uncertainty_check.py` | Store-level bootstrap intervals and review-flag stability check (3-year averages vs 2010/2021 endpoints) |
 | `python/geo_region_check.py` | Spatial join of address and store coordinates to the official region boundaries (needs `pyshp`, `shapely`, `pyproj` and the boundary layer; not part of CI) |
 | `run_sqlite.py` | Loads the CSV files into SQLite and runs all five SQL scripts (`01`–`05`) |
 | `tests/test_date_validation.py` | Unit tests for `C01–C06`, `T03`/`T08` completed-years ages, `T10`/`T10b` grid completeness, and `v_store_staffing` |
-| `tests/test_period_and_flag.py` | Unit tests for `Period Is Complete` bounds, `ReviewFlag` parity with `v_store_performance`, and the guard that stops the supplementary forecast on degenerate input |
 | `tests/test_integrity_and_joins.py` | Unit tests for referential integrity gates (`I01–I07`), join row preservation (`J01–J05`), and M/DAX guards |
+| `tests/test_period_and_flag.py` | Unit tests for `Period Is Complete` bounds, `ReviewFlag` parity with `v_store_performance`, and the guard that stops the supplementary forecast on degenerate input |
+| `tests/test_reference_and_cpi.py` | Unit tests for Power Query reference paths, CPI base-year handling, and SQL vs Power Query CPI parity |
+| `tests/test_rls_logic.py` | Unit tests for `UserAccess.csv` validation and row-level security logic (Python simulation; not Power BI itself) |
 | `tests/make_demo_data.py` | Zero-PII demo CSV generator allowing end-to-end execution of `run_sqlite.py` and `analytics.py` in CI or local clones |
 
 ## Run
 
 ```
-pip install pandas numpy
+pip install -r requirements.txt
 python run_sqlite.py --data ../5_Reference/Source_Data
 python python/analytics.py --data ../5_Reference/Source_Data
 ```

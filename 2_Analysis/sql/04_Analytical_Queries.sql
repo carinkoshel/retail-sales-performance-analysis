@@ -180,16 +180,18 @@ WHERE c.region <> 'Unknown' AND f.transaction_date BETWEEN '2010-01-01' AND '202
 -- low = a quarter of the gap closed, base = half, high = the full gap closed (all three are assumptions, not estimates
 -- fit to data). Affected population: the 29 flagged stores only, at their own area_m2 (not the whole chain).
 -- Read as an upper bound, not an expectation: revenue per m2 largely mirrors store area (log r = -0.77), so most of the
--- gap is a size effect. On the source data: 21.6M full gap; 5.4M / 10.8M / 21.6M for the three scenarios.
+-- gap is a size effect. On the source data: 21.8M full gap; 5.4M / 10.9M / 21.8M for the three scenarios.
 WITH flagged AS (
   SELECT store_id, area_m2, rev_2021, rev_per_m2 FROM v_store_performance WHERE review_flag = 1),
 median_rpm AS (
-  SELECT (SELECT rev_per_m2 FROM (SELECT rev_per_m2, ROW_NUMBER() OVER (ORDER BY rev_per_m2) AS rn, COUNT(*) OVER () AS n
-                                   FROM v_store_performance) WHERE rn = (n + 1) / 2) AS m)
+  SELECT AVG(rev_per_m2) AS m
+  FROM (SELECT rev_per_m2, ROW_NUMBER() OVER (ORDER BY rev_per_m2) AS rn, COUNT(*) OVER () AS n
+        FROM v_store_performance)
+  WHERE rn IN ((n + 1) / 2, (n + 2) / 2))
 SELECT COUNT(*) AS flagged_stores,
        ROUND(SUM(f.rev_2021), 0) AS flagged_current_revenue_2021,
-       ROUND(SUM(MAX(0, (SELECT m FROM median_rpm) - f.rev_per_m2) * f.area_m2), 0) AS full_gap_to_chain_median,
-       ROUND(0.25 * SUM(MAX(0, (SELECT m FROM median_rpm) - f.rev_per_m2) * f.area_m2), 0) AS low_quarter_gap_closed,
-       ROUND(0.50 * SUM(MAX(0, (SELECT m FROM median_rpm) - f.rev_per_m2) * f.area_m2), 0) AS base_half_gap_closed,
-       ROUND(1.00 * SUM(MAX(0, (SELECT m FROM median_rpm) - f.rev_per_m2) * f.area_m2), 0) AS high_full_gap_closed
+       ROUND(SUM(CASE WHEN (SELECT m FROM median_rpm) > f.rev_per_m2 THEN (SELECT m FROM median_rpm) - f.rev_per_m2 ELSE 0 END * f.area_m2), 0) AS full_gap_to_chain_median,
+       ROUND(0.25 * SUM(CASE WHEN (SELECT m FROM median_rpm) > f.rev_per_m2 THEN (SELECT m FROM median_rpm) - f.rev_per_m2 ELSE 0 END * f.area_m2), 0) AS low_quarter_gap_closed,
+       ROUND(0.50 * SUM(CASE WHEN (SELECT m FROM median_rpm) > f.rev_per_m2 THEN (SELECT m FROM median_rpm) - f.rev_per_m2 ELSE 0 END * f.area_m2), 0) AS base_half_gap_closed,
+       ROUND(1.00 * SUM(CASE WHEN (SELECT m FROM median_rpm) > f.rev_per_m2 THEN (SELECT m FROM median_rpm) - f.rev_per_m2 ELSE 0 END * f.area_m2), 0) AS high_full_gap_closed
 FROM flagged f;
