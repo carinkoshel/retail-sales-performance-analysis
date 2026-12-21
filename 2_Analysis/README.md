@@ -41,10 +41,12 @@ The raw files are not in this folder (they contain personal data); copy them int
 
 ## Date validation and tests
 
-`sql/05_Date_and_Temporal_Checks.sql` holds the calendar-validity controls (C01–C06, a failure blocks a refresh) and the temporal integrity audit (T01–T14), while `sql/03_Data_Quality_Checks.sql` (`Q3`) holds referential integrity and join-multiplication gates (`I01–I07`, `J01–J05`). Run all three test suites after any change to the SQL, Power Query, or DAX rules:
+`sql/05_Date_and_Temporal_Checks.sql` holds the calendar-validity controls (C01–C06, a failure blocks a refresh) and the temporal integrity audit (T01–T14), while `sql/03_Data_Quality_Checks.sql` (`Q3`) holds referential integrity and join-multiplication gates (`I01–I07`, `J01–J05`). Run all five test suites after any change to the SQL, Power Query, or DAX rules:
 
 ```
 python tests/test_date_validation.py
 python tests/test_integrity_and_joins.py
 python tests/test_period_and_flag.py --data <folder with the source files>
+python tests/test_reference_and_cpi.py --data <folder with the source files>
+python tests/test_rls_logic.py --data <folder with the source files>
 ```
