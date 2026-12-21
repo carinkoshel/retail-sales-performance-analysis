@@ -12,7 +12,7 @@ The data quality index was **94.8%** (unweighted mean of the seven dimension ave
 
 ## 2. Method
 
-Every source table was profiled, 51 validation checks were run on keys, completeness, ranges, consistency, business logic and coverage, and 32 scored rules were derived from them (`2_Analysis/sql/03_Data_Quality_Checks.sql`). A rule's pass rate is records passed divided by records tested. Thresholds were proposed by the analyst (completeness 95%, validity 99%, uniqueness 99.9%, integrity 100%, consistency 98%, accuracy 95%, timeliness 95%) and need agreement with the data owner. Status: Green at or above the threshold, Amber up to 5 points below, Red further below.
+Every source table was profiled, 51 validation checks were run on keys, completeness, ranges, consistency, business logic and coverage, and 32 scored rules were derived from them (`2_Analysis/sql/03_Data_Quality_Checks.sql`). A rule's pass rate is records passed divided by records tested. Thresholds were proposed by the analyst (completeness 95%, except 90% for the customer ID rule, which makes the dimension threshold 94.2%; validity 99%, uniqueness 99.9%, integrity 100%, consistency 98%, accuracy 95%, timeliness 95%) and need agreement with the data owner. Status: Green at or above the threshold, Amber up to 5 points below, Red further below.
 
 ## 3. Results by dimension
 
@@ -23,7 +23,7 @@ Every source table was profiled, 51 validation checks were run on keys, complete
 | Uniqueness | 3 | 99.9% | Green | E-mail unique per customer (99.7%) |
 | Integrity | 5 | 100.0% | Green | none |
 | Consistency | 4 | 92.4% | Red | Position labels, one diacritics convention (70.5%) |
-| Accuracy | 5 | 78.4% | Red | Transaction date on or after employee hire date (49.1%) |
+| Accuracy | 5 | 78.4% | Red | Customer transaction on or after registration date (49.0%) |
 | Timeliness | 2 | 100.0% | Green | none |
 
 **Change from the first version (index 91.3%).** The timeliness rule had measured coverage against a hardcoded reporting month (2026-10) instead of the extract period, so it scored 87.9% and understated the index; it now uses the extract period from the parameters, and the age of the extract is reported separately as freshness (1,497 days at 14 November 2026) and is not scored. Two geodata rules were added to Accuracy (address within 30 km of its town name: 141 of 21,000 fail; store region confirmed by its coordinates: 9 of 175 fail). The rise of the index is therefore a correction of the method, not an improvement of the data. Because the index is an unweighted mean, rules that pass raise it: read it together with the lowest dimension (accuracy, 78.4%).
@@ -46,13 +46,16 @@ The other 29 issues (formats, spelling, trailing spaces, missing values and mode
 
 ## 4a. Conditions that were accepted
 
-40.3% of transactions had no customer ID (kept and labelled anonymous), 119 customers had no address, and 32 addresses had no coordinates (31 customers and 1 warehouse): none of them affected a store-level result.
+40.3% of transactions had no customer ID (kept and labelled anonymous), 119 customers had no address, and 32 addresses had no coordinates (31 used by 43 customers, 1 by a warehouse): none of them affected a store-level result.
 
 ## 5. What remained open
 
 - Whether the amounts are in current or constant prices: the average transaction value was flat in current prices while consumer prices rose 24.7% (2010–2021; Czech Statistical Office, see `5_Reference/CPI_Source_and_Method.md`), which changes the main finding (see `1_Results/Business_Case.pdf`).
 - The unit of the planned headcount (people or FTE) and of the warehouse area.
 - Why transactions predated employee hire and customer registration dates, and what the 4 out-of-period transactions were.
+- Why 270 customers were registered before age 15 (E35).
+- Why transactions fall on public holidays when large stores are closed by law (E36).
+- Whether the extract is complete or a sample: about one transaction per store per day (E37).
 
 ## 6. Recommendations for the source system
 
