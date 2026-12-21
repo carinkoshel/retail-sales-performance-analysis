@@ -8,7 +8,7 @@
 
 ## 1. Roles
 
-The analyst directed the work and owned the decisions, using an AI assistant to write most of the code and documents and to run the checks. Nothing was accepted because the AI produced it: each result needed a test or a second method (section 2).
+The analyst directed the work and owned the decisions, using an AI assistant for the code implementation, documentation drafting and running the checks. Nothing was accepted because the AI produced it: each result needed a test or a second method (section 2).
 
 | Area | Analyst | Use of the AI assistant |
 |---|---|---|
