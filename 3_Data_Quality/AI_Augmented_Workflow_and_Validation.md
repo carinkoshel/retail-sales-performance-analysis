@@ -4,7 +4,7 @@
 
 **Audience** Reviewers and anyone maintaining the project.
 
-**Status** Updated after the remediation pass of version 33 (section 5, last rows). Validation labels are defined in section 3.
+**Status** Updated after the remediation pass of version 22 (section 5, last rows). Validation labels are defined in section 3.
 
 ## 1. Roles
 
@@ -57,7 +57,7 @@ The tests print one of these labels on every line, and `[SKIPPED]` where the sou
 | Pipeline on other data | Original extract | Generated test data | Runs end to end twice on the same database; CI runs every test | Verified against generated test data |
 | Customer-ID uplift | Q7 | Q7b, per year | Anonymous share 40.1–40.6%; real uplift 15.9–17.7% | Verified against the original source dataset |
 | Real revenue split | Log decomposition (Q2b) | Exact yearly revenue from SQL; standard log-additive form `ln(R_b/R_a) = ln(tx_b/tx_a) + ln(ATV_b/ATV_a)` | 31% transactions, 69% average transaction value | Verified against the original source dataset |
-| SQL correctness (fan-out, LEFT JOIN filters, divide-by-zero, average-of-ratios) | Automated lint of the five SQL scripts | Manual check of every flagged line | 9 of 9 warnings were false positives for this schema (rebuild pattern `DROP ... IF EXISTS`; `NOT EXISTS` orphan counts; the intentional unweighted average in Q12). One leftover `DROP VIEW` on a table did break re-runs; fixed in version 27 | Static/code-level validation only |
+| SQL correctness (fan-out, LEFT JOIN filters, divide-by-zero, average-of-ratios) | Automated lint of the five SQL scripts | Manual check of every flagged line | 9 of 9 warnings were false positives for this schema (rebuild pattern `DROP ... IF EXISTS`; `NOT EXISTS` orphan counts; the intentional unweighted average in Q12). One leftover `DROP VIEW` on a table did break re-runs; fixed in version 18 | Static/code-level validation only |
 | Statistical method | `uncertainty_check.py`, `analytics.py`, sheet Hypotheses | Statistics checklist | Bootstrap resamples stores (store-level variability only; stores exchangeable, years and price basis fixed); MAD-based outlier score; confounders named (simultaneity, selection bias). Mean vs median ATV checked (`Q9`): 3,157 vs 3,071, ratio 1.03 | Verified against the original source dataset |
 | Opportunity size of the 29 flagged stores | `Q15` in `04_Analytical_Queries.sql` | Impact checklist (baseline, population, range, assumptions) | 2021 revenue of the flagged stores 20.7M; gap to the chain median revenue per m² 21.6M; scenarios 25% / 50% / 100% closed: 5.4M / 10.8M / 21.6M. Read as an upper bound, not an expectation: revenue per m² largely mirrors store area (log r = −0.77), so the gap is mostly a size effect | Verified against the original source dataset |
 | "Stable to 2014, declining every year from 2015" | The claim | Q1 year-on-year column | 2011 +0.3%, 2012 −0.6%, 2013 0.0%, 2014 −0.1%; 2015–2021 all negative (−0.9% to −3.4%). The claim holds; no break test was run (12 annual points) | Verified against the original source dataset |
