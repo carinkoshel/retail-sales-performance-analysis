@@ -155,7 +155,7 @@ def main():
     # rpm = revenue per m2 in 2021; growth = revenue 2021 vs 2010 (as recorded)
     s["rpm"], s["growth"] = s.rev21 / s.area, s.rev21 / s.rev10 - 1
 
-    # review flag: bottom-quartile revenue per m2 AND growth below the median
+    # review flag: bottom-quartile revenue per m2 AND growth at or below the median
     s["review"] = (s.rpm <= s.rpm.quantile(0.25)) & (s.growth <= s.growth.median())
     # statistical outliers: robust z-score above 2.5 in absolute value (growth, or log revenue per m2)
     s["z_growth"], s["z_rpm"] = robust_z(s.growth), robust_z(np.log(s.rpm))
@@ -203,6 +203,28 @@ def main():
         f"prices +{cpi[-1] - 100:.1f}%; transactions {rec_y.values[-1] / rec_y.values[0] - 1:+.1%}; revenue {rev_y.values[-1] / rev_y.values[0] - 1:+.1%} nominal, "
         f"{real_rev[-1] / real_rev[0] - 1:+.1%} real; average transaction value {real_avg[-1] / real_avg[0] - 1:+.1%} real; "
         f"share of the real decline from fewer transactions: {share:.0%}"
+    )
+
+    # where the decline sits: share of the net revenue change in the flagged stores (SQL Q16) and the scenario of Q15
+    f, change = s[s.review], (s.rev21 - s.rev10).sum()
+    print(
+        f"flagged stores: {(f.rev21 - f.rev10).sum() / change:.0%} of the revenue decline, {f.rev10.sum() / s.rev10.sum():.0%} of 2010 revenue; "
+        f"growth {f.rev21.sum() / f.rev10.sum() - 1:+.1%} against {s[~s.review].rev21.sum() / s[~s.review].rev10.sum() - 1:+.1%} in the other stores; "
+        f"gap to median growth {(f.rev10 * (1 + s.growth.median()) - f.rev21).sum():,.0f}"
+    )
+    start = f[f.rev21 <= s.rev21.quantile(0.25)]
+    print(
+        f"review order: {len(start)} of {len(f)} flagged stores are also in the lowest quarter by total revenue (SQL Q19)"
+    )
+
+    # fewer customers or fewer purchases? transactions with a customer ID only (SQL Q17)
+    known = u[u.IDZAKAZNIK.str.strip() != ""]
+    by_year = known.groupby(known.d.dt.year).IDZAKAZNIK.agg(["size", "nunique"])
+    by_year["per_customer"] = by_year["size"] / by_year["nunique"]
+    ratio = by_year.loc[2021] / by_year.loc[2010] - 1
+    print(
+        f"customers with an ID: buying customers {ratio['nunique']:+.1%}, purchases per customer {ratio['per_customer']:+.1%} "
+        f"({by_year.per_customer[2010]:.2f} to {by_year.per_customer[2021]:.2f})"
     )
 
     # extract density check (~0.98 transactions/store/day over 2010-2021)

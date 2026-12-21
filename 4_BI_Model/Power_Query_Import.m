@@ -5,7 +5,7 @@
 //           Create the parameter ProjectRoot, the two folder queries, the functions (ReadCsv, ReadReferenceCsv,
 //           CompletedYears, PercentileInc) and the shared queries (Stg_AddressRegion, Ref_CPI, Ref_Parameters,
 //           UserAccess) first, then one query per model table below.
-// Status  : Static code only. This M code has been linted and its CPI, path and review-flag logic re-implemented
+// Status  : Static code only. This M code passed static tests, and its CPI, path and review-flag logic was re-implemented
 //           and tested in Python (2_Analysis/tests); it has NOT been run in Power BI Desktop.
 // Rules   : Same as 2_Analysis/sql/02_Data_Transformation.sql (the SQL views are the reference).
 // =====================================================================

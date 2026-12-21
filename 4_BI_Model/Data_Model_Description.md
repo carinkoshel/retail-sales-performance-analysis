@@ -4,7 +4,7 @@
 
 **Audience** BI developers and anyone who maintains or extends the model.
 
-**Status** Design completed; the Power BI file has to be reconciled with `2_Analysis/Analysis_Evidence.xlsx` (sheet Reconciliation).
+**Status** Design completed, not built; after the build, the report is reconciled with `2_Analysis/Analysis_Evidence.xlsx` (sheet Reconciliation).
 
 ![Data model: was and is](Data_Model.png)
 

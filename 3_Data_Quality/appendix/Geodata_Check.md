@@ -51,7 +51,7 @@ A first version of G4 used neighbouring addresses as the reference and found not
 | ZDA Rudná 1 | Pardubický | Středočeský |
 | ZDA Hlinsko 1 | Olomoucký | Pardubický |
 
-The first six stores were named in the review draft; Broumov, Rudná and Hlinsko were found in this check. Candidates produced by the method but rejected after checking: Prague (an enclave inside Středočeský), Brno 4 and 9, Dačice, Hodonín, Veselí nad Moravou, Vrchlabí, Česká Kamenice (border or polluted neighbours; the lookup is correct).
+The first six stores were found in the first check; Broumov, Rudná and Hlinsko were found in this check. Candidates produced by the method but rejected after checking: Prague (an enclave inside Středočeský), Brno 4 and 9, Dačice, Hodonín, Veselí nad Moravou, Vrchlabí, Česká Kamenice (border or polluted neighbours; the lookup is correct).
 
 ## 3. Effect
 

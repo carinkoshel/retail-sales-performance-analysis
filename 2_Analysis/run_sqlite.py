@@ -47,6 +47,8 @@ def load(con, data_dir):
             if os.path.basename(p) in (f"{key}.csv",)
             or os.path.basename(p).split("_", 1)[-1] == f"{key}.csv"
         ]
+        if not matches:
+            sys.exit(f"Source file not found: *{key}.csv in {data_dir}")
         path = (exact or matches)[0]
         df = pd.read_csv(path, sep=sep, encoding=enc, dtype=str, keep_default_na=False)
         df.to_sql(table, con, if_exists="replace", index=False)

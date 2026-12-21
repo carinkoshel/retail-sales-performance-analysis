@@ -20,12 +20,12 @@
 | KPI | Question | Baseline | Target (proposed) |
 |---|---|---|---|
 | Transactions, year on year | Is the number of transactions recovering? | 57,915 (−1.2%) | ≥ 0% |
-| Real average transaction value vs 2010 | Is it keeping pace with prices? | 2,530 (−19.9%) | ≥ −10% |
+| Real average transaction value vs 2010 (if the amounts are in current prices) | Is it keeping pace with prices? | 2,530 (−19.9%) | ≥ −10% |
 | Real revenue vs 2010 (if the amounts are in current prices) | How is real revenue performing? | 146.5M (−27.5%) | ≥ −20% |
-| Revenue per m², best ÷ worst store | How uneven is store performance? | 21× | ≤ 15× |
-| Stores flagged for review | How many stores meet the review criteria (revenue per m² and growth)? | 29 of 174 | ≤ 20 |
+| Purchases per customer (customers with an ID) | Do regular customers buy as often as before? | 2.28 a year (2.47 in 2010) | ≥ 2.28: stop the fall first |
+| Stores flagged for review | How many stores meet the review criteria, measured against the baseline thresholds (2,139 per m², −9.7%)? | 29 of 174 | ≤ 20. The thresholds stay fixed: if they were recalculated each time, some stores would always be flagged |
 | Stores below staffing plan | Is staffing in line with the plan? | 72 of 174 (41.4%) on 31 Dec 2021 (period-matched; 62 / 35.6% on 30 Sep 2022) | Monitored, no target: the plan follows floor area, so a target would wait for the workload review (action 2) |
-| Anonymous transactions | How much is unlinked to a customer? | 40.3% | ≤ 35% |
+| Anonymous transactions | How much is unlinked to a customer? | 40.3% | Monitored, no target: a benefit of a higher ID share is not shown |
 | Data quality index | Can the numbers be trusted? | 94.8% (lowest dimension: accuracy 78.4%) | ≥ 95% |
 
 Status rule: Green meets the target; Amber misses by at most 10% of the target (2 points for rates); Red misses by more. Every target in this table is an illustrative proposal by the analyst, not an approved business target; the owners agree them before use. Set them from the baseline, the gap to the best quartile and what is feasible, and review them once a year. Definitions: `4_BI_Model/DAX_Measures.md` and `4_BI_Model/Data_Catalogue.xlsx`.
@@ -44,7 +44,7 @@ Status rule: Green meets the target; Amber misses by at most 10% of the target (
 ## 4. Alert and escalation rules (proposed)
 
 - A store enters the Priority Review List when revenue per m² is at or below the bottom-quartile threshold (2,139 at baseline) and growth is at or below the median (−9.7%) in two consecutive readings; it leaves after three readings off the flag.
-- No staffing alert on the plan alone: the plan follows floor area, so a store's gap is reviewed against workload once workload data exist (action 2). Watch a store whose anonymous transactions exceed 45% (an illustrative threshold).
+- No staffing alert on the plan alone: the plan follows floor area, so a store's gap is reviewed against workload once workload data exist (action 4). Watch a store whose anonymous transactions exceed 45% (an illustrative threshold).
 - A KPI red for two consecutive readings needs an action plan within 10 working days; red for four readings goes to the head of retail, who decides whether to change the target, the action or the owner.
 
 ## 5. Technical guidance
@@ -59,19 +59,20 @@ Status rule: Green meets the target; Amber misses by at most 10% of the target (
 
 ## 6. Roadmap
 
-The business actions 1–4 are defined in `1_Results/Business_Case.pdf` (page 4), the deck and the dashboard; this roadmap schedules them together with the monitoring work. Each item appears once.
+The business actions 1–5 are defined in `1_Results/Business_Case.pdf` (page 4) and the dashboard; this roadmap schedules them together with the monitoring work. Each item appears once.
 
 | Period | Item | Why | Needs |
 |---|---|---|---|
+| Days 1–14 | Action 1: confirm the price basis | It decides whether the headline is −9.6% or −27.5% | `3_Data_Quality/Data_Owner_Questions.md`, question 1 |
 | Days 1–30 | Agree KPIs, targets and owners; first scorecard | Targets in section 2 are proposals | Head of retail, BI lead |
 | Days 1–30 | Build the proposed Power BI monitoring report and reconcile it with the SQL totals | Recurring use needs a refreshable report; the HTML dashboard is a one-time demonstration | A workspace; `4_BI_Model/README.md` |
-| Days 1–30 | Review the 12 documented assumptions | Currency, price basis, plan unit and dates drive the headline | `3_Data_Quality/Data_Owner_Questions.md`; sensitivity checks |
+| Days 1–60 | Action 2: review the 29 flagged stores, 20 first | They hold 29% of the decline | Regional managers, a checklist |
+| Days 1–60 | Action 3: find out why regular customers buy less often | 71% of the decline is outside the flagged stores | Purchase history per customer; a customer survey |
 | Days 31–60 | Run the monthly cycle twice and test the escalation path | Proves the runbook (sections 3–4) | Report owner |
-| Days 31–60 | Action 1: start the reviews of the 29 flagged stores | The highest-value action | Regional managers, a checklist |
 | Days 31–60 | Run the row-level security tests T1–T12 | Access must be proven before wider rollout | Power BI Service |
-| Days 61–90 | Action 2: review the staffing plan against workload | The plan follows area, not revenue or transactions; whether it should is untested | Workload data: transactions, opening hours, format, service time, footfall (questions 2 and 12) |
-| Days 61–90 | Action 3: design the customer identification experiment (section 7) | The +17% is probably selection bias | Test and matched control stores, 8–12 weeks |
-| Days 61–90 | Action 4: scope item-level price and mix data for the chain | About 69% of the real decline is unexplained | Not in this extract, so out of scope here |
+| Days 30–90 | Action 4: check the staffing plan against workload | The plan follows area, not revenue or transactions; whether it should is untested | Workload data: transactions, opening hours, format, service time, footfall (questions 2 and 12) |
+| Days 60–90 | Action 5: explain the average transaction value, only if action 1 confirms current prices | About 69% of the real decline would then be unexplained | Item-level price and mix data; not in this extract |
+| Later | Customer identification experiment (section 7) | The +17% is probably selection bias, so it does not justify an investment now | Test and matched control stores, 8–12 weeks |
 | Later | Monthly instead of yearly readings; public data on competitors and local income | Timing, seasonality and differences between stores | Transactions data; public statistics |
 
 ## 7. Designing the customer identification experiment

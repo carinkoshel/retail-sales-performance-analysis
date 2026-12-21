@@ -192,7 +192,7 @@ WITH x AS (
 SELECT *, CASE WHEN hr_records = 0 THEN 'no HR records' WHEN active_period_end = 0 THEN 'zero active' ELSE 'active' END AS hr_status FROM x;
 
 -- Store performance view: revenue per m2, growth, quartile and median thresholds (linear interpolation),
--- review flag = bottom-quartile revenue per m2 AND growth below the median.
+-- review flag = bottom-quartile revenue per m2 AND growth at or below the median.
 DROP VIEW IF EXISTS v_store_performance;
 CREATE VIEW v_store_performance AS
 WITH store_year AS (

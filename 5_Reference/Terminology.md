@@ -19,6 +19,7 @@
 | **Active headcount** | Employees hired on or before the reference date and not yet left | active staff, active people |
 | **Planned headcount**, **staffing gap** | Plan per store; planned minus active headcount (positive = below plan) | staffing shortfall |
 | **FTE** | Full-time equivalent: 0.5, 0.8 or 1.0 per employee | working time |
+| **Purchases per customer** | Transactions with a customer ID ÷ customers who bought in the period; anonymous customers cannot be counted | visit frequency |
 | **Anonymous transaction** | A transaction without a customer ID | unidentified receipt |
 
 ## 2. Prices
@@ -43,14 +44,14 @@
 | **Data quality issue** | A logged problem with evidence, impact, severity and treatment (38) | error, defect, problem |
 | **Validation check** (51), **data quality rule** (32), **test case** (security) | A test on the data; a check scored as a pass rate; a role-based access test | — |
 | **Control** / **audit check** | A control is a pass-or-fail gate that blocks a refresh (C01–C06 calendar validity; I01–I07 / J01–J05 integrity & join preservation); an audit check probes business logic and is not scored (T01–T14) | — |
-| **Sheet** (Excel), **page** (report), **slide** (deck) | Parts of a deliverable | tab |
+| **Sheet** (Excel), **page** (report) | Parts of a deliverable | tab |
 
 ## 4. Analysis terms
 
 | Use | Definition | Instead of |
 |---|---|---|
 | **Driver** / **driver tree** | A factor that may explain a change in a KPI; the tree that breaks the KPI down | cause, issue tree |
-| **Hypothesis**, **conclusion** and **group** | A statement tested on the data. *Conclusion* (test result, `Analysis_Evidence.xlsx`): *Confirmed*, *Partly confirmed*, *Not confirmed*, *Cannot be tested*. *Group* (business reading, `Analysis_Evidence.xlsx`, sheet Hypotheses, column Group; deck, PDF): *Accounts for the larger part*, *Partly accounts for it*, *Association only*, *Not supported*, *Cannot be tested*. These are readings of tests on observational data, not proof of a cause | verdict, supported, ruled out, rejected, explains |
+| **Hypothesis**, **conclusion** and **group** | A statement tested on the data. *Conclusion* (test result, `Analysis_Evidence.xlsx`): *Confirmed*, *Partly confirmed*, *Not confirmed*, *Cannot be tested*. *Group* (business reading, `Analysis_Evidence.xlsx`, sheet Hypotheses, column Group): *Accounts for the larger part*, *Partly accounts for it*, *Association only*, *Not supported*, *Cannot be tested*. These are readings of tests on observational data, not proof of a cause | verdict, supported, ruled out, rejected, explains |
 | **Association** vs **cause** | A relationship in the data vs a proven effect (needs a controlled test) | — |
 | **Workload** | The work a store has to staff: transactions, opening hours, format, service time per transaction, footfall. Revenue is an outcome, not a workload measure | staffing driver (for revenue) |
 | **Validation label** | *Verified against the original source dataset*, *Verified against generated test data*, *Static/code-level validation only*, *Not yet verified* (`3_Data_Quality/AI_Augmented_Workflow_and_Validation.md`, section 3) | tested, validated (without saying where) |

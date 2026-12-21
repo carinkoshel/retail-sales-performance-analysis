@@ -4,7 +4,7 @@
 
 **Audience** Reviewers and anyone maintaining the project.
 
-**Status** Updated after the remediation pass of version 22 (section 5, last rows). Validation labels are defined in section 3.
+**Status** Complete for the current scope; pending items are in section 6. Validation labels are defined in section 3.
 
 ## 1. Roles
 
@@ -61,7 +61,8 @@ The tests print one of these labels on every line, and `[SKIPPED]` where the sou
 | Real revenue split | Log decomposition (Q2b) | Exact yearly revenue from SQL; standard log-additive form `ln(R_b/R_a) = ln(tx_b/tx_a) + ln(ATV_b/ATV_a)` | 31% transactions, 69% average transaction value | Verified against the original source dataset |
 | SQL correctness (fan-out, LEFT JOIN filters, divide-by-zero, average-of-ratios) | Automated lint of the five SQL scripts | Manual check of every flagged line | 9 of 9 warnings were false positives for this schema (rebuild pattern `DROP ... IF EXISTS`; `NOT EXISTS` orphan counts; the intentional unweighted average in Q12). One leftover `DROP VIEW` on a table did break re-runs; fixed in version 18 | Static/code-level validation only |
 | Statistical method | `uncertainty_check.py`, `analytics.py`, sheet Hypotheses | Statistics checklist | Bootstrap resamples stores (store-level variability only; stores exchangeable, years and price basis fixed); MAD-based outlier score; confounders named (simultaneity, selection bias). Mean vs median ATV checked (`Q9`): 3,157 vs 3,071, ratio 1.03 | Verified against the original source dataset |
-| Opportunity size of the 29 flagged stores | `Q15` in `04_Analytical_Queries.sql` | Impact checklist (baseline, population, range, assumptions) | 2021 revenue of the flagged stores 20.7M; gap to the chain median revenue per m² 21.8M; scenarios 25% / 50% / 100% closed: 5.4M / 10.9M / 21.8M. Read as an upper bound, not an expectation: revenue per m² largely mirrors store area (log r = −0.77), so the gap is mostly a size effect | Verified against the original source dataset |
+| Opportunity size of the 29 flagged stores | `Q15` in `04_Analytical_Queries.sql` | `analytics.py` | Revenue 2021 20.7M; 23.8M if they had changed like the median store; gap 3.1M. A scenario, not a forecast | Verified against the original source dataset |
+| Share of the decline, purchase frequency, review order | SQL `Q16`, `Q17`, `Q19` | `analytics.py` from the raw files | Identical: 29% of the decline in 13% of 2010 revenue; buying customers −2.4%, purchases per customer −7.6%; 20 of 29 stores first | Verified against the original source dataset |
 | "Stable to 2014, declining every year from 2015" | The claim | Q1 year-on-year column | 2011 +0.3%, 2012 −0.6%, 2013 0.0%, 2014 −0.1%; 2015–2021 all negative (−0.9% to −3.4%). The claim holds; no break test was run (12 annual points) | Verified against the original source dataset |
 | KPI definitions | `Data_Catalogue.xlsx` (KPI Dictionary) | `DAX_Measures.md` and `Terminology.md` | First pass: the period-end staffing gap was missing (row added). A later audit found that formulas and filters for several KPIs still differed, including the review flag and planned headcount; the KPI Dictionary formulas are now copied from `DAX_Measures.md` | Static/code-level validation only |
 | Dashboard charts | Dataviz caveat checklist (61 items) | Reading of the chart code | 60 of 61 clean; map bubbles were drawn unsorted, so small stores could be hidden (fixed). SVG labels at 10–11 px are below a 14 px reading size; kept for density | Static/code-level validation only |
@@ -92,11 +93,12 @@ The tests print one of these labels on every line, and `[SKIPPED]` where the sou
 | Driver tree image showed the lookup-region range (−1.9% to −17.3%), the 30 Sep 2022 staffing count (33 of 145) and 3,372 | Remediation review of the PDF | Image corrected to −1.8% to −18.6%, 43 of 145 (31 Dec 2021) and 3,373 |
 | "Data as of 30 September 2022" mixed the extract end, the last complete month and the comparison period | Remediation date sweep | The three dates stated separately everywhere |
 | The geodata counts (858 and 734) had no stated units | Remediation trace from the data | Units and denominators documented (`Geodata_Check.md`, section 1a) |
+| The store list was shown without its share of the decline; the opportunity size (21.8M) exceeded the loss of the whole chain | Business-logic audit | Share added (29%); size recalculated against the median growth (3.1M) |
 | Tests that need the source files were skipped silently in CI | Remediation review of CI | Generated-data versions run in CI; skips printed with a label |
 
 ## 6. Pending
 
-- Power Query M and DAX have been linted and their logic re-implemented in Python, but they have not run in Power BI Desktop.
+- Power Query M and DAX have been checked by static tests and their logic re-implemented in Python, but they have not run in Power BI Desktop.
 - Reconciliation of the Power BI model with the SQL totals.
 - Row-level security tests T1–T12 in Power BI Desktop and the Power BI Service.
 - Network benchmarks for restricted users: a business decision (clarification question 11).

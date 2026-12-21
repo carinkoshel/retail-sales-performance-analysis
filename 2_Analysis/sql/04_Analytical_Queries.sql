@@ -26,7 +26,7 @@ FROM p;
 
 -- Q2 Decomposition 2010 vs 2021: revenue = transactions x average transaction value
 WITH y AS (SELECT CAST(STRFTIME('%Y', transaction_date) AS INTEGER) AS year, COUNT(*) AS transactions, SUM(amount) AS revenue
-           FROM fact_transaction WHERE transaction_date BETWEEN '2010-01-01' AND '2021-12-31' GROUP BY 1)
+           FROM fact_transaction WHERE transaction_date BETWEEN (SELECT first_month || '-01' FROM v_param) AND (SELECT analysis_end_date FROM v_param) GROUP BY 1)
 SELECT ROUND(100.0 * (b.transactions / a.transactions - 1), 2)                              AS transactions_change_pct,
        ROUND(100.0 * ((b.revenue / b.transactions) / (a.revenue / a.transactions) - 1), 2)  AS average_transaction_change_pct,
        ROUND(100.0 * (b.revenue / a.revenue - 1), 2)                                AS revenue_change_pct
@@ -35,7 +35,7 @@ FROM (SELECT transactions * 1.0 AS transactions, revenue FROM y WHERE year = 201
 
 -- Q2b Decomposition in 2010 prices: the same decline after removing the rise in the CPI
 WITH y AS (SELECT CAST(STRFTIME('%Y', f.transaction_date) AS INTEGER) AS year, COUNT(*) AS transactions, SUM(f.amount) AS revenue
-           FROM fact_transaction f WHERE f.transaction_date BETWEEN '2010-01-01' AND '2021-12-31' GROUP BY 1),
+           FROM fact_transaction f WHERE f.transaction_date BETWEEN (SELECT first_month || '-01' FROM v_param) AND (SELECT analysis_end_date FROM v_param) GROUP BY 1),
 real AS (SELECT y.year, y.transactions, y.revenue, c.cpi_2010,
                 y.revenue / (c.cpi_2010 / 100.0) AS real_revenue,
                 (y.revenue / y.transactions) / (c.cpi_2010 / 100.0) AS real_average_transaction
@@ -98,7 +98,7 @@ FROM v_store_performance GROUP BY region ORDER BY revenue_per_store_2021 DESC;
 SELECT CASE has_customer WHEN 1 THEN 'with customer ID' ELSE 'anonymous' END AS transaction_type,
        COUNT(*) AS transactions, ROUND(SUM(amount) / COUNT(*), 0) AS average_transaction,
        ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS share_pct
-FROM fact_transaction WHERE transaction_date BETWEEN '2010-01-01' AND '2021-12-31'
+FROM fact_transaction WHERE transaction_date BETWEEN (SELECT first_month || '-01' FROM v_param) AND (SELECT analysis_end_date FROM v_param)
 GROUP BY has_customer;
 
 -- Q7b Customers by year (2010-2021, real 2010 prices): check whether anonymous share shifted across years or biased the pooled uplift
@@ -109,7 +109,7 @@ WITH y AS (
          SUM(f.amount) / (c.cpi_2010 / 100.0) AS real_rev
   FROM fact_transaction f
   JOIN ref_cpi c ON c.year = CAST(STRFTIME('%Y', f.transaction_date) AS INTEGER)
-  WHERE f.transaction_date BETWEEN '2010-01-01' AND '2021-12-31'
+  WHERE f.transaction_date BETWEEN (SELECT first_month || '-01' FROM v_param) AND (SELECT analysis_end_date FROM v_param)
   GROUP BY 1, 2
 )
 SELECT year,
@@ -142,9 +142,9 @@ SELECT COUNT(*) AS transactions_in_model, ROUND(SUM(amount), 2) AS revenue_in_mo
 -- The per-day index divides by the number of calendar days of that month in the period (dim_date), so February (28/29 days) is not understated.
 WITH m AS (
   SELECT CAST(STRFTIME('%m', f.transaction_date) AS INTEGER) AS month, SUM(f.amount) AS rev
-  FROM fact_transaction f WHERE f.transaction_date BETWEEN '2010-01-01' AND '2021-12-31' GROUP BY 1),
+  FROM fact_transaction f WHERE f.transaction_date BETWEEN (SELECT first_month || '-01' FROM v_param) AND (SELECT analysis_end_date FROM v_param) GROUP BY 1),
 dd AS (
-  SELECT month, COUNT(*) AS cal_days FROM dim_date WHERE date_key BETWEEN '2010-01-01' AND '2021-12-31' GROUP BY month)
+  SELECT month, COUNT(*) AS cal_days FROM dim_date WHERE date_key BETWEEN (SELECT first_month || '-01' FROM v_param) AND (SELECT analysis_end_date FROM v_param) GROUP BY month)
 SELECT m.month,
        ROUND(m.rev / AVG(m.rev) OVER (), 2) AS revenue_index,
        ROUND((m.rev / dd.cal_days) / AVG(m.rev / dd.cal_days) OVER (), 2) AS daily_revenue_index
@@ -153,45 +153,74 @@ ORDER BY m.month;
 
 -- Q11 Weekday pattern: revenue index by weekday, 2010-2021 (0 = Sunday)
 SELECT CAST(STRFTIME('%w', transaction_date) AS INTEGER) AS weekday, ROUND(SUM(amount) / AVG(SUM(amount)) OVER (), 2) AS revenue_index
-FROM fact_transaction WHERE transaction_date BETWEEN '2010-01-01' AND '2021-12-31' GROUP BY 1 ORDER BY 1;
+FROM fact_transaction WHERE transaction_date BETWEEN (SELECT first_month || '-01' FROM v_param) AND (SELECT analysis_end_date FROM v_param) GROUP BY 1 ORDER BY 1;
 
 -- Q12 Opening hours: do longer-opening stores perform differently?
 SELECT s.opening_hours, COUNT(*) AS stores, ROUND(AVG(p.rev_2021), 0) AS avg_revenue_2021,
        ROUND(100 * AVG(p.growth), 1) AS avg_growth_pct, ROUND(100.0 * SUM(p.review_flag) / COUNT(*), 1) AS review_flag_rate_pct
 FROM v_store_performance p JOIN stg_store s ON s.store_id = p.store_id GROUP BY s.opening_hours ORDER BY 1;
 
--- Q13 Customer segments: average transaction value by age band and by gender (transactions with a customer ID, 2010-2021)
+-- Q13 Customer segments (age band on the reference date, not at the time of purchase): average transaction value by age band and by gender (transactions with a customer ID, 2010-2021)
 SELECT c.age_band AS segment, COUNT(*) AS transactions, ROUND(SUM(f.amount) / COUNT(*), 0) AS average_transaction
 FROM fact_transaction f JOIN stg_customer c ON c.customer_id = f.customer_id
-WHERE f.transaction_date BETWEEN '2010-01-01' AND '2021-12-31' GROUP BY c.age_band
+WHERE f.transaction_date BETWEEN (SELECT first_month || '-01' FROM v_param) AND (SELECT analysis_end_date FROM v_param) GROUP BY c.age_band
 UNION ALL
 SELECT c.gender, COUNT(*), ROUND(SUM(f.amount) / COUNT(*), 0)
 FROM fact_transaction f JOIN stg_customer c ON c.customer_id = f.customer_id
-WHERE f.transaction_date BETWEEN '2010-01-01' AND '2021-12-31' GROUP BY c.gender;
+WHERE f.transaction_date BETWEEN (SELECT first_month || '-01' FROM v_param) AND (SELECT analysis_end_date FROM v_param) GROUP BY c.gender;
 
 -- Q14 Catchment: share of customer transactions made in the customer's home region (2010-2021 full years)
 SELECT ROUND(100.0 * SUM(CASE WHEN c.region = s.region THEN 1 ELSE 0 END) / COUNT(*), 1) AS pct_in_home_region, COUNT(*) AS transactions
 FROM fact_transaction f JOIN stg_customer c ON c.customer_id = f.customer_id JOIN stg_store s ON s.store_id = f.store_id
-WHERE c.region <> 'Unknown' AND f.transaction_date BETWEEN '2010-01-01' AND '2021-12-31';
+WHERE c.region <> 'Unknown' AND f.transaction_date BETWEEN (SELECT first_month || '-01' FROM v_param) AND (SELECT analysis_end_date FROM v_param);
 
--- Q15 Opportunity size: the 29 flagged stores' 2021 revenue if they closed part of the gap to the chain's median
--- revenue per m2. Scenario only, not a forecast: it assumes the gap is closable and says nothing about why it
--- exists (staffing is an association, not a cause - see H6/H7 in Analysis_Evidence.xlsx, sheet Hypotheses).
--- low = a quarter of the gap closed, base = half, high = the full gap closed (all three are assumptions, not estimates
--- fit to data). Affected population: the 29 flagged stores only, at their own area_m2 (not the whole chain).
--- Read as an upper bound, not an expectation: revenue per m2 largely mirrors store area (log r = -0.77), so most of the
--- gap is a size effect. On the source data: 21.8M full gap; 5.4M / 10.9M / 21.8M for the three scenarios.
-WITH flagged AS (
-  SELECT store_id, area_m2, rev_2021, rev_per_m2 FROM v_store_performance WHERE review_flag = 1),
-median_rpm AS (
-  SELECT AVG(rev_per_m2) AS m
-  FROM (SELECT rev_per_m2, ROW_NUMBER() OVER (ORDER BY rev_per_m2) AS rn, COUNT(*) OVER () AS n
-        FROM v_store_performance)
-  WHERE rn IN ((n + 1) / 2, (n + 2) / 2))
+-- Q15 Opportunity size: how much more the flagged stores would have earned in 2021 if their revenue had changed since 2010
+-- like the median store. Scenario, not a forecast: it says nothing about why the gap exists or whether it can be closed.
+-- Growth is used instead of revenue per m2, because revenue per m2 largely mirrors store area.
 SELECT COUNT(*) AS flagged_stores,
-       ROUND(SUM(f.rev_2021), 0) AS flagged_current_revenue_2021,
-       ROUND(SUM(CASE WHEN (SELECT m FROM median_rpm) > f.rev_per_m2 THEN (SELECT m FROM median_rpm) - f.rev_per_m2 ELSE 0 END * f.area_m2), 0) AS full_gap_to_chain_median,
-       ROUND(0.25 * SUM(CASE WHEN (SELECT m FROM median_rpm) > f.rev_per_m2 THEN (SELECT m FROM median_rpm) - f.rev_per_m2 ELSE 0 END * f.area_m2), 0) AS low_quarter_gap_closed,
-       ROUND(0.50 * SUM(CASE WHEN (SELECT m FROM median_rpm) > f.rev_per_m2 THEN (SELECT m FROM median_rpm) - f.rev_per_m2 ELSE 0 END * f.area_m2), 0) AS base_half_gap_closed,
-       ROUND(1.00 * SUM(CASE WHEN (SELECT m FROM median_rpm) > f.rev_per_m2 THEN (SELECT m FROM median_rpm) - f.rev_per_m2 ELSE 0 END * f.area_m2), 0) AS high_full_gap_closed
-FROM flagged f;
+       ROUND(SUM(rev_2021), 0)                                    AS revenue_2021,
+       ROUND(SUM(rev_2010 * (1 + median_growth)), 0)              AS revenue_2021_at_median_growth,
+       ROUND(SUM(rev_2010 * (1 + median_growth) - rev_2021), 0)   AS gap_to_median_growth
+FROM v_store_performance WHERE review_flag = 1;
+
+-- Q16 Where the decline sits: flagged and other stores, share of the chain's net revenue change 2010-2021
+SELECT CASE review_flag WHEN 1 THEN 'flagged for review' ELSE 'other stores' END AS store_group, COUNT(*) AS stores,
+       ROUND(100.0 * SUM(rev_2010) / SUM(SUM(rev_2010)) OVER (), 1)                       AS share_of_2010_revenue_pct,
+       ROUND(SUM(rev_2021 - rev_2010), 0)                                                 AS revenue_change,
+       ROUND(100.0 * SUM(rev_2021 - rev_2010) / SUM(SUM(rev_2021 - rev_2010)) OVER (), 1) AS share_of_change_pct,
+       ROUND(100.0 * (SUM(rev_2021) / SUM(rev_2010) - 1), 1)                              AS growth_pct
+FROM v_store_performance GROUP BY review_flag;
+
+-- Q17 Fewer customers or fewer purchases? Identified transactions = buying customers x purchases per customer.
+-- Covers transactions with a customer ID only (about 60%); anonymous customers cannot be counted.
+SELECT CAST(STRFTIME('%Y', transaction_date) AS INTEGER) AS year, COUNT(*) AS identified_transactions,
+       COUNT(DISTINCT customer_id) AS buying_customers,
+       ROUND(1.0 * COUNT(*) / COUNT(DISTINCT customer_id), 3) AS purchases_per_customer
+FROM fact_transaction WHERE customer_id IS NOT NULL AND transaction_date BETWEEN (SELECT first_month || '-01' FROM v_param) AND (SELECT analysis_end_date FROM v_param)
+GROUP BY 1 ORDER BY 1;
+
+-- Q17b Did the same customers stay? Customers who bought in 2010-2012 and how many of them also bought in 2019-2021
+WITH c AS (
+  SELECT customer_id, MAX(transaction_date < '2013-01-01') AS early, MAX(transaction_date >= '2019-01-01') AS late
+  FROM fact_transaction WHERE customer_id IS NOT NULL AND transaction_date BETWEEN (SELECT first_month || '-01' FROM v_param) AND (SELECT analysis_end_date FROM v_param) GROUP BY customer_id)
+SELECT SUM(early) AS bought_2010_2012, SUM(early AND late) AS also_bought_2019_2021 FROM c;
+
+-- Q18 Price-basis signal: transaction amounts by decile, 2010 against 2021. If prices had risen inside the data, the whole
+-- distribution would be expected to move up; an unchanged one is a warning that the amounts may not be in current prices.
+WITH r AS (
+  SELECT SUBSTR(transaction_date, 1, 4) AS year, amount,
+         NTILE(10) OVER (PARTITION BY SUBSTR(transaction_date, 1, 4) ORDER BY amount) AS decile
+  FROM fact_transaction WHERE SUBSTR(transaction_date, 1, 4) IN ('2010', '2021'))
+SELECT decile, ROUND(AVG(CASE WHEN year = '2010' THEN amount END), 0) AS average_amount_2010,
+       ROUND(AVG(CASE WHEN year = '2021' THEN amount END), 0) AS average_amount_2021,
+       ROUND(100.0 * (AVG(CASE WHEN year = '2021' THEN amount END) / AVG(CASE WHEN year = '2010' THEN amount END) - 1), 1) AS change_pct
+FROM r GROUP BY decile ORDER BY decile;
+
+-- Q19 Review order: the flagged stores, and whether each is also in the lowest quarter by total revenue (start_here = 1).
+-- For those stores size alone does not explain the flag; the others are mainly large stores with ordinary revenue.
+WITH r AS (
+  SELECT *, PERCENT_RANK() OVER (ORDER BY rev_2021) AS revenue_rank FROM v_store_performance)
+SELECT store_name, region, ROUND(area_m2, 0) AS area_m2, ROUND(rev_2021, 0) AS revenue_2021, ROUND(rev_per_m2, 0) AS rev_per_m2,
+       ROUND(100 * growth, 1) AS growth_pct, CASE WHEN revenue_rank <= 0.25 THEN 1 ELSE 0 END AS start_here,
+       SUM(CASE WHEN revenue_rank <= 0.25 THEN 1 ELSE 0 END) OVER () AS start_here_total
+FROM r WHERE review_flag = 1 ORDER BY start_here DESC, rev_per_m2;

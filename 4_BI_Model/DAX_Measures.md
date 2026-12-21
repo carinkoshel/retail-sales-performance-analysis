@@ -52,6 +52,7 @@ CPI2010 = LOOKUPVALUE ( Ref_CPI[CPI2010], Ref_CPI[Year], Dim_Date[Year] )   -- c
 | `Active Headcount`, `Active FTE` | How many people worked in each store on the reference date? | Staffing |
 | `Active Headcount at Period End`, `Staffing Gap at Period End` | How was each store staffed on the last day of the revenue period? | Staffing |
 | `Planned Headcount`, `Staffing Gap` | Which stores are below their staffing plan? | Staffing |
+| `Purchases per Customer` | Do regular customers buy as often as before? | Customers |
 | `Anonymous Share`, `ATV Uplift` | How much of the revenue cannot be linked to a customer, and do those transactions differ? | Customers |
 
 ### Revenue
@@ -108,7 +109,7 @@ DIVIDE (
     )
 )
 
--- Review flag: bottom-quartile revenue per m2 AND growth below the median (operating stores only).
+-- Review flag: bottom-quartile revenue per m2 AND growth at or below the median (operating stores only).
 -- Chosen approach: the flag is a Power Query column of Dim_Store (Power_Query_Import.m, query Dim_Store), together with
 -- Revenue2010, Revenue2021, RevenuePerM2_2021 and Growth_2010_2021. The SQL view v_store_performance is not imported because
 -- Power BI reads the CSV files, not the SQLite database; the view remains the reference implementation and its result (29 flagged
@@ -143,7 +144,7 @@ RETURN
         CALCULATE (
             COUNTROWS ( Dim_Employee ),
             FILTER ( Dim_Employee, Dim_Employee[HireDate] <= d && ( ISBLANK ( Dim_Employee[LeaveDate] ) || Dim_Employee[LeaveDate] > d ) )
-        )
+        ) + 0   -- COUNTROWS of no rows is BLANK; + 0 turns it into the real zero
     )
 
 -- Preserves BLANK() for missing HR records (prevents Planned - BLANK() = Planned zero-fill)
@@ -154,6 +155,13 @@ IF ( ISBLANK ( [Active Headcount at Period End] ), BLANK (), [Planned Headcount]
 ### Customers
 
 ```dax
+-- Customers with an ID only; anonymous customers cannot be counted.
+Purchases per Customer =
+DIVIDE (
+    CALCULATE ( [Transactions], NOT ISBLANK ( Fact_Transactions[CustomerID] ) ),
+    DISTINCTCOUNTNOBLANK ( Fact_Transactions[CustomerID] )
+)
+
 Anonymous Share =
 DIVIDE ( CALCULATE ( [Transactions], ISBLANK ( Fact_Transactions[CustomerID] ) ), [Transactions] )
 
@@ -184,6 +192,7 @@ The uplift is a comparison, not an effect: customers who identify themselves may
 | `Planned Headcount` | 174 operating stores | 1,421 | Q8 |
 | `Active Headcount at Period End` | Period end 2021-12-31 | 1,467 | Q5c |
 | `Staffing Gap at Period End` | Flagged stores (29) / other stores (145), stores below plan | 29 / 43 | Q5 |
+| `Purchases per Customer` | Year 2010 / year 2021 | 2.47 / 2.28 | Q17 |
 | `Anonymous Share` | 2010–2021 | 40.3% | Q7 |
 | `ATV Uplift` | 2010–2021 | +16.8% | Q7 |
 | `Flagged Stores` | 174 operating stores | 29 | Q3 |

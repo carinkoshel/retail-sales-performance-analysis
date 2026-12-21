@@ -12,7 +12,7 @@ The transactions are assumed to be recorded in current prices (a working assumpt
 
 | Choice | Reason |
 |---|---|
-| Consumer CPI (CPI) | The source files contain no CPI and no sector CPI was available; the CPI is the standard deflator for consumer spending |
+| Consumer price index (CPI) | The source files contain no CPI and no sector CPI was available; the CPI is the standard deflator for consumer spending |
 | Annual average inflation | Transactions were summed by calendar year, so the average CPI of the year is the matching deflator; the publisher describes this measure as suited to adjusting averages and calculating real wages and pensions |
 | Base year 2010 | First year of the comparison (2010 = 100) |
 | Same index for every store | Store rankings, flags and outliers are unaffected; only the level of revenue changes |
@@ -21,7 +21,7 @@ The transactions are assumed to be recorded in current prices (a working assumpt
 
 | Role | Reference |
 |---|---|
-| **Primary** | Czech Statistical Office (ČSÚ). *Průměrná roční míra inflace v ČR v roce 2021 byla 3,8 %* (table of average annual inflation 2000–2021; updated 12 January 2022). https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38- |
+| **Primary** (the page checked) | Czech Statistical Office (ČSÚ). *Průměrná roční míra inflace v ČR v roce 2021 byla 3,8 %* (table of average annual inflation 2000–2021; updated 12 January 2022). https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38- |
 | Same publisher, time series | ČSÚ. *Inflace – druhy, definice, tabulky* (series from 1997), linked from the page above. https://csu.gov.cz/mira_inflace |
 | Second reading of the same series | ČSÚ. *Statistical Yearbook of the Czech Republic 2023*, inflation rate chart. https://www.czso.cz/documents/10180/227723252/32019823gr08.pdf |
 | **Independent cross-check** | OECD, Main Economic Indicators: Consumer Price Index, all items, Czech Republic, annual growth rate, via FRED series CPALTT01CZA657N. https://fred.stlouisfed.org/data/CPALTT01CZA657N |
@@ -78,6 +78,7 @@ The headline in every document states −9.6% as recorded and −27.5% as condit
 |---|---|
 | Confirmed | Recorded amounts and their totals (787,418 transactions in the model); CPI values published by ČSÚ, cross-checked with OECD |
 | Working assumption | The amounts are in current prices and in CZK (Scenario A) |
+| Signal against Scenario A | The size of transactions did not change between 2010 and 2021 in any decile (at most 0.8%; query Q18), although consumer prices rose 24.7%. This is unusual for amounts in current prices and does not settle the question |
 | Conditional result | Real revenue −27.5%, real average transaction value −19.9%, split 31% / 69%: valid only under the working assumption |
 | Open question | Price basis and currency (clarification questions 1 and 7); not answerable in this case study |
 
