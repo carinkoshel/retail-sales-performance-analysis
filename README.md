@@ -64,7 +64,7 @@ Details: `3_Data_Quality/Data_Quality_Report.md`.
 
 ## How it was made
 
-Analyst-owned analytical design (business question, scope, KPI definitions, hypothesis testing, association-only wording, and validation standards), accelerated with an AI assistant for drafting code, tests, and documentation under review. Roles and cross-validation controls: `3_Data_Quality/AI_Augmented_Workflow_and_Validation.md`.
+The analyst set the business question, scope, KPI definitions and hypotheses, decided every conclusion and its association-only wording, and validated each figure with a second method, using an AI assistant to write most of the code and draft the documents. Roles and cross-validation controls: `3_Data_Quality/AI_Augmented_Workflow_and_Validation.md`.
 
 ## What is in this folder
 
