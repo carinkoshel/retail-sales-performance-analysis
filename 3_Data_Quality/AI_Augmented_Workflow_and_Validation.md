@@ -16,7 +16,7 @@ The analyst directed the work and owned the decisions. An AI assistant implement
 | Hypotheses and conclusions | Chose which drivers to test; decided the wording rules (associations, not causes; the forecast is supplementary) and accepted or rejected each conclusion | Ran the tests and drafted the findings |
 | Data model, KPI definitions, rules | Specified the definitions and approved each one | Wrote the SQL, Python, DAX and Power Query |
 | Code and tests | Reviewed the output, asked for audits and decided what is kept | Wrote the pipeline, the tests and the CI workflow; treated generated code as unverified until a test or a second method confirmed it |
-| Deliverables | Set the standard (impersonal past tense, bordered tables, one terminology file) and the structure | Drafted the documents, the PDF, the slide deck, the charts and the HTML dashboard prototype to that standard |
+| Deliverables | Set the standard (impersonal past tense, bordered tables, one terminology file) and the structure | Drafted the documents, the PDF, the charts and the HTML dashboard prototype to that standard |
 | Reviews | Commissioned the audits, including this remediation, and decided which findings to apply | Carried out the audits and the fixes, and reported what could not be verified |
 
 ## 2. Principles
