@@ -64,7 +64,7 @@ Details: `3_Data_Quality/Data_Quality_Report.md`.
 
 ## How it was made
 
-A human-directed, AI-assisted analytical project: the analyst set the question, scope, definitions and conclusions; Claude (Anthropic) implemented most of the code and documents under that direction. Roles and controls: `3_Data_Quality/AI_Augmented_Workflow_and_Validation.md`.
+A human-directed, AI-assisted analytical project: the analyst set the question, scope, definitions and conclusions; an AI assistant implemented most of the code and documents under that direction. Roles and controls: `3_Data_Quality/AI_Augmented_Workflow_and_Validation.md`.
 
 ## What is in this folder
 

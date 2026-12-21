@@ -8,9 +8,9 @@
 
 ## 1. Roles
 
-The analyst directed the work and owned the decisions. Claude (Anthropic), used through claude.ai, implemented most of the code and documents on the analyst's instructions and ran the checks. Nothing was accepted because the AI produced it: each result needed a test or a second method (section 2).
+The analyst directed the work and owned the decisions. An AI assistant implemented most of the code and documents on the analyst's instructions and ran the checks. Nothing was accepted because the AI produced it: each result needed a test or a second method (section 2).
 
-| Area | Analyst | Claude (implementation assistance) |
+| Area | Analyst | AI assistant (implementation assistance) |
 |---|---|---|
 | Problem framing and scope | Set the business question, the fictional case and its limits (no further data except public data; no data owner; the HTML dashboard is a one-time demonstration and the recurring report is proposed for Power BI); widened the staffing-only angle to a driver analysis | Proposed alternatives and questions on request |
 | Hypotheses and conclusions | Chose which drivers to test; decided the wording rules (associations, not causes; the forecast is supplementary) and accepted or rejected each conclusion | Ran the tests and drafted the findings |
