@@ -2,6 +2,10 @@
 
 An **Impact** column marks how much each version mattered, so a reader can scan for what counts without reading every row: **High** = a headline figure, conclusion, or data-trust issue changed; **Medium** = methodology strengthened, a gap closed, or a non-headline figure corrected; **Low** = wording, structure, code hygiene, or presentation only.
 
+**Status** Current version: 49 (21 December 2026). Versions 1–37 were developed before the repository was published on 15 December 2026; from version 38, every version is one or more commits, and the commit history gives the dates.
+
+**Since publication** Versions 38–49 are all Low impact: no headline figure, threshold or conclusion changed. They tightened wording, documentation and code safeguards (forecast guard, border handling in the geodata check).
+
 | v | Impact | Change | Effect on the result |
 |---|---|---|---|
 | 1 | High | First analysis: data checks, star schema, store and staffing analysis, dashboard demonstration | Revenue −9.6%, fewer transactions as the driver |
@@ -52,3 +56,4 @@ An **Impact** column marks how much each version mattered, so a reader can scan 
 | 46 | Low | README opening and Business case page 1: the transactions file is described as 787,422 source transaction records, with 787,418 transactions in the model after the 4 out-of-period rows were excluded; previously the opening gave only 787,418 | None |
 | 47 | Low | Supplementary forecast: `trend_forecast()` in `analytics.py` refuses degenerate input (flat series, incomplete 2015–2021 window, zero counts, an exact straight line) and prints the reason instead of a flat forecast; five cases tested in `test_period_and_flag.py`; output, dashboard note (English and Czech) and docs label it exploratory, not a business forecast | None on the source data: trend −940 a year, R² 0.965 and the 2022–2024 figures unchanged; on generated test data the forecast is now "not produced" instead of flat |
 | 48 | Low | README opening: "every figure can be reproduced from the raw files" replaced by "every analytical figure is reproducible using the documented pipeline and the original source files (not included in the repository: personal data)" | Wording only |
+| 49 | Low | Changelog: status line (current version and date) and a summary of what changed since publication | None |
