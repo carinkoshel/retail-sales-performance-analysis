@@ -64,7 +64,7 @@ Details: `3_Data_Quality/Data_Quality_Report.md`.
 
 ## How it was made
 
-The analyst set the business question, scope, KPI definitions and hypotheses, decided every conclusion and its association-only wording, and validated each figure with a second method, using an AI assistant to write most of the code and draft the documents. Roles and cross-validation controls: `3_Data_Quality/AI_Augmented_Workflow_and_Validation.md`.
+The analyst developed the analytical approach, defined the KPIs and hypotheses, interpreted the findings and validated every figure with a second method, using an AI assistant to write most of the code and draft the documentation. Roles and cross-validation controls: `3_Data_Quality/AI_Augmented_Workflow_and_Validation.md`.
 
 ## What is in this folder
 
