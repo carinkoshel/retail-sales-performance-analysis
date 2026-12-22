@@ -47,7 +47,7 @@ Details: `3_Data_Quality/Data_Quality_Report.md`.
 | Business framing | One question, a recommendation, and actions with proposed owners and measures (`1_Results/Business_Case.pdf`) |
 | Data quality | 51 checks, 32 scored rules, 38 logged issues with a treatment each; store regions corrected from coordinates (`3_Data_Quality`) |
 | SQL | Staging, star schema, integrity gates and analytical queries, run end to end from the raw files (`2_Analysis/sql`) |
-| Analytical method | Decomposition of the decline, price adjustment under a stated assumption, 13 hypotheses tested (`2_Analysis/Analysis_Evidence.xlsx`) |
+| Analytical method | Decomposition of the decline, price adjustment under a stated assumption, 14 hypotheses of which 13 could be tested (`2_Analysis/Analysis_Evidence.xlsx`) |
 | BI design | Star-schema model, DAX measures, Power Query import, row-level security, KPI monitoring plan (`4_BI_Model`) |
 | Communication | Business case, bilingual dashboard, Czech executive summary (`1_Results`) |
 
