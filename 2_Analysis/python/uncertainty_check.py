@@ -112,7 +112,9 @@ print(
     "4. r(area, revenue 2021) %.2f; r(log area, log revenue per m2) %.2f; r(plan, area) %.2f; r(plan, revenue) %.2f; r(headcount, revenue) %.2f; r(headcount, plan) %.2f"
     % (
         np.corrcoef(area, rev21)[0, 1],
-        np.corrcoef(np.log(area), np.log(rpm))[0, 1],
+        np.corrcoef(np.log(area[rpm > 0]), np.log(rpm[rpm > 0]))[
+            0, 1
+        ],  # no logarithm of zero
         np.corrcoef(plan, area)[0, 1],
         np.corrcoef(plan, rev21)[0, 1],
         np.corrcoef(H, rev21)[0, 1],

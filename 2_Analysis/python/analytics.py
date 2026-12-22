@@ -158,7 +158,11 @@ def main():
     # review flag: bottom-quartile revenue per m2 AND growth at or below the median
     s["review"] = (s.rpm <= s.rpm.quantile(0.25)) & (s.growth <= s.growth.median())
     # statistical outliers: robust z-score above 2.5 in absolute value (growth, or log revenue per m2)
-    s["z_growth"], s["z_rpm"] = robust_z(s.growth), robust_z(np.log(s.rpm))
+    # a store with zero revenue in 2021 stays in the scoring (same rule as SQL), but has no logarithm, so its z_rpm is missing
+    s["z_growth"], s["z_rpm"] = (
+        robust_z(s.growth),
+        robust_z(np.log(s.rpm.where(s.rpm > 0))),
+    )
     s["outlier"] = (s.z_growth.abs() > 2.5) | (s.z_rpm.abs() > 2.5)
 
     # Report 1: review flag, outliers and staffing against plan (flagged vs other stores, on both dates).
