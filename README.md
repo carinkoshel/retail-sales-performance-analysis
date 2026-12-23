@@ -79,7 +79,7 @@ Each folder answers one question.
 | Time and goal | Read |
 |---|---|
 | 5 minutes, the result | `1_Results/Business_Case.pdf` |
-| 15 minutes, explore | `1_Results/Dashboard_Interactive_Demo.html` (English and Czech; the *View as* selector previews row-level security) |
+| 15 minutes, explore | `1_Results/Dashboard_Interactive_Demo.html` (English and Czech; hover for details, click a store or region to open it; the *View as* selector previews row-level security) |
 | 30 minutes, the method | `4_BI_Model/Data_Model_Description.md`, `3_Data_Quality/Data_Quality_Report.md` |
 | Why these drivers and not others | `2_Analysis/Analysis_Evidence.xlsx`, sheet Hypotheses (tests, conclusions, data still needed) |
 | Verify a figure | `2_Analysis/Analysis_Evidence.xlsx`, then `2_Analysis/sql/04_Analytical_Queries.sql` |
