@@ -85,8 +85,7 @@ button.badge{border:0;cursor:pointer}button.badge:hover{background:#2A4675}
 .why{margin:0 0 10px;padding-left:17px;font-size:12px;line-height:1.5}.why li{margin:2px 0}.wh{font-size:12px;font-weight:700;margin:8px 0 3px}
 .hb.go{cursor:pointer;border-radius:4px}.hb.go:hover{background:var(--bg)}.spk{width:84px;height:22px;display:inline-block;vertical-align:middle}
 .i{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:6px;padding:0;border:1px solid var(--bd2);border-radius:50%;background:var(--pn);color:var(--mut);font-size:11px;font-weight:700;line-height:1;cursor:help;vertical-align:middle;position:relative}.i::after{content:"";position:absolute;inset:-10px}.i:hover{background:var(--ink);color:var(--pn)}
-.po{display:none}.basis{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--mut)}.basis b{color:var(--ink)}
-.act{border:1px solid var(--acc);background:var(--accb);color:var(--accx);border-radius:4px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}.act:hover{border-color:var(--accx)}
+.ctx label[hidden]{display:none}.po{display:none}.basis{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--mut)}.basis b{color:var(--ink)}
 .kt [data-tab]{border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .tw{overflow-x:auto}footer a{color:var(--accx)}
 svg[data-zk]{cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none}.zsel{fill:var(--acc);opacity:.22;pointer-events:none}
@@ -139,7 +138,7 @@ code{font-size:11px;background:var(--bg);padding:1px 4px;border-radius:3px}
 }
 @media print{
   body{background:#fff}
-  .ctl,nav,.seg,.pill-toggle,.close,.zh,.tip,.lnk,.nx,.i,.act{display:none!important}
+  .ctl,nav,.seg,.pill-toggle,.close,.zh,.tip,.lnk,.nx,.i{display:none!important}
   .po{display:inline}
   section{display:block!important;page-break-after:always}
   section:last-of-type{page-break-after:auto}
@@ -729,9 +728,9 @@ function renderOverview(){
 
   const dReal=l.reduce((q,s)=>q+s.revR[11],0)/l.reduce((q,s)=>q+s.revR[0],0)-1;
   const basis=(R?c2('<b>In 2010 prices.</b> Valid only if the recorded amounts are in current prices, which is not confirmed.','<b>V cenách roku 2010.</b> Platí jen tehdy, jsou-li zaznamenané částky v běžných cenách, což není potvrzeno.')
-    :c2(`<b>Open question:</b> if the amounts are in current prices, the change in real terms is <b>${pct(dReal)}</b>.`,`<b>Otevřená otázka:</b> jsou-li částky v běžných cenách, reálná změna je <b>${pct(dReal)}</b>.`))+info(R?t('ov_sub_r'):t('ov_sub_n'));
+    :c2(`<b>Open question:</b> if the amounts are in current prices, the change in real terms is <b>${pct(dReal)}</b>. Tick “Adjust for inflation” to see it.`,`<b>Otevřená otázka:</b> jsou-li částky v běžných cenách, reálná změna je <b>${pct(dReal)}</b>. Zobrazíte ji volbou „Očistit o inflaci“.`))+info(R?t('ov_sub_r'):t('ov_sub_n'));
   $('#v-overview').innerHTML=`
-    <div class="hdr"><span class="q-pill">${t('q_ov')}</span><h2>${head}</h2><div class="basis"><span>${basis}</span><button type="button" class="act" id="swReal">${R?c2('Back to recorded amounts','Zpět na zaznamenané částky'):c2('Show in 2010 prices','Zobrazit v cenách roku 2010')} →</button></div></div>
+    <div class="hdr"><span class="q-pill">${t('q_ov')}</span><h2>${head}</h2><div class="basis"><span>${basis}</span></div></div>
     <div class="ks">
       ${kp(R?t('k_rev_r'):t('k_rev_n'),abbr(rev[11]),(dRev<0?'▼ ':'▲ ')+pct(dRev)+' '+t('vs10'),dRev<0?'dn':'up',R?t('def_rev_r'):t('def_rev_n'),1)}
       ${kp(t('k_rec'),fmt(rec[11]),(dC<0?'▼ ':'▲ ')+pct(dC)+' '+t('vs10'),dC<0?'dn':'up',t('def_rec'),1)}
@@ -1140,7 +1139,7 @@ function renderChrome(){
   renderScopeSelects();
   $('#badge').title=st.mode==='all'?'':c2('Show all stores','Zobrazit všechny prodejny');$('#badge').disabled=st.mode==='all';
   $('#badge').textContent=(st.mode==='all'?'':'✕ ')+(st.mode==='all'?t('b_all'):st.mode==='region'?t('b_reg',st.val):t('b_sto',(S.find(s=>String(s.id)===st.val)||{}).name));
-  $('#ctx').innerHTML=`<div>${c2('Period <b>2010–2021</b> · Headcount <b>31 Dec 2021</b> · Currency <b>CZK</b>','Období <b>2010–2021</b> · Personál <b>31. 12. 2021</b> · Měna <b>CZK</b>')}${info(t('ctx_base'))}</div><div class="ctx-right"><label><input type="checkbox" id="real" ${st.real?'checked':''}> ${t('price_toggle')}</label><button type="button" class="trust-pill" data-tab="governance">${t('trust_btn')}</button></div>`;
+  $('#ctx').innerHTML=`<div>${c2('Period <b>2010–2021</b> · Headcount <b>31 Dec 2021</b> · Currency <b>CZK</b>','Období <b>2010–2021</b> · Personál <b>31. 12. 2021</b> · Měna <b>CZK</b>')}${info(t('ctx_base'))}</div><div class="ctx-right"><label${st.tab==='customers'||st.tab==='governance'?' hidden':''}><input type="checkbox" id="real" ${st.real?'checked':''}> ${t('price_toggle')}</label><button type="button" class="trust-pill" data-tab="governance">${t('trust_btn')}</button></div>`;
   $('#ft').innerHTML=lang==='cs'
     ?'Zdroj: 9 souborů CSV (787 422 řádků v <code>Uctenka.csv</code>, v modelu 787 418 transakcí, 174 provozovaných prodejen); kraje opraveny dle <code>Region_Corrections.csv</code>; reálné částky v cenách 2010 podle průměrné roční míry inflace ČSÚ (<a href="https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38-" target="_blank" rel="noopener">csu.gov.cz</a>; kontrola OECD FRED CPALTT01CZA657N).'
     :'Source: 9 CSV extract files (787,422 rows in <code>Uctenka.csv</code>, 787,418 transactions in the model, 174 operating stores); 9 store regions fixed via <code>Region_Corrections.csv</code>; real (2010 prices) deflated with the average annual consumer price inflation of the Czech Statistical Office (ČSÚ, <a href="https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38-" target="_blank" rel="noopener">csu.gov.cz</a>; cross-checked with OECD FRED CPALTT01CZA657N).';
@@ -1189,7 +1188,6 @@ document.addEventListener('click',e=>{
   const tb=e.target.closest('[data-tab]');if(tb){st.tab=tb.dataset.tab;render();window.scrollTo(0,0);return}
   const sv=e.target.closest('[data-sv]');if(sv){st.storeView=sv.dataset.sv;render();return}
   const idEl=e.target.closest('[data-id]');if(idEl){st.sel=+idEl.dataset.id;if(st.tab!=='stores')st.tab='stores';render();if(!inView($('#card')))$('#card').scrollIntoView({block:'start'});return}
-  if(e.target.id==='swReal'){st.real=!st.real;render();$('#swReal').focus({preventScroll:true});hideTip();return}
   const gp=e.target.closest('[data-grp]');if(gp){st.grp=st.grp===gp.dataset.grp?'':gp.dataset.grp;document.querySelectorAll('[data-grp]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.grp===st.grp));dimGroup(st.grp);return}
   const rg=e.target.closest('[data-reg]');if(rg){st.mode='region';st.val=rg.dataset.reg;st.sel=null;st.tab='stores';render();window.scrollTo(0,0);return}
   if(e.target.id==='badge'){st.mode='all';st.val='';st.sel=null;render();return}
