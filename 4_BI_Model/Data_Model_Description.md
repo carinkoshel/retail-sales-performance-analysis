@@ -62,7 +62,7 @@ All relationships are one-to-many with single-direction filtering. Bidirectional
 ## 5. Limitations
 
 - The model was designed on the nine files provided; a refresh schedule and data owner were not defined.
-- The unit of `PlannedHeadcount` (people or FTE) and of the warehouse area are working assumptions (clarification questions 2 and 9 in `3_Data_Quality/Data_Owner_Questions.md`).
+- The unit of `PlannedHeadcount` (people or FTE) and of the warehouse area are working assumptions (clarification questions 2 and 8 in `3_Data_Quality/Data_Owner_Questions.md`).
 
 ## 6. Store performance columns and the review flag
 

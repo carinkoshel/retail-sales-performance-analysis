@@ -70,7 +70,7 @@ The business actions 1–5 are defined in `1_Results/Business_Case.pdf` (page 4)
 | Days 1–60 | Action 3: find out why regular customers buy less often | 71% of the decline is outside the flagged stores | Purchase history per customer; a customer survey |
 | Days 31–60 | Run the monthly cycle twice and test the escalation path | Proves the runbook (sections 3–4) | Report owner |
 | Days 31–60 | Run the row-level security tests T1–T12 | Access must be proven before wider rollout | Power BI Service |
-| Days 30–90 | Action 4: check the staffing plan against workload | The plan follows area, not revenue or transactions; whether it should is untested | Workload data: transactions, opening hours, format, service time, footfall (questions 2 and 12) |
+| Days 30–90 | Action 4: check the staffing plan against workload | The plan follows area, not revenue or transactions; whether it should is untested | Workload data: transactions, opening hours, format, service time, footfall (questions 2 and 11) |
 | Days 60–90 | Action 5: explain the average transaction value, only if action 1 confirms current prices | About 69% of the real decline would then be unexplained | Item-level price and mix data; not in this extract |
 | Later | Customer identification experiment (section 7) | The +17% is probably selection bias, so it does not justify an investment now | Test and matched control stores, 8–12 weeks |
 | Later | Monthly instead of yearly readings; public data on competitors and local income | Timing, seasonality and differences between stores | Transactions data; public statistics |

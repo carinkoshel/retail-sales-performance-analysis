@@ -77,7 +77,7 @@ How the filters reach the other tables:
 | Registration kept as a year only | Reduces re-identification risk; no measure needs the date |
 | A customer is visible to every store where they shopped | Customers are not assigned to one store: the regional manager of Jihočeský sees 14,337 of 18,283 customers (78%), because most customers also bought in that region. Only their transactions in permitted stores are visible. If customer attributes must be restricted further (for example to a home store), that is a business decision and needs a different bridge |
 | Review flag and growth computed at refresh in `Dim_Store` | A DAX measure under RLS cannot see the whole network; the refresh-time column ranks each store against all stores and shows only the permitted rows |
-| Network benchmarks (for example the chain median) | Not part of the model yet. Showing chain-wide aggregates to a store manager discloses information about other stores; it needs an explicit business decision (clarification question 11, `3_Data_Quality/Data_Owner_Questions.md`) and, if approved, a separate one-row aggregate table |
+| Network benchmarks (for example the chain median) | Not part of the model yet. Showing chain-wide aggregates to a store manager discloses information about other stores; it needs an explicit business decision (clarification question 10, `3_Data_Quality/Data_Owner_Questions.md`) and, if approved, a separate one-row aggregate table |
 | Consumers get the workspace Viewer role | Admin, Member and Contributor bypass RLS. Build permission lets Viewers query the dataset, but RLS still applies to them |
 
 ## 5. Behaviour to expect

@@ -88,7 +88,7 @@ The tests print one of these labels on every line, and `[SKIPPED]` where the sou
 | Power Query read the four reference files from `SourceFolder`, where they do not exist | Remediation inspection of the file paths | Single parameter `ProjectRoot`; `SourceFolder` and `ReferenceFolder` derived from it; `ReadReferenceCsv` for reference files; path test added |
 | Power Query CPI: the 2010 rate is blank in the CSV, so the cumulative product was null for every year | Remediation inspection of `Ref_CPI` | Base year set to 100 explicitly; later blank rates and gaps raise an error; regression test against SQL added |
 | RLS design: no `UserAccess` table in the model, no default deny for executives, customers protected only by a visual filter, anonymous transactions lost under a customer filter | Remediation review of the security design | `UserAccess` and `Customer_Store` loaded; one role with grants as data; `CustomerKey` 0 for anonymous transactions; logic test added; design and testing separated |
-| Recommendation "re-base the staffing plan on revenue" was not supported: revenue is not a staffing driver, and the reason the plan follows area is unknown | Remediation review of the recommendations | Replaced everywhere by a review of the plan against workload, split into observation, possible explanation, hypothesis and the data needed (clarification question 12) |
+| Recommendation "re-base the staffing plan on revenue" was not supported: revenue is not a staffing driver, and the reason the plan follows area is unknown | Remediation review of the recommendations | Replaced everywhere by a review of the plan against workload, split into observation, possible explanation, hypothesis and the data needed (clarification question 11) |
 | Causal wording ("does not drive", "drag down", "all of it because", "the decline is not noise"); r = −0.06 used as evidence about revenue per m² | Remediation wording sweep | Association wording; both correlations stated with what they measure; bootstrap assumptions stated |
 | Driver tree image showed the lookup-region range (−1.9% to −17.3%), the 30 Sep 2022 staffing count (33 of 145) and 3,372 | Remediation review of the PDF | Image corrected to −1.8% to −18.6%, 43 of 145 (31 Dec 2021) and 3,373 |
 | "Data as of 30 September 2022" mixed the extract end, the last complete month and the comparison period | Remediation date sweep | The three dates stated separately everywhere |
@@ -101,8 +101,8 @@ The tests print one of these labels on every line, and `[SKIPPED]` where the sou
 - Power Query M and DAX have been checked by static tests and their logic re-implemented in Python, but they have not run in Power BI Desktop.
 - Reconciliation of the Power BI model with the SQL totals.
 - Row-level security tests T1–T12 in Power BI Desktop and the Power BI Service.
-- Network benchmarks for restricted users: a business decision (clarification question 11).
-- Workload data for the staffing review: not in the extract (clarification question 12).
+- Network benchmarks for restricted users: a business decision (clarification question 10).
+- Workload data for the staffing review: not in the extract (clarification question 11).
 
 ## 7. Limits of the method
 

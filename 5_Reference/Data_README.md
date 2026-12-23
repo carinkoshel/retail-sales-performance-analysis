@@ -10,7 +10,7 @@
 
 | File | Rows | Delimiter | Encoding | Content |
 |---|---|---|---|---|
-| `Uctenka.csv` | 787,422 | `;` | UTF-8 with BOM | One row per transaction |
+| `Uctenka.csv` | 787,422 | `;` | UTF-8 with BOM | One row per transaction, amounts in CZK |
 | `zamestnanec.csv` | 1,730 | `;` | Windows-1250 | Employees |
 | `zakaznik.csv` | 18,283 | `,` | Windows-1250 | Customers |
 | `Adresa.csv` | 21,032 | `;` | Windows-1250 | Addresses with coordinates |
@@ -39,5 +39,5 @@ Formats: decimal comma, dates as text `dd.mm.yyyy`, Czech characters. A default 
 
 - `Uctenka.csv` holds 787,422 rows. Four rows dated 2023–2024 are anomalous and excluded from the model, which keeps 787,418 transactions. The continuous data runs from 1 January 2010 to 9 October 2022; September 2022 is the last complete month and October 2022 is partial. Comparisons use the full years 2010–2021.
 - The extract is closed, so findings describe the data provided and not the current business.
-- No product, cost or margin data exists. Amounts are assumed to be in current prices and in CZK; neither is confirmed; the real-terms view uses the CZSO consumer CPI.
+- No product, cost or margin data exists. All amounts are in CZK. They are assumed to be in current prices, which is not confirmed; the real-terms view uses the CZSO consumer CPI.
 - The data dictionary (every model column with its Czech source name, description and sensitivity) is in `4_BI_Model/Data_Catalogue.xlsx`, sheet Data Dictionary.

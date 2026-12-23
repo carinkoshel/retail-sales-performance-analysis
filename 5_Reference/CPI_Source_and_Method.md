@@ -77,10 +77,10 @@ The headline in every document states −9.6% as recorded and −27.5% as condit
 | Status | Item |
 |---|---|
 | Confirmed | Recorded amounts and their totals (787,418 transactions in the model); CPI values published by ČSÚ, cross-checked with OECD |
-| Working assumption | The amounts are in current prices and in CZK (Scenario A) |
+| Working assumption | The amounts are in current prices (Scenario A) |
 | Signal against Scenario A | The size of transactions did not change between 2010 and 2021 in any decile (at most 0.8%; query Q18), although consumer prices rose 24.7%. This is unusual for amounts in current prices and does not settle the question |
 | Conditional result | Real revenue −27.5%, real average transaction value −19.9%, split 31% / 69%: valid only under the working assumption |
-| Open question | Price basis and currency (clarification questions 1 and 7); not answerable in this case study |
+| Open question | Price basis (clarification question 1); not answerable in this case study |
 
 The deflator in Scenario A is the all-items CPI; a food and goods index from ČSÚ would give a somewhat different level, but not a different direction, and it is not used.
 
@@ -88,4 +88,4 @@ The deflator in Scenario A is the all-items CPI; a food and goods index from ČS
 
 - The CPI is a general consumer CPI, not the chain's own prices, which may have moved differently.
 - Annual averages ignore price changes inside a year.
-- The amounts were assumed to be in CZK and in current prices; this is question 1 for the data owner (`3_Data_Quality/Data_Owner_Questions.md`).
+- The amounts (CZK) were assumed to be in current prices; this is question 1 for the data owner (`3_Data_Quality/Data_Owner_Questions.md`).

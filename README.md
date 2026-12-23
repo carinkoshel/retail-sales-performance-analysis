@@ -21,7 +21,7 @@ Regions, seasons, weekdays, opening hours and customer groups did not explain th
 
 ## Data checked before it was trusted
 
-Nine source files, 787,422 transaction records, 1,730 employees and 18,283 customers. Four records dated 2023–2024 were excluded, which leaves 787,418 transactions from January 2010 to 9 October 2022. Comparisons use the full years 2010–2021.
+Nine source files, 787,422 transaction records with amounts in CZK, 1,730 employees and 18,283 customers. Four records dated 2023–2024 were excluded, which leaves 787,418 transactions from January 2010 to 9 October 2022. Comparisons use the full years 2010–2021.
 
 - **51 validation checks and 32 scored rules** in 7 dimensions: data quality index 94.8%.
 - **38 issues logged,** each with evidence, impact and treatment; 5 remain open.

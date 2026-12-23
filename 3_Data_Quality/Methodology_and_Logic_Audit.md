@@ -83,7 +83,7 @@ Pending: the Power BI report and its reconciliation, and the security tests T1â€
 | A1 | Every figure in the summary is reproduced by a query and a second method | `3_Data_Quality/AI_Augmented_Workflow_and_Validation.md`, section 3 | Met |
 | A2 | The pipeline runs from the source files to the figures in under 2 minutes with no manual step | `run_sqlite.py` (about 45 s) | Met |
 | A3 | All integrity, join and calendar gates return 0 and the five test suites pass | `2_Analysis/tests`; CI workflow | Met |
-| A4 | Each assumption has a question, an owner and a stated effect if wrong | `3_Data_Quality/Data_Owner_Questions.md` (12 questions) | Met |
+| A4 | Each assumption has a question, an owner and a stated effect if wrong | `3_Data_Quality/Data_Owner_Questions.md` (11 questions) | Met |
 | A5 | Headline results are given with their conditions and intervals | `2_Analysis/Analysis_Evidence.xlsx`, sheet Uncertainty | Met |
 | A6 | Personal data (names, e-mails, birth dates) are not in the model | `4_BI_Model/Data_Model_Description.md` | Met |
 | A7 | The Power BI model matches the SQL totals (rows, revenue, headcount) | `2_Analysis/Analysis_Evidence.xlsx`, sheet Reconciliation | Pending, with the proposed Power BI monitoring report |
