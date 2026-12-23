@@ -68,6 +68,11 @@ section{display:none}section.on{display:block}
 .seg button.on{background:var(--nav);color:#fff}
 .pill-toggle{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:4px 9px;cursor:pointer}
 svg{display:block;width:100%;height:auto;font-family:inherit}
+.zbar{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:6px;min-height:34px}
+.zh{font-size:12px;color:var(--mut);flex:1 1 200px;min-width:0}.zh b{color:var(--ink)}
+.zbar .seg button{min-width:32px;padding:6px 10px;font-size:12px;color:var(--ink)}
+.zbar .seg button:hover:not(:disabled){background:var(--bg)}.zbar .seg button:disabled{color:var(--bd2);cursor:default}
+svg[data-zk]{cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none}.zsel{fill:var(--acc);opacity:.22;pointer-events:none}
 svg text{font-size:11px}.mt{fill:var(--mut)}.tx{fill:var(--ink)}.gl{stroke:var(--ln);stroke-width:1}.ax{stroke:var(--bd2);stroke-width:1}.bd{font-weight:700}
 table{width:100%;border-collapse:collapse;font-size:12px;border:1px solid var(--bd)}
 th,td{border:1px solid var(--ln);padding:7px 9px;text-align:left;vertical-align:middle}
@@ -116,7 +121,7 @@ code{font-size:11px;background:var(--bg);padding:1px 4px;border-radius:3px}
 }
 @media print{
   body{background:#fff}
-  .ctl,nav,.seg,.pill-toggle,.close{display:none!important}
+  .ctl,nav,.seg,.pill-toggle,.close,.zh{display:none!important}
   section{display:block!important;page-break-after:always}
   section:last-of-type{page-break-after:auto}
   .pn,.ks,.kt,.callout{break-inside:avoid;page-break-inside:avoid}
@@ -456,7 +461,7 @@ cs:{
 }};
 
 let lang='en';
-const st={tab:'overview',mode:'all',val:'',real:false,fc:false,storeView:'quad',metric:'growth',sel:null,showAllFlagged:false};
+const st={tab:'overview',mode:'all',val:'',real:false,fc:false,storeView:'quad',metric:'growth',sel:null,showAllFlagged:false,zoom:{}};
 const $=q=>document.querySelector(q);
 const t=(k,...a)=>{const v=L[lang][k]!==undefined?L[lang][k]:L.en[k];return typeof v==='function'?v(...a):v};
 const dec=(x,d=1)=>{const s=x.toFixed(d);return lang==='cs'?s.replace('.',','):s};
@@ -533,22 +538,47 @@ function barChartSvg(v,fc){
   return s+`</svg>`;
 }
 
+// Line chart with zoom: the year range per chart is kept in st.zoom; the index base stays 2010 = 100
+const ZC={},zr=k=>st.zoom[k]||[0,11];
+function lineChart(sr,o){ZC[o.z]={sr,o};return `<div data-zw="${o.z}">${zoomInner(o.z)}</div>`}
+function zoomHint(k){
+  const [a,b]=zr(k);
+  return b-a>=11?(lang==='cs'?'Tažením přes graf přiblížíte vybrané roky.':'Drag across the chart to zoom into a range of years.')
+    :`<b>${2010+a}–${2010+b}</b> · ${lang==='cs'?'základ zůstává 2010 = 100, svislá osa je přiblížená':'base stays 2010 = 100, vertical axis is zoomed'}`;
+}
+function zoomInner(k){
+  const {sr,o}=ZC[k],[a,b]=zr(k),cs=lang==='cs',full=b-a>=11;
+  const bt=(z,txt,lab,off)=>`<button type="button" data-zb="${z}" aria-label="${lab}" title="${lab}" ${off?'disabled':''}>${txt}</button>`;
+  return `<div class="zbar"><span class="zh">${zoomHint(k)}</span><div class="seg">${
+    bt('in','+',cs?'Přiblížit':'Zoom in',b-a<=2)}${bt('out','−',cs?'Oddálit':'Zoom out',full)}${
+    bt('left','‹',cs?'Dřívější roky':'Earlier years',a<=0)}${bt('right','›',cs?'Pozdější roky':'Later years',b>=11)}${
+    bt('reset',cs?'Celé období':'Reset',cs?'Zobrazit celé období':'Show all years',full)}</div></div>${lineChartSvg(sr,o)}`;
+}
+function setZoom(k,a,b){
+  st.zoom[k]=[Math.max(0,a),Math.min(11,b)];
+  const w=document.querySelector(`[data-zw="${k}"]`),f=document.activeElement&&document.activeElement.dataset.zb;
+  w.innerHTML=zoomInner(k);
+  if(f){const n=w.querySelector(`[data-zb="${f}"]:not(:disabled)`)||w.querySelector('[data-zb]:not(:disabled)');if(n)n.focus()}
+}
 function lineChartSvg(sr,o={}){
-  const W=o.w||920,H=o.h||245,x0=48,x1=W-(o.pad||205),y0=H-34,hh=H-60;
-  let all=[];sr.forEach(q=>{q.i=q.v.map(a=>a/q.v[0]*100);all=all.concat(q.i)});
-  const lo=Math.min(65,Math.floor((Math.min(...all)-3)/5)*5),hi=Math.max(105,Math.ceil((Math.max(...all)+3)/5)*5);
-  const Y=a=>y0-(a-lo)/(hi-lo)*hh,X=i=>x0+i*(x1-x0)/11;
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.lab||''}">`;
-  const step=hi-lo>50?15:10;
-  for(let g=lo;g<=hi;g+=step)s+=`<line class="gl" x1="${x0}" x2="${x1}" y1="${Y(g)}" y2="${Y(g)}"/><text class="mt" x="${x0-8}" y="${Y(g)+4}" text-anchor="end">${g}</text>`;
-  s+=`<line x1="${x0}" x2="${x1}" y1="${Y(100)}" y2="${Y(100)}" stroke="var(--bd2)" stroke-dasharray="3 3"/>`;
-  [0,2,4,6,8,10,11].forEach(i=>s+=`<text class="mt" x="${X(i)}" y="${y0+17}" text-anchor="middle">${2010+i}</text>`);
-  const ends=sr.map(q=>({q,y:Y(q.i[11])})).sort((a,b)=>a.y-b.y);
+  const W=o.w||920,H=o.h||245,x0=48,x1=W-(o.pad||205),y0=H-34,hh=H-60,[z0,z1]=zr(o.z),full=z1-z0>=11;
+  let all=[];sr.forEach(q=>{q.i=q.v.map(a=>a/q.v[0]*100);all=all.concat(q.i.slice(z0,z1+1))});
+  const mn=Math.min(...all),mx=Math.max(...all),step=full?0:[1,2,5,10,20,50,100].find(k=>(mx-mn)/k<=4)||200;
+  const lo=full?Math.min(65,Math.floor((mn-3)/5)*5):Math.floor((mn-step*.2)/step)*step,hi=full?Math.max(105,Math.ceil((mx+3)/5)*5):Math.ceil((mx+step*.2)/step)*step;
+  const Y=a=>y0-(a-lo)/(hi-lo)*hh,X=i=>x0+(i-z0)*(x1-x0)/(z1-z0);
+  ZC[o.z].g={W,x0,x1,y0,yt:y0-hh};
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.lab||''} ${2010+z0}–${2010+z1}" data-zk="${o.z}">`;
+  const gs=full?(hi-lo>50?15:10):step;
+  for(let g=lo;g<=hi;g+=gs)s+=`<line class="gl" x1="${x0}" x2="${x1}" y1="${Y(g)}" y2="${Y(g)}"/><text class="mt" x="${x0-8}" y="${Y(g)+4}" text-anchor="end">${g}</text>`;
+  if(lo<=100&&hi>=100)s+=`<line x1="${x0}" x2="${x1}" y1="${Y(100)}" y2="${Y(100)}" stroke="var(--bd2)" stroke-dasharray="3 3"/>`;
+  const nx=X(z0+1)-X(z0)<36?2:1;
+  for(let i=z0;i<=z1;i++)if(full?i%2===0||i===11:(z1-i)%nx===0)s+=`<text class="mt" x="${X(i)}" y="${y0+17}" text-anchor="middle">${2010+i}</text>`;
+  const ends=sr.map(q=>({q,y:Y(q.i[z1])})).sort((a,b)=>a.y-b.y);
   for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<15)ends[k].y=ends[k-1].y+15;
-  sr.forEach(q=>s+=`<polyline fill="none" stroke-width="2.6" style="stroke:${q.c}" points="${q.i.map((a,i)=>X(i).toFixed(1)+','+Y(a).toFixed(1)).join(' ')}"/>`);
-  sr.forEach(q=>s+=`<circle cx="${X(11).toFixed(1)}" cy="${Y(q.i[11]).toFixed(1)}" r="3.5" style="fill:${q.c}"/>`);
-  ends.forEach(e=>s+=`<text class="bd" x="${x1+8}" y="${e.y+4}" style="fill:${e.q.c}">${e.q.n}: ${dec(e.q.i[11],1)}</text>`);
-  return s+`</svg>`;
+  sr.forEach(q=>s+=`<polyline fill="none" stroke-width="2.6" style="stroke:${q.c}" points="${q.i.slice(z0,z1+1).map((a,i)=>X(z0+i).toFixed(1)+','+Y(a).toFixed(1)).join(' ')}"/>`);
+  sr.forEach(q=>{for(let i=full?z1:z0;i<=z1;i++)s+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(q.i[i]).toFixed(1)}" r="3.5" style="fill:${q.c}"/>`});
+  ends.forEach(e=>s+=`<text class="bd" x="${x1+8}" y="${e.y+4}" style="fill:${e.q.c}">${e.q.n}: ${dec(e.q.i[z1],1)}</text>`);
+  return s+`<rect class="zsel" x="0" y="${y0-hh}" width="0" height="${hh}"/></svg>`;
 }
 
 function quadrantSvg(l,defl,q25,medG){
@@ -669,11 +699,11 @@ function renderOverview(){
       </div>
       <div class="pn s12">
         <div class="pn-head"><div><div class="ct">${t('idx_t')}</div><div class="cs">${t('idx_s')}</div></div></div>
-        ${lineChartSvg([
+        ${lineChart([
           {n:t('s_rec'),v:rec,c:'var(--acc)'},
           {n:R?t('s_avg_r'):t('s_avg_n'),v:avg,c:'var(--pos)'},
           {n:R?t('s_rev_r'):t('s_rev_n'),v:rev,c:'var(--ink)'}
-        ],{lab:t('idx_t'),pad:205})}
+        ],{z:'ov',lab:t('idx_t'),pad:205})}
       </div>
     </div>
     ${kt(R?t('ov_kt_r',pct(dC),pct(dRev),pct(dAvg),share):t('ov_kt_n',pct(dC),pct(dRev)))}`;
@@ -698,7 +728,7 @@ function storeDetailHtml(s,defl){
       <span>${t('kv_an')}</span><span>${dec(s.anonSh*100,1)}%</span>
     </div>
     ${geoNote?`<div class="callout pos" style="margin-bottom:10px">${lang==='cs'?`<b>Oprava kraje (DQ32):</b> Zdrojový <code>ObecKraj</code> přiřadil kraj „${geoNote.old}“; souřadnice potvrzují kraj <b>${geoNote.fix}</b>.`:`<b>Region fix (DQ32):</b> Source <code>ObecKraj</code> lookup assigned “${geoNote.old}”; store coordinates verify <b>${geoNote.fix}</b>.`}</div>`:''}
-    ${lineChartSvg([{n:t('s_store'),v:sSer,c:'var(--acc)'},{n:t('s_net'),v:net,c:'var(--ink)'}],{w:440,h:195,pad:145,lab:s.name})}`;
+    ${lineChart([{n:t('s_store'),v:sSer,c:'var(--acc)'},{n:t('s_net'),v:net,c:'var(--ink)'}],{z:'st',w:440,h:195,pad:145,lab:s.name})}`;
 }
 
 function renderStores(){
@@ -1041,10 +1071,42 @@ document.addEventListener('click',e=>{
   const tb=e.target.closest('[data-tab]');if(tb){st.tab=tb.dataset.tab;render();window.scrollTo(0,0);return}
   const sv=e.target.closest('[data-sv]');if(sv){st.storeView=sv.dataset.sv;render();return}
   const idEl=e.target.closest('[data-id]');if(idEl){st.sel=+idEl.dataset.id;if(st.tab!=='stores')st.tab='stores';render();return}
+  const zb=e.target.closest('[data-zb]');
+  if(zb){
+    const k=zb.closest('[data-zw]').dataset.zw,[a,b]=zr(k),m=zb.dataset.zb;
+    if(m==='in')setZoom(k,b-a>3?a+1:a+(b-a>2?1:0),b-a>3?b-1:b);
+    else if(m==='out')setZoom(k,a-1,b+1);
+    else if(m==='left')setZoom(k,a-1,b-1);
+    else if(m==='right')setZoom(k,a+1,b+1);
+    else setZoom(k,0,11);
+    return;
+  }
   if(e.target.id==='clr'){st.sel=null;render();return}
   if(e.target.id==='togFlag'){st.showAllFlagged=!st.showAllFlagged;render();return}
   if(e.target.id==='lang'){lang=lang==='en'?'cs':'en';render();return}
 });
+// Zoom and read-out on the line charts: drag to select years, move the pointer to read values
+let zd=null;
+const zYear=(svg,e)=>{const k=svg.dataset.zk,g=ZC[k].g,[a,b]=zr(k),r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*g.W;return Math.max(a,Math.min(b,a+Math.round((x-g.x0)/(g.x1-g.x0)*(b-a))))};
+const zMark=(svg,i,j)=>{const k=svg.dataset.zk,g=ZC[k].g,[a,b]=zr(k),X=n=>g.x0+(n-a)*(g.x1-g.x0)/(b-a),m=svg.querySelector('.zsel'),l=X(Math.min(i,j)),w=X(Math.max(i,j))-l;m.setAttribute('x',w?l:l-.75);m.setAttribute('width',w||1.5)};
+const zRead=(svg,i)=>{const k=svg.dataset.zk;svg.closest('[data-zw]').querySelector('.zh').innerHTML=`<b>${2010+i}</b> · `+ZC[k].sr.map(q=>`<span style="color:${q.c}">${q.n}: <b style="color:inherit">${dec(q.i[i],1)}</b></span>`).join(' · ')};
+const zClear=svg=>{svg.querySelector('.zsel').setAttribute('width',0);svg.closest('[data-zw]').querySelector('.zh').innerHTML=zoomHint(svg.dataset.zk)};
+document.addEventListener('pointerdown',e=>{
+  const v=e.target.closest('svg[data-zk]');if(!v||e.button)return;
+  zd={v,a:zYear(v,e)};zd.b=zd.a;v.setPointerCapture(e.pointerId);zMark(v,zd.a,zd.a);zRead(v,zd.a);
+});
+document.addEventListener('pointermove',e=>{
+  if(zd){zd.b=zYear(zd.v,e);zMark(zd.v,zd.a,zd.b);
+    zd.v.closest('[data-zw]').querySelector('.zh').innerHTML=`<b>${2010+Math.min(zd.a,zd.b)}–${2010+Math.max(zd.a,zd.b)}</b>`;return}
+  const v=e.target.closest&&e.target.closest('svg[data-zk]');if(v){const i=zYear(v,e);zMark(v,i,i);zRead(v,i)}
+});
+document.addEventListener('pointerup',()=>{
+  if(!zd)return;const {v,a,b}=zd;zd=null;if(a===b)return;
+  let l=Math.min(a,b),r=Math.max(a,b);if(r-l<2){if(r<11)r++;else l--}
+  setZoom(v.dataset.zk,l,r);
+});
+document.addEventListener('pointercancel',()=>{if(zd){zClear(zd.v);zd=null}});
+document.addEventListener('pointerout',e=>{const v=e.target.closest&&e.target.closest('svg[data-zk]');if(v&&!zd&&e.pointerType==='mouse'&&!v.contains(e.relatedTarget))zClear(v)});
 document.addEventListener('change',e=>{
   if(e.target.id==='scopeMode'){st.mode=e.target.value;st.sel=null;renderScopeSelects();render()}
   else if(e.target.id==='scopeVal'){st.val=e.target.value;st.sel=null;render()}
