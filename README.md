@@ -12,7 +12,7 @@
 
 1. **Fewer transactions, not smaller ones.** Transactions fell 9.5%; the average transaction value stayed at about 3,150.
 2. **Customers stayed but bought less often.** Among customers with an ID, the number of buying customers fell 2.4% and purchases per customer fell 7.6%.
-3. **29 stores stand out, but they are not the whole story.** They hold 13% of 2010 revenue and 29% of the decline. The other 71% is spread across the chain.
+3. **29 stores are the place to start, not the explanation.** They hold 13% of 2010 revenue and 29% of the decline. Low growth is part of the selection rule, so a share of about this size is expected; the other 71% is spread across the chain.
 4. **One assumption needs confirming first.** If the amounts are in current prices, revenue fell 27.5% in real terms, because consumer prices rose 24.7%. The data gives a reason for caution, so both readings are reported.
 
 **Recommendation:** confirm the price basis, review the 29 stores (20 of them first), and find out why regular customers buy less often. The staffing plan also needs a check: it follows floor area, while revenue does not.

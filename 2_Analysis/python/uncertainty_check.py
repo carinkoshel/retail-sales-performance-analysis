@@ -122,3 +122,63 @@ print(
     )
 )
 print("5. Nominal ATV by year:", " ".join(f"{v:.0f}" for v in R.sum(0) / N.sum(0)))
+
+# 6. How much of the flagged stores' share of the decline comes from the rule itself? Low growth is part of the rule, so the
+#    group must fall faster. Growth is shuffled between stores 5,000 times and the same rule is applied to the shuffled values.
+base, area_all = R[keep, 0], area
+
+
+def review_rule(revenue, growth):
+    """The review flag: bottom-quartile revenue per m2 and growth at or below the median."""
+    density = revenue / area_all
+    return (density <= np.percentile(density, 25)) & (growth <= np.median(growth))
+
+
+def share_of_change(revenue, flagged):
+    """Share of the chain's net revenue change that sits in the flagged stores."""
+    return (revenue - base)[flagged].sum() / (revenue - base).sum()
+
+
+rng = np.random.default_rng(7)
+shuffled = []
+for _ in range(5000):
+    g_random = rng.permutation(gr)
+    rev_random = base * (1 + g_random)
+    shuffled.append(share_of_change(rev_random, review_rule(rev_random, g_random)))
+print(
+    "6. Share of the decline in the flagged stores: %.0f%%; same rule on shuffled growth: median %.0f%%, 95%% range %.0f%% to %.0f%%"
+    % (
+        100 * share_of_change(rev21, review_rule(rev21, gr)),
+        *(100 * np.percentile(shuffled, [50, 2.5, 97.5])),
+    )
+)
+
+# 7. Does the flag say anything about later growth? The rule is applied to 2010-2012 -> 2013-2015 and the stores are followed
+#    over years that the rule has not seen (2016-2018 -> 2019-2021). The interval resamples stores.
+RK = R[keep]
+mid, start = RK[:, 3:6].mean(1), RK[:, 0:3].mean(1)
+early = review_rule(mid, mid / start - 1)
+before, after = RK[:, 6:9].sum(1), RK[:, 9:12].sum(1)
+
+
+def later_growth(rows):
+    """Growth of the pooled revenue of the given stores after the rule was applied."""
+    return after[rows].sum() / before[rows].sum() - 1
+
+
+differences = []
+for _ in range(5000):
+    k = rng.integers(0, len(keep), len(keep))
+    if early[k].all() or not early[k].any():
+        continue  # a resample without both groups has no difference (possible on small test data)
+    differences.append(later_growth(k[early[k]]) - later_growth(k[~early[k]]))
+print(
+    "7. Stores flagged on 2010-2015 (%d): later growth %.1f%% against %.1f%% in the others; difference %.1f points (95%% interval %.1f to %.1f)"
+    % (
+        early.sum(),
+        100 * later_growth(early),
+        100 * later_growth(~early),
+        100 * (later_growth(early) - later_growth(~early)),
+        *(100 * np.percentile(differences, [2.5, 97.5])),
+    )
+)

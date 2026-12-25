@@ -24,7 +24,7 @@
 | Real revenue vs 2010 (if the amounts are in current prices) | How is real revenue performing? | 146.5M (−27.5%) | ≥ −20% |
 | Purchases per customer (customers with an ID) | Do regular customers buy as often as before? | 2.28 a year (2.47 in 2010) | ≥ 2.28: stop the fall first |
 | Stores flagged for review | How many stores meet the review criteria, measured against the baseline thresholds (2,139 per m², −9.7%)? | 29 of 174 | ≤ 20. The thresholds stay fixed: if they were recalculated each time, some stores would always be flagged |
-| Stores below staffing plan | Is staffing in line with the plan? | 72 of 174 (41.4%) on 31 Dec 2021 (period-matched; 62 / 35.6% on 30 Sep 2022) | Monitored, no target: the plan follows floor area, so a target would wait for the workload review (action 2) |
+| Stores below staffing plan | Is staffing in line with the plan? | 72 of 174 (41.4%) on 31 Dec 2021 (period-matched; 62 / 35.6% on 30 Sep 2022) | Monitored, no target: the plan follows floor area, so a target would wait for the workload review (action 4) |
 | Anonymous transactions | How much is unlinked to a customer? | 40.3% | Monitored, no target: a benefit of a higher ID share is not shown |
 | Data quality index | Can the numbers be trusted? | 94.8% (lowest dimension: accuracy 78.4%) | ≥ 95% |
 
@@ -66,7 +66,7 @@ The business actions 1–5 are defined in `1_Results/Business_Case.pdf` (page 4)
 | Days 1–14 | Action 1: confirm the price basis | It decides whether the headline is −9.6% or −27.5% | `3_Data_Quality/Data_Owner_Questions.md`, question 1 |
 | Days 1–30 | Agree KPIs, targets and owners; first scorecard | Targets in section 2 are proposals | Head of retail, BI lead |
 | Days 1–30 | Build the proposed Power BI monitoring report and reconcile it with the SQL totals | Recurring use needs a refreshable report; the HTML dashboard is a one-time demonstration | A workspace; `4_BI_Model/README.md` |
-| Days 1–60 | Action 2: review the 29 flagged stores, 20 first | They hold 29% of the decline | Regional managers, a checklist |
+| Days 1–60 | Action 2: review the 29 flagged stores, 20 first | They are low on both level and growth, so they are a place to start; their 29% of the decline is about what the rule itself produces | Regional managers, a checklist |
 | Days 1–60 | Action 3: find out why regular customers buy less often | 71% of the decline is outside the flagged stores | Purchase history per customer; a customer survey |
 | Days 31–60 | Run the monthly cycle twice and test the escalation path | Proves the runbook (sections 3–4) | Report owner |
 | Days 31–60 | Run the row-level security tests T1–T12 | Access must be proven before wider rollout | Power BI Service |
@@ -90,6 +90,7 @@ The business actions 1–5 are defined in `1_Results/Business_Case.pdf` (page 4)
 - Comparing amounts across years without the price adjustment.
 - Changing a definition silently; treating a correlation as a cause.
 - Using the review flag as a rating of managers: it is a screening rule, not a conclusion.
+- Reading a recovery of the flagged stores as the effect of a review. Stores picked after a weak year tend to look better the next year without any action, so compare reviewed stores with similar flagged stores that have not been reviewed yet, on averages of several years.
 - Treating proposed targets as facts, or leaving an assumption undocumented.
 - Treating absolute `Revenue per m²` (`527–11,058`) as full physical store turnover without confirming sample coverage (`0.98` transactions/store/day in this extract).
 - Computing ages by dividing day differences by `365.25`; use completed calendar years so `29 Feb` birthdays increment on `1 Mar` in non-leap years.

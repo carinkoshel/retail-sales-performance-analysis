@@ -8,7 +8,7 @@ Zaznamenané tržby řetězce klesly mezi lety 2010 a 2021 o 9,6 %. Ubylo transa
 
 - **Méně transakcí, ne menší nákupy.** Počet transakcí klesl z 63 969 na 57 915. Do roku 2014 byl stabilní, od roku 2015 klesal každý rok. Průměrná hodnota transakce zůstala kolem 3 150.
 - **Zákazníci zůstali, ale nakupovali méně často.** U transakcí s ID zákazníka (60 % všech) klesl počet nakupujících zákazníků o 2,4 % a počet nákupů na zákazníka o 7,6 %. Z těch, kdo nakoupili v letech 2010–2012, nakoupilo 99,7 % i v letech 2019–2021. Anonymní zákazníky spočítat nelze.
-- **29 prodejen vyčnívá, ale nejsou celým vysvětlením.** Mají tržby na m² v nejnižší čtvrtině a růst nejvýše na úrovni mediánu. Jejich tržby klesly o 21,5 %, u ostatních 145 prodejen o 7,8 %. Na ostatní prodejny připadá 71 % poklesu.
+- **29 prodejen je místo, kde začít, ne vysvětlení poklesu.** Mají tržby na m² v nejnižší čtvrtině a růst nejvýše na úrovni mediánu. Jejich tržby klesly o 21,5 %, u ostatních 145 prodejen o 7,8 %. Na ostatní prodejny připadá 71 % poklesu. Nízký růst je součástí pravidla výběru, takže podíl kolem 29 % se dá čekat i při náhodném rozložení růstu mezi prodejny.
 - **20 z 29 prodejen má i nízké celkové tržby.** Jejich označení tedy nevysvětluje velikost prodejny, a proto mají přednost. Seznam je v dokumentu `Business_Case.pdf` na str. 3.
 - **Personální plán sleduje plochu, ne tržby.** Všech 29 prodejen bylo koncem roku 2021 pod plánem, z ostatních 43 ze 145. Neznamená to, že pokles způsobil nedostatek lidí: skutečný počet zaměstnanců odpovídá tržbám, plán ne.
 
@@ -21,7 +21,7 @@ Spotřebitelské ceny za stejné období vzrostly o 24,7 %. Jsou-li částky v b
 | # | Krok | Navržený vlastník a termín | Měřítko úspěchu |
 |---|---|---|---|
 | 1 | Potvrdit, zda jsou částky v běžných cenách | Finance, první dva týdny | Jedno odsouhlasené hlavní číslo |
-| 2 | Posoudit 29 označených prodejen, začít 20 prioritními | Regionální manažeři, 1.–60. den | Růst skupiny oproti ostatním prodejnám |
+| 2 | Posoudit 29 označených prodejen, začít 20 prioritními | Regionální manažeři, 1.–60. den | Růst oproti podobným prodejnám, které ještě nebyly posouzeny |
 | 3 | Zjistit, proč stálí zákazníci nakupují méně často | Marketing a CRM, 1.–60. den | Nákupy na zákazníka |
 | 4 | Porovnat personální plán s pracovní zátěží; do té doby jej neměnit | HR a provoz, 30.–90. den | Rozdíl mezi plánem a zátěží |
 | 5 | Vysvětlit vývoj průměrné hodnoty transakce, jen pokud krok 1 potvrdí běžné ceny | Kategorový management, 60.–90. den | Reálná hodnota transakce |

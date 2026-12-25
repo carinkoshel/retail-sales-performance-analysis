@@ -4,7 +4,7 @@
 
 **Method** Every statement below was recomputed on the SQLite database built by `2_Analysis/run_sqlite.py` from the source files (174 operating stores, 2010–2021). Intervals are 95% store-level bootstrap intervals (5,000 resamples of stores); they describe variation between stores, with stores treated as exchangeable and years and price basis fixed, and are descriptive, not causal.
 
-**Status of the findings** Section 4 gives the status of F1–F13 after the fixes; section 3 covers the lifecycle; sections 5–6 give the acceptance criteria and lessons learned.
+**Status of the findings** Section 4 gives the status of F1–F16 after the fixes; section 3 covers the lifecycle; sections 5–6 give the acceptance criteria and lessons learned.
 
 ## 1. What holds
 
@@ -35,6 +35,9 @@
 | F11 | Medium | Most hypotheses test levels (season, age, region of residence), which cannot explain a change over time. Customer numbers and purchase frequency were not tested. | Q17, Q17b | Add hypothesis H14: buying customers −2.4%, purchases per customer −7.6% |
 | F12 | Medium | The size of transactions is unchanged in every decile, which does not fit amounts in current prices while prices rose 24.7%. | Q18 | Report the signal; make the price basis the first action |
 | F13 | Low | Age bands use the age on the reference date (2022), not at the time of purchase, so many older transactions sit in a higher band. | With age at purchase, the averages stay flat | State the limit in Q13; conclusion unchanged |
+| F14 | High | The share of the decline in the flagged stores (29% against 13% of revenue) was read as evidence that they stand out. Low growth is part of the rule, so the group falls faster by design. | The same rule on growth shuffled between stores gives a median of 29% (95% range 23% to 36%). Stores flagged on 2010–2015 later changed by −6.1%, the others by −5.3% (difference −0.8 points, interval −3.9 to 2.3) | Keep the list as a place to start; state the effect of the rule beside the share; make no claim that flagged stores will keep falling faster |
+| F15 | Medium | The success measure "growth of the group against the other stores" would improve without any action, because stores picked after a weak year tend to recover part of the fall (regression to the mean). | Correlation of growth between periods 0.36 (`uncertainty_check.py`, section 2); F4 | Compare reviewed stores with similar flagged stores not yet reviewed, on averages of several years |
+| F16 | Low | With about two purchases per customer a year in the extract, the change of a single customer is mostly chance. The split into buying customers (−2.4%) and purchases per customer (−7.6%) is close to what an even fall over a stable group of customers gives. | 17,549 customers with a purchase; spreading each year's purchases evenly at random gives 15,567 buying customers in 2010 and 15,093 in 2021, against 15,519 and 15,147 observed | The finding stands (no sign of lost customers); compare groups of customers in action 3, not single customers |
 
 ## 3. Lifecycle coverage
 
@@ -72,6 +75,7 @@
 | F6 | Fixed | Bootstrap intervals in the sheet Uncertainty; `python/uncertainty_check.py` reproduces them |
 | F7 | Addressed as scenarios | Two price-basis scenarios documented (current prices, constant prices); an alternative deflator is not used |
 | F8 | Fixed | Weighting stated in `Data_Quality_Report.md`: unweighted mean of dimensions (94.8%); equal weight per rule gives 94.4%; critical and open issue counts shown beside the index |
+| F14–F16 | Fixed | Two tests added to `python/uncertainty_check.py` and the sheet Uncertainty; wording of the share, the success measure of action 2 and the first step of action 3 changed in the business case, dashboard, summaries and KPI guide |
 | F9–F13 | Fixed | Queries Q15–Q19 added or replaced; business case, dashboard, summary and KPI guide rewritten around them; H14 added to the evidence workbook |
 
 Pending: the Power BI report and its reconciliation, and the security tests T1–T12.

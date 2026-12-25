@@ -288,8 +288,8 @@ en:{
   ov_kt_n:(c,rn)=>'Recorded revenue changed by '+rn+' and transactions by '+c+'. Across the chain, known customers stayed but bought less often: <button type="button" data-tab="customers">see customers</button>.',
   // Stores
   q_st:'Question 2 · Which stores should management review first?',
-  st_h:'29 stores stand out: 13% of 2010 revenue, but 29% of the decline',
-  st_sub:'<b>Rule:</b> a store is flagged when its 2021 revenue per m² is in the lowest quarter AND its 2010–2021 growth is at or below the median. The flag selects stores to look at; it does not prove poor performance. <b>The other 145 stores hold 71% of the decline</b>, so store reviews alone are not the whole answer. The data is probably a sample (about one transaction per store per day), so revenue per m² compares stores with each other; it is not their full turnover.',
+  st_h:'29 stores to review first: 13% of 2010 revenue, 29% of the decline',
+  st_sub:'<b>Rule:</b> a store is flagged when its 2021 revenue per m² is in the lowest quarter AND its 2010–2021 growth is at or below the median. The flag selects stores to look at; it does not prove poor performance. <b>The other 145 stores hold 71% of the decline</b>, so store reviews alone are not the whole answer. <b>Low growth is part of the rule:</b> with growth shuffled at random between stores, the same rule also gives about 29% (23–36%). The data is probably a sample (about one transaction per store per day), so revenue per m² compares stores with each other; it is not their full turnover.',
   v_quad:'Quadrant Matrix (Level × Trend)',v_map:'Geographic Map',
   qm_t:'Level vs Trend Matrix: 2021 Revenue per m² (X) vs Growth 2010–2021 (Y)',
   qm_s:(q,m)=>'<b>How to read:</b> Shaded bottom-left quadrant = Priority Review (≤ '+q+'/m² and growth ≤ '+m+'). Click any dot or table row to inspect the store on the right.',
@@ -408,8 +408,8 @@ cs:{
   ov_kt_r:(c,rr,ar,s)=>'Jsou-li částky v běžných cenách, klesly tržby v reálných cenách roku 2010 o '+rr+': z '+s+' % poklesem počtu transakcí ('+c+') a z '+(100-s)+' % zaostáváním reálného ATV za CPI ('+ar+'). Vysvětlení podílu ATV vyžaduje položková data o cenách, slevách a sortimentu, která tento výpis neobsahuje.',
   ov_kt_n:(c,rn)=>'Zaznamenané tržby se změnily o '+rn+' a počet transakcí o '+c+'. Známí zákazníci celého řetězce zůstali, ale nakupovali méně často: <button type="button" data-tab="customers">zobrazit zákazníky</button>.',
   q_st:'Otázka 2 · Které prodejny má vedení posoudit jako první?',
-  st_h:'29 prodejen vyčnívá: 13 % tržeb roku 2010, ale 29 % poklesu',
-  st_sub:'<b>Pravidlo:</b> prodejna je označena, když jsou její tržby na m² v roce 2021 v nejnižší čtvrtině A ZÁROVEŇ její růst 2010–2021 nepřevyšuje medián. Označení vybírá prodejny k posouzení; neprokazuje špatný výkon. <b>Na zbylých 145 prodejen připadá 71 % poklesu</b>, takže samotné posouzení prodejen nestačí. Data jsou pravděpodobně vzorek (asi jedna transakce na prodejnu a den), proto tržby na m² slouží k porovnání prodejen, ne jako jejich skutečný obrat.',
+  st_h:'29 prodejen k posouzení jako první: 13 % tržeb roku 2010, 29 % poklesu',
+  st_sub:'<b>Pravidlo:</b> prodejna je označena, když jsou její tržby na m² v roce 2021 v nejnižší čtvrtině A ZÁROVEŇ její růst 2010–2021 nepřevyšuje medián. Označení vybírá prodejny k posouzení; neprokazuje špatný výkon. <b>Na zbylých 145 prodejen připadá 71 % poklesu</b>, takže samotné posouzení prodejen nestačí. <b>Nízký růst je součástí pravidla:</b> i při náhodném rozložení růstu mezi prodejny dává stejné pravidlo asi 29 % (23–36 %). Data jsou pravděpodobně vzorek (asi jedna transakce na prodejnu a den), proto tržby na m² slouží k porovnání prodejen, ne jako jejich skutečný obrat.',
   v_quad:'Kvadrantová matice (Úroveň × Trend)',v_map:'Geografická mapa',
   qm_t:'Matice úroveň vs trend: Tržby na m² (2021) vs Růst 2010–2021',
   qm_s:(q,m)=>'<b>Jak číst:</b> Podbarvený levý dolní kvadrant = Prioritní posouzení (≤ '+q+'/m² a růst ≤ '+m+'). Kliknutím na bod nebo řádek otevřete detail prodejny vpravo.',
@@ -831,7 +831,7 @@ function renderStores(){
   </div>`;
 
   $('#v-stores').innerHTML=`
-    <div class="hdr"><span class="q-pill">${t('q_st')}</span><h2>${st.mode==='all'?t('st_h'):st.mode==='region'?c2(`On the review list: ${flagged.length} of ${l.length} stores in this region`,`Na seznamu k posouzení: ${flagged.length} z ${l.length} prodejen kraje`):l[0].name+': '+(flagged.length?c2('on the review list','na seznamu k posouzení'):c2('not on the review list','není na seznamu k posouzení'))}</h2><div class="basis"><span>${c2('The list shows where to look first; it does not prove poor performance.','Seznam ukazuje, kde začít; neprokazuje špatný výkon.')} ${st.mode==='all'?c2('<b>The other 145 stores hold 71% of the decline.</b>','<b>Na zbylých 145 prodejen připadá 71 % poklesu.</b>'):''}${info(t('st_sub'))}</span></div></div>
+    <div class="hdr"><span class="q-pill">${t('q_st')}</span><h2>${st.mode==='all'?t('st_h'):st.mode==='region'?c2(`On the review list: ${flagged.length} of ${l.length} stores in this region`,`Na seznamu k posouzení: ${flagged.length} z ${l.length} prodejen kraje`):l[0].name+': '+(flagged.length?c2('on the review list','na seznamu k posouzení'):c2('not on the review list','není na seznamu k posouzení'))}</h2><div class="basis"><span>${c2('The list shows where to look first; it does not prove poor performance.','Seznam ukazuje, kde začít; neprokazuje špatný výkon.')} ${st.mode==='all'?c2('Low growth is part of the rule, so a high share of the decline is expected. <b>The other 145 stores hold 71% of the decline.</b>','Nízký růst je součástí pravidla, takže vysoký podíl na poklesu se dá čekat. <b>Na zbylých 145 prodejen připadá 71 % poklesu.</b>'):''}${info(t('st_sub'))}</span></div></div>
     <div class="grid">
       <div class="pn s7">
         <div class="pn-head">
@@ -1057,13 +1057,13 @@ function renderGovernance(){
 
   const actRows=(lang==='cs'?[
     ['1','<b>Potvrdit cenovou bázi</b>','Rozhoduje, zda tržby klesly o 9,6 %, nebo reálně o 27,5 %. Rozložení částek se od roku 2010 nezměnilo, což je při růstu cen neobvyklé','Jedno odsouhlasené hlavní číslo','Finance · první 2 týdny'],
-    ['2','<b>Posoudit 29 označených prodejen</b>','13 % tržeb, 29 % poklesu; začít 20 prodejnami, které mají i nízké celkové tržby','Růst skupiny oproti ostatním prodejnám','Regionální manažeři · 1.–60. den'],
+    ['2','<b>Posoudit 29 označených prodejen</b>','13 % tržeb roku 2010, 29 % poklesu; začít 20 prodejnami, které mají i nízké celkové tržby','Růst oproti podobným prodejnám, které ještě nebyly posouzeny','Regionální manažeři · 1.–60. den'],
     ['3','<b>Zjistit, proč stálí zákazníci nakupují méně často</b>','Nákupy na zákazníka −7,6 %, nakupující zákazníci −2,4 %; 71 % poklesu je mimo označené prodejny','Nákupy na zákazníka','Marketing a CRM · 1.–60. den'],
     ['4','<b>Ověřit personální plán</b>','Plán sleduje plochu, ne tržby. Chybí data o době obsluhy a návštěvnosti (otázka 11); do té doby se plán nemění','Rozdíl mezi plánem a pracovní zátěží','HR a provoz · 30.–90. den'],
     ['5','<b>Vysvětlit vývoj ATV</b>','Jen pokud krok 1 potvrdí běžné ceny: pak reálné ATV kleslo o 19,9 % a jsou třeba data o cenách, slevách a sortimentu','Reálné ATV podle skupin zboží','Kategorový management · 60.–90. den']
   ]:[
     ['1','<b>Confirm the price basis</b>','Decides whether revenue fell 9.6%, or 27.5% in real terms. The spread of amounts has not changed since 2010, which is unusual when prices rise','One agreed headline figure','Finance · first 2 weeks'],
-    ['2','<b>Review the 29 flagged stores</b>','13% of revenue, 29% of the decline; start with the 20 that also have low total revenue','Growth of the group against the other stores','Regional managers · days 1–60'],
+    ['2','<b>Review the 29 flagged stores</b>','13% of 2010 revenue, 29% of the decline; start with the 20 that also have low total revenue','Growth against similar stores not yet reviewed','Regional managers · days 1–60'],
     ['3','<b>Find out why regular customers buy less often</b>','Purchases per customer −7.6%, buying customers −2.4%; 71% of the decline is outside the flagged stores','Purchases per customer','Marketing and CRM · days 1–60'],
     ['4','<b>Check the staffing plan</b>','The plan follows floor area, not revenue. Service time and footfall data are missing (question 11); the plan is not changed until then','Gap between plan and workload','HR and operations · days 30–90'],
     ['5','<b>Explain the ATV</b>','Only if action 1 confirms current prices: real ATV then fell 19.9%, and price, discount and product data are needed','Real ATV by product group','Category management · days 60–90']
