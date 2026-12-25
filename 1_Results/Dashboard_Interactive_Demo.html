@@ -258,7 +258,7 @@ en:{
   // Overview
   q_ov:'Question 1 · Why did revenue fall between 2010 and 2021?',
   ov_h_all:(d,s)=>'If amounts are in current prices, real revenue fell '+d+' over 2010–2021: '+s+'% from fewer transactions and '+(100-s)+'% from average transaction value (ATV) lagging CPI',
-  ov_h_all_n:(d,c,a)=>'Recorded revenue fell '+d+' over 2010–2021 because there were fewer transactions ('+c+'); the average transaction value (ATV) stayed flat ('+a+')',
+  ov_h_all_n:(d,c,a)=>'Recorded revenue fell '+d+' over 2010–2021, driven by fewer transactions ('+c+'); the average transaction value (ATV) stayed flat ('+a+')',
   ov_h_sc:(w,c,a)=>'In '+w+': transactions changed '+c+' since 2010 while ATV moved '+a,
   ov_sub_r:'<b>Basis:</b> amounts converted to 2010 prices with the consumer price index of the Czech Statistical Office (ČSÚ, +24.7% by 2021). <b>Note:</b> this view holds only if the recorded amounts are in current prices (clarification question 1). If they are already in constant prices, the recorded chain-wide fall of 9.6% stands.',
   ov_sub_n:'<b>Basis:</b> amounts as recorded. <b>Note:</b> consumer prices rose 24.7% over the same years. If the amounts are in current prices, the flat chain-wide ATV (3,159 → 3,156) means 19.9% less in real terms. The price basis is not confirmed (clarification question 1).',
@@ -302,7 +302,7 @@ en:{
   kv_rev:'Revenue 2021',kv_rpm:'Revenue per m² (2021)',kv_rk:'Chain rank (#1 = highest rev/m²)',kv_gr:'Growth 2010–2021',kv_hc:'Active / planned headcount (31 Dec 2021)',kv_rph:'Revenue per active headcount',kv_an:'Anonymous transaction share',
   rk_fmt:(b,w,n)=>'#'+b+' of '+n+(w===1?' (lowest)':w<=29?' ('+w+' from lowest)':''),
   s_store:'Selected store',s_net:'Chain benchmark',
-  tbl_fl_t:(n,all)=>'Priority Review List ('+n+' stores flagged for review in scope)',
+  tbl_fl_t:(n,all)=>'Priority Review List ('+n+(n===1?' store':' stores')+' flagged for review in scope)',
   tbl_fl_s:'<b>START HERE</b> marks stores that are also in the lowest quarter by total revenue, so store size does not explain their flag. Within each group, the lowest revenue per m² comes first.',
   btn_all:n=>'Show all '+n+' stores',btn_top:'Show top 10',
   h_store:'Store',h_reg:'Region',h_area:'Area m²',h_rev:'Rev 2021',h_rpm:'Rev / m²',h_gr:'Growth',h_stf:'31 Dec 21 / Plan',h_rph:'Rev / Head',h_flg:'Flags',
@@ -379,7 +379,7 @@ cs:{
   kt:'HLAVNÍ ZÁVĚR',
   q_ov:'Otázka 1 · Proč tržby v letech 2010–2021 klesly?',
   ov_h_all:(d,s)=>'Jsou-li částky v běžných cenách, reálné tržby klesly za 2010–2021 o '+d+': z '+s+' % kvůli nižšímu počtu transakcí a z '+(100-s)+' % kvůli zaostávání ATV za CPI',
-  ov_h_all_n:(d,c,a)=>'Zaznamenané tržby klesly za 2010–2021 o '+d+', protože ubylo transakcí ('+c+'); průměrná hodnota transakce (ATV) se nezměnila ('+a+')',
+  ov_h_all_n:(d,c,a)=>'Zaznamenané tržby klesly za 2010–2021 o '+d+'; pokles táhne nižší počet transakcí ('+c+'), průměrná hodnota transakce (ATV) se nezměnila ('+a+')',
   ov_h_sc:(w,c,a)=>'Vybraný rozsah ('+w+'): transakce se od roku 2010 změnily o '+c+', ATV o '+a,
   ov_sub_r:'<b>Základ:</b> částky přepočtené na ceny roku 2010 indexem spotřebitelských cen ČSÚ (+24,7 % do roku 2021). <b>Pozor:</b> tento pohled platí jen tehdy, jsou-li zaznamenané částky v běžných cenách (upřesňující otázka 1). Jsou-li už ve stálých cenách, platí zaznamenaný pokles celého řetězce o 9,6 %.',
   ov_sub_n:'<b>Základ:</b> částky tak, jak jsou zaznamenány. <b>Pozor:</b> spotřebitelské ceny za stejnou dobu vzrostly o 24,7 %. Jsou-li částky v běžných cenách, stálé ATV celého řetězce (3 159 → 3 156) znamená reálný pokles o 19,9 %. Cenová báze není potvrzena (upřesňující otázka 1).',
@@ -558,8 +558,8 @@ function waterfallSvg(r10,r21,dC,dAvg,share){
   s+=bar(xs[2],y1,y2,aPart<0?'var(--acc)':'var(--pos)',t('wf_prc'),abbr(aPart),pct(dAvg)+(bothNeg?' ('+(100-share)+'%)':''));
   s+=bar(xs[3],0,r21,'var(--nav)',t('wf_2021'),abbr(r21)+' ('+pct(r21/r10-1)+')','');
   [`<b>2010</b>${row(c2('Revenue','Tržby'),fmt(r10))}`,
-   `<b>${t('wf_vol')}</b>${row(c2('Change in number','Změna počtu'),pct(dC))}${row(c2('Effect on revenue','Vliv na tržby'),sgn(cPart))}<small>${c2('How much revenue changed because of the number of transactions.','O kolik se tržby změnily kvůli počtu transakcí.')}</small>`,
-   `<b>${t('wf_prc')}</b>${row(c2('Change in value','Změna hodnoty'),pct(dAvg))}${row(c2('Effect on revenue','Vliv na tržby'),sgn(aPart))}<small>${c2('How much revenue changed because of the average transaction value.','O kolik se tržby změnily kvůli průměrné hodnotě transakce.')}</small>`,
+   `<b>${t('wf_vol')}</b>${row(c2('Change in number','Změna počtu'),pct(dC))}${row(c2('Effect on revenue','Vliv na tržby'),sgn(cPart))}<small>${c2('The part of the revenue change that comes from the number of transactions.','Část změny tržeb, která připadá na počet transakcí.')}</small>`,
+   `<b>${t('wf_prc')}</b>${row(c2('Change in value','Změna hodnoty'),pct(dAvg))}${row(c2('Effect on revenue','Vliv na tržby'),sgn(aPart))}<small>${c2('The part of the revenue change that comes from the average transaction value.','Část změny tržeb, která připadá na průměrnou hodnotu transakce.')}</small>`,
    `<b>2021</b>${row(c2('Revenue','Tržby'),fmt(r21))}${row(c2('Against 2010','Oproti 2010'),sgn(diff)+' ('+pct(r21/r10-1)+')')}`
   ].forEach((h,i)=>s+=`<rect class="hit"${tt(h)} x="${xs[i]-20}" y="${yTop-14}" width="${bw+40}" height="${yBot-yTop+36}" rx="3"/>`);
   return s+`</svg>`;
@@ -867,10 +867,11 @@ function renderStores(){
             </tr>`;
           }).join('')}
         </table></div>
-        <div class="callout pos">${t('st_conf_note',abbr(NET.revPerHcFlag/defl),abbr(NET.revPerHcOth/defl))}</div>
+        ${flagged.length?'':`<div class="note">${c2('No store here is on the review list.','Žádná prodejna zde není na seznamu k posouzení.')}</div>`}
+        ${st.mode==='all'?`<div class="callout pos">${t('st_conf_note',abbr(NET.revPerHcFlag/defl),abbr(NET.revPerHcOth/defl))}</div>`:''}
       </div>
     </div>
-    ${kt(t('st_kt'),2)}`;
+    ${kt(st.mode==='all'?t('st_kt'):flagged.length?c2(`On the review list here: ${flagged.length} of ${l.length}, of which ${flagged.filter(s=>s.start).length} marked START HERE. Check location, layout, local competition and staffing. The limits come from the whole chain, so stores are judged the same way everywhere.`,`Na seznamu k posouzení: ${flagged.length} z ${l.length}, z toho ZAČÍT ZDE: ${flagged.filter(s=>s.start).length}. Prověřte polohu, dispozici, místní konkurenci a personál. Hranice platí pro celý řetězec, prodejny se tedy všude posuzují stejně.`):c2('No store here is on the review list. The limits come from the whole chain, so stores are judged the same way everywhere.','Žádná prodejna zde není na seznamu k posouzení. Hranice platí pro celý řetězec, prodejny se tedy všude posuzují stejně.'),2)}`;
   if(isMap&&$('#metric'))$('#metric').value=st.metric;
 }
 
@@ -887,13 +888,13 @@ function renderCustomers(){
       ${kp(t('k_an'),dec(sh*100,1)+'%',fmt(ar)+' / '+fmt(kr+ar),'dn',t('def_an',fmt(ar),fmt(kr+ar)),1)}
       ${kp(t('k_id'),dec((1-sh)*100,1)+'%',fmt(kr)+(lang==='cs'?' transakcí':' transactions'),'nt',t('def_id',fmt(kr)),1)}
       ${kp(t('k_diff'),'+'+dec(diffPct*100,1)+'%',fmt(ka)+' vs '+fmt(aa),'up',t('def_diff',fmt(ka),fmt(aa),fmt(ka-aa)),1)}
-      ${kp(t('k_fq'),dec(2.28,2),'▼ '+pct(-0.076)+' '+t('vs10'),'dn',t('def_fq'),1)}
+      ${st.mode==='all'?kp(t('k_fq'),dec(2.28,2),'▼ '+pct(-0.076)+' '+t('vs10'),'dn',t('def_fq'),1):kp(t('k_fq'),'—',c2('whole chain only','jen celý řetězec'),'nt',c2('Shown for the whole chain only. Choose "All stores" to see it.','Zobrazuje se jen za celý řetězec. Vyberte „Všechny prodejny“.'),1)}
     </div>
     <div class="grid">
-      <div class="pn s12">
+      ${st.mode==='all'?`<div class="pn s12">
         <div class="pn-head"><div><div class="ct">${c2('Customers stayed, purchases fell: whole chain, customers with an ID (2010 = 100)','Zákazníci zůstali, nákupů ubylo: celý řetězec, zákazníci s ID (2010 = 100)')}${info(c2('<b>What it shows:</b> buying customers 15,519 → 15,147; purchases per customer 2.47 → 2.28 a year. The axis does not start at zero.','<b>Co ukazuje:</b> nakupující zákazníci 15 519 → 15 147; nákupy na zákazníka 2,47 → 2,28 za rok. Osa nezačíná nulou.'))}</div><div class="cs">${c2('The axis does not start at zero.','Osa nezačíná nulou.')}</div></div></div>
         ${lineChart([{n:c2('Buying customers','Nakupující zákazníci'),v:CUB,c:'var(--pos)'},{n:c2('Purchases per customer','Nákupy na zákazníka'),v:CUP.map((x,i)=>x/CUB[i]),c:'var(--acc)'}],{z:'cu',lo:85,h:215,lab:c2('Buying customers and purchases per customer','Nakupující zákazníci a nákupy na zákazníka'),pad:225})}
-      </div>
+      </div>`:''}
       <div class="pn s6">
         <div class="pn-head"><div><div class="ct">${t('cu_split_t')}${info(t('cu_split_s'))}</div></div></div>
         <div style="margin:12px 0 18px">
@@ -908,14 +909,14 @@ function renderCustomers(){
         </div>
         <div class="hb"><span class="lbl">${lang==='cs'?'S ID zákazníka':'With Customer ID'}</span><div class="trk"><u style="width:${(ka/Math.max(ka,aa)*100).toFixed(1)}%;background:var(--pos)"></u></div><b>${fmt(ka)}</b></div>
         <div class="hb"><span class="lbl">${lang==='cs'?'Anonymní transakce':'Anonymous transaction'}</span><div class="trk"><u style="width:${(aa/Math.max(ka,aa)*100).toFixed(1)}%;background:var(--acc)"></u></div><b>${fmt(aa)}</b></div>
-        <div class="callout">${t('cu_warn')}</div>
+        <div class="callout">${st.mode==='all'?'':c2('<b>Whole chain.</b> ','<b>Celý řetězec.</b> ')}${t('cu_warn')}</div>
       </div>
       <div class="pn s6">
         <div class="pn-head"><div><div class="ct">${t('cu_scat_t')}</div>${st.mode==='all'?`<div class="cs">${t('cu_scat_s')}</div>`:''}</div></div>
         ${scatterOlsSvg(pts,lang==='cs'?'Podíl anonymních transakcí (%)':'Anonymous transaction share (%)',lang==='cs'?'ATV prodejny (CZK)':'Store ATV (CZK)',{xMin:35,xMax:45,yMin:2600,yMax:3800,refX:netSh*100,fx:v=>v.toFixed(0)+'%',fy:v=>fmt(v),trend:true,w:520,h:230})}
       </div>
       <div class="pn s12">
-        <div class="pn-head"><div><div class="ct">${t('cu_tbl_t')}</div><div class="cs">${t('cu_tbl_s')}</div></div></div>
+        <div class="pn-head"><div><div class="ct">${t('cu_tbl_t')}</div>${st.mode==='all'?`<div class="cs">${t('cu_tbl_s')}</div>`:''}</div></div>
         <div class="tw"><table>
           <tr><th>${t('h_store')}</th><th>${t('h_reg')}</th><th class="num">${t('h_sh')}</th><th class="num">${t('h_vs')}</th><th class="num">${t('h_aid')}</th><th class="num">${t('h_aan')}</th><th class="num">${t('h_rec')}</th></tr>
           ${top.map(s=>`<tr tabindex="0" data-id="${s.id}">
@@ -928,7 +929,7 @@ function renderCustomers(){
         </table></div>
       </div>
     </div>
-    ${kt(t('cu_kt'),3)}`;
+    ${kt(st.mode==='all'?t('cu_kt'):c2(`In this scope, transactions with a customer ID have a ${dec(diffPct*100,1)}% higher ATV (${fmt(ka)} vs ${fmt(aa)}). This probably reflects who chooses to identify themselves, not an effect of the ID. The trend in purchases per customer is shown for the whole chain only.`,`V tomto rozsahu mají transakce s ID zákazníka o ${dec(diffPct*100,1)} % vyšší ATV (${fmt(ka)} vs ${fmt(aa)}). Zřejmě to odráží, kdo se identifikuje, ne vliv ID. Vývoj nákupů na zákazníka se zobrazuje jen za celý řetězec.`),3)}`;
 }
 
 function renderRegions(){
@@ -949,7 +950,7 @@ function renderRegions(){
 
   const head=regs.length>1
     ?t('rg_h',dec(loR/1e6,2),dec(hiR/1e6,2),pct(loG),pct(hiG))
-    :t('rg_h_1',regs[0].n,dec(regs[0].perStore/1e6,2),pct(regs[0].g));
+    :t('rg_h_1',st.mode==='store'?l[0].name:regs[0].n,dec(regs[0].perStore/1e6,2),pct(regs[0].g));
 
   const regBars=regs.map(r=>{
     const w=(r.perStore/maxR*100).toFixed(1),av=(netAvg/maxR*100).toFixed(1);
@@ -973,8 +974,8 @@ function renderRegions(){
     <div class="ks">
       ${kp(t('k_hc'),fmt(hc)+' vs '+fmt(plan),(hc-plan>=0?'+':'−')+fmt(Math.abs(hc-plan))+(lang==='cs'?' osob celkem':' headcount net'),'nt',(h=>st.mode==='all'?h:h.replace(/;[^;)]*1[, \u00a0]532\)/,')'))(t('def_hc',fmt(hc),fmt(plan),l.length,belowPlan)),1)}
       ${kp(t('k_fte'),dec(fte,1),lang==='cs'?'váženo smluvním úvazkem':'contract FTE weighted','nt',t('def_fte'),1)}
-      ${kp(t('k_pa'),rPA!==null?'r = +'+dec(rPA,2):'n/a',lang==='cs'?'plán sleduje plochu m²':'tracks floor m²','dn',t('def_pa'),1)}
-      ${kp(t('k_hr'),rHR!==null?'r = +'+dec(rHR,2):'n/a',lang==='cs'?'odpovídá tržbám':'scales with revenue','up',t('def_hr'),1)}
+      ${kp(t('k_pa'),rPA!==null?'r = '+(rPA<0?'−':'+')+dec(Math.abs(rPA),2):'n/a',rPA===null?c2('needs at least 3 stores','potřebuje alespoň 3 prodejny'):rPA>.7?c2('tracks floor m²','plán sleduje plochu m²'):c2('weaker here than in the chain','zde slabší než v řetězci'),'dn',t('def_pa'),1)}
+      ${kp(t('k_hr'),rHR!==null?'r = '+(rHR<0?'−':'+')+dec(Math.abs(rHR),2):'n/a',rHR===null?c2('needs at least 3 stores','potřebuje alespoň 3 prodejny'):rHR>.7?c2('scales with revenue','odpovídá tržbám'):c2('weaker here than in the chain','zde slabší než v řetězci'),'up',t('def_hr'),1)}
     </div>
     <div class="grid">
       <div class="pn s5">
@@ -991,10 +992,10 @@ function renderRegions(){
           <div><div class="panel-cap">${lang==='cs'?'2. Plán vs Tržby (přerušená vazba)':'2. Plan vs Revenue (Broken Link)'}</div>${scatterOlsSvg(p2,t('h_rev'),t('h_pln'),{trend:true,fy:v=>v.toFixed(0),w:320,h:225})}</div>
           <div><div class="panel-cap">${lang==='cs'?'3. Aktivní 31.12.21 vs Tržby (realita)':'3. Active 31 Dec 21 vs Revenue (Reality)'}</div>${scatterOlsSvg(p3,t('h_rev'),t('h_act'),{trend:true,fy:v=>v.toFixed(0),w:320,h:225})}</div>
         </div>
-        <div class="callout pos">${t('cf_box',abbr(NET.revPerHcFlag/defl),abbr(NET.revPerHcOth/defl))}</div>
+        ${st.mode==='all'?`<div class="callout pos">${t('cf_box',abbr(NET.revPerHcFlag/defl),abbr(NET.revPerHcOth/defl))}</div>`:''}
       </div>
       <div class="pn s12">
-        <div class="pn-head"><div><div class="ct">${t('rg_tbl_t')}</div><div class="cs">${t('rg_tbl_s')}</div></div></div>
+        <div class="pn-head"><div><div class="ct">${t('rg_tbl_t')}</div>${st.mode==='all'?`<div class="cs">${t('rg_tbl_s')}</div>`:''}</div></div>
         <div class="tw"><table>
           <tr><th>${t('h_store')}</th><th>${t('h_reg')}</th><th class="num">${t('h_area')}</th><th class="num">${t('h_pln')}</th><th class="num">${t('h_act')}</th><th class="num"${tt(TERM.stf())}>${t('h_gap')}</th><th class="num">${t('h_rev')}</th><th class="num"${tt(TERM.rph())}>${t('h_rph')}</th><th>${t('h_flg')}</th></tr>
           ${gaps.map(s=>`<tr tabindex="0" data-id="${s.id}">
