@@ -36,7 +36,7 @@ The sources `Sklad` and `SkladProdejna` (warehouses) were left out of the model:
 | `Fact_Transactions[TransactionDate]` | `Dim_Date[Date]` | Yes | Single | Date table 2010-01-01 to 2022-12-31; periods after `LastCompleteDate` (2022-09-30) are not compared year on year |
 | `Fact_Transactions[EmployeeID]` | `Dim_Employee[EmployeeID]` | No | Single | Used only for validation with `USERELATIONSHIP` |
 | `Dim_Employee[StoreID]` | `Dim_Store[StoreID]` | Yes | Single | Staffing by store |
-| `Customer_Store[StoreID]` | `Dim_Store[StoreID]` | Yes | Single | Security bridge; the `Dim_Customer` rule reads it with `VALUES`, so no bidirectional filter is needed |
+| `Customer_Store[StoreID]` | `Dim_Store[StoreID]` | Yes | Single | Security bridge; the `Dim_Customer` rule looks up the permitted stores in it, so no bidirectional filter is needed |
 
 All relationships are one-to-many with single-direction filtering. Bidirectional filtering was removed because it created ambiguous filter paths.
 

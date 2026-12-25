@@ -26,7 +26,7 @@ No direct identifiers are loaded (names, e-mails and birth dates are excluded in
 | `Fact_Transactions[CustomerKey]` | — | `CustomerID`, or 0 for anonymous transactions | `Fact_Transactions[CustomerKey]` → `Dim_Customer[CustomerKey]` | Hidden |
 | `Dim_Customer` row with `CustomerKey` = 0 | One | "Anonymous" member | — | Visible as "Anonymous" |
 
-How customer-level data is restricted: the `Dim_Store` security filter flows to `Customer_Store` through that relationship, so `Customer_Store` holds only the pairs of permitted stores. The `Dim_Customer` filter keeps a customer only if their key is among those pairs (or for the anonymous member and executive grants). `Fact_Transactions` is then filtered by both `Dim_Store` and `Dim_Customer`, so a visible customer shows only their transactions in permitted stores. That the `Dim_Customer` filter sees `Customer_Store` already reduced by the `Dim_Store` filter is the design intent; it is part of test T3 and has not been checked in Power BI.
+How customer-level data is restricted: the `Dim_Store` security filter flows to `Customer_Store` through that relationship, so `Customer_Store` holds only the pairs of permitted stores. The `Dim_Customer` filter works out the permitted stores from the user's own grants and keeps a customer only if one of their pairs belongs to such a store (or for the anonymous member and executive grants). `Fact_Transactions` is then filtered by both `Dim_Store` and `Dim_Customer`, so a visible customer shows only their transactions in permitted stores. The `Dim_Customer` filter does not rely on `Customer_Store` already being reduced by the `Dim_Store` filter: a role filter may be evaluated without the role filters of other tables, and every customer would then be visible. Test T3 checks the result in Power BI.
 
 `UserAccess` format: UTF-8, comma-separated, header `UserPrincipalName,AccessLevel,Region,StoreID,Note`. The repository file holds six fictional `example.com` grants for testing only. In production the table should be fed from a governed source (for example an export of security groups), owned by the BI administrator and reviewed quarterly (`KPI_Monitoring_Guide.md`). Invalid rows (unknown level, `Region` grant without a region, `Store` grant without a store) are dropped in Power Query, so they grant nothing, and are rejected earlier by `test_rls_logic.py`.
 
@@ -50,10 +50,22 @@ RETURN
 
 -- Dim_Customer
 VAR g = FILTER ( UserAccess, UserAccess[UserPrincipalName] = LOWER ( USERPRINCIPALNAME () ) )
+VAR GrantedRegions = SELECTCOLUMNS ( FILTER ( g, UserAccess[AccessLevel] = "Region" ), "Region", UserAccess[Region] )
+VAR GrantedStores = SELECTCOLUMNS ( FILTER ( g, UserAccess[AccessLevel] = "Store" ), "StoreID", UserAccess[StoreID] )
+VAR AllowedStores =
+    SELECTCOLUMNS (
+        FILTER ( Dim_Store, Dim_Store[Region] IN GrantedRegions || Dim_Store[StoreID] IN GrantedStores ),
+        "StoreID", Dim_Store[StoreID]
+    )
+VAR AllowedCustomers =
+    SELECTCOLUMNS (
+        FILTER ( Customer_Store, Customer_Store[StoreID] IN AllowedStores ),
+        "CustomerKey", Customer_Store[CustomerKey]
+    )
 RETURN
     Dim_Customer[CustomerKey] = 0
         || NOT ISEMPTY ( FILTER ( g, UserAccess[AccessLevel] = "Executive" ) )
-        || Dim_Customer[CustomerKey] IN VALUES ( Customer_Store[CustomerKey] )
+        || Dim_Customer[CustomerKey] IN AllowedCustomers
 ```
 
 How the filters reach the other tables:
@@ -62,7 +74,7 @@ How the filters reach the other tables:
 |---|---|---|
 | `Fact_Transactions` | `Dim_Store` and `Dim_Customer` filters through their relationships | Anonymous transactions point to `CustomerKey` 0, which every grant keeps, so they are not lost |
 | `Dim_Employee` | `Dim_Store` filter through `Dim_Employee[StoreID]` | Staff of other stores are not visible |
-| `Customer_Store` | `Dim_Store` filter through its relationship | The `Dim_Customer` filter reads only the pairs of permitted stores |
+| `Customer_Store` | `Dim_Store` filter through its relationship | The `Dim_Customer` filter does not depend on this; it selects the pairs of permitted stores itself |
 | `Dim_Date`, `Ref_CPI`, `Ref_Parameters` | Not filtered | Contain no business or personal data |
 | `UserAccess` | Its own filter | A user sees only their own grants, even through *Analyze in Excel* or a DAX query |
 
@@ -107,7 +119,7 @@ Expected values come from the SQL views and `2_Analysis/Analysis_Evidence.xlsx` 
 |---|---|---|---|---|---|
 | T1 | Executive: `executive.one@example.com` | Open the report | 174 stores; 2021 revenue 182.8M; 18,283 customers plus the anonymous member | Verified against the original source dataset (logic only) | Not yet verified |
 | T2 | Authorised regional manager: `manager.south@example.com` | Open map, tables and slicers | 10 stores of Jihočeský; 2021 revenue 11.8M; no store of another region listed or plotted | Verified against the original source dataset (logic only) | Not yet verified |
-| T3 | Same user | Customer slicer and customer table | Only customers with a transaction in a Jihočeský store, plus "Anonymous" | Verified against the original source dataset (logic only) | Not yet verified |
+| T3 | Same user | Customer slicer and customer table | Only customers with a transaction in a Jihočeský store, plus "Anonymous": 14,338 rows in `Dim_Customer`, not 18,284 | Verified against the original source dataset (logic only) | Not yet verified |
 | T4 | Unauthorised regional manager (same user) | Filter the report to a Plzeňský store by URL filter or slicer | No rows | Verified against the original source dataset (logic only) | Not yet verified |
 | T5 | User with several grants: `manager.tworegions@example.com` | Open the report | 19 stores (Jihočeský and Plzeňský); 2021 revenue 20.9M | Verified against the original source dataset (logic only) | Not yet verified |
 | T6 | Store manager with two grants: `store.as1@example.com` | Open the report | ZDA Aš 1 and ZDA Cheb 1 only; 3,409 and 3,119 transactions in 2010–2021 | Verified against the original source dataset (logic only) | Not yet verified |

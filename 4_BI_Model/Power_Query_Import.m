@@ -222,7 +222,7 @@ in
 
 // ---------- Query: Customer_Store (security bridge; hidden; one row per customer and store with at least one transaction)
 // Related Customer_Store[StoreID] -> Dim_Store[StoreID] (many-to-one, single direction), so the store filter of the role reaches it.
-// The Dim_Customer role filter reads it: a customer is visible only to users who may see a store where the customer bought.
+// The Dim_Customer role filter looks up the permitted stores in it: a customer is visible only to users who may see a store where the customer bought.
 let
     Pairs    = Table.SelectColumns(Table.SelectRows(Fact_Transactions, each [CustomerKey] <> 0), {"CustomerKey", "StoreID"}),
     Distinct = Table.Distinct(Pairs)

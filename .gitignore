@@ -2,6 +2,11 @@
 5_Reference/Source_Data/*
 !5_Reference/Source_Data/README.txt
 
+# Power BI files that hold the loaded data or local settings
+*.pbix
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+
 # Local databases and outputs
 *.db
 *.sqlite
