@@ -96,7 +96,7 @@ How the filters reach the other tables:
 
 | Situation | Expected behaviour |
 |---|---|
-| Export of summarized or underlying data | Contains only permitted rows (RLS is applied in the dataset, not in the visual) |
+| Export of summarised or underlying data | Contains only permitted rows (RLS is applied in the dataset, not in the visual) |
 | Drill-through, tooltips, Q&A, other report pages, new reports on the same dataset | Same rows as the report page; RLS does not depend on the page |
 | Hidden tables and columns | Hidden is not secure: they can still be queried by users with Build permission, so every table with business data has a filter or is reached by one |
 | User with several grants (two regions, two stores, or a region and a store) | Sees the union of the grants |
