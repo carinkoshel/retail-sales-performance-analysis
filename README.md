@@ -47,14 +47,13 @@ Details: `3_Data_Quality/Data_Quality_Report.md`.
 |---|---|---|
 | Questions to the data owner | 10 questions, each with the assumption used meanwhile (`3_Data_Quality/Data_Owner_Questions.md`). The data owner is hypothetical, so nobody has answered | Answers replace the assumptions |
 | Query optimisation | The date checks had not finished after 25 minutes; with the transactions saved as an indexed table, the whole run takes about 45 seconds (`2_Analysis/sql/02_Data_Transformation.sql`) | The refresh is fast enough to repeat |
-| Monitoring | A proposal only: monthly KPIs and alert rules in Power BI, designed but not built (`4_BI_Model/KPI_Monitoring_Guide.md`) | The report is refreshed and flagged stores are reviewed every month |
+| Monitoring | The tool follows the use: HTML for this one-time analysis; Power BI proposed for monthly KPIs, because they have to be refreshed (designed, not built: `4_BI_Model/KPI_Monitoring_Guide.md`) | The report is refreshed and flagged stores are reviewed every month |
 
 ## Limits
 
 - **The data is not from a real company,** so the results show the method, not a real market. It holds about one transaction per store per day, with no weekday or holiday pattern: trends and shares are safer than store totals.
 - **Associations, not causes:** the results show where to look. They do not prove why revenue fell.
 - **Real terms:** the −27.5% holds only if the recorded amounts are in current prices.
-- **Power BI monitoring is a proposal:** the analysis, the data checks and the HTML dashboard are complete; the monthly KPI report is designed (model, DAX, Power Query) but not built.
 
 ## Personal data
 
