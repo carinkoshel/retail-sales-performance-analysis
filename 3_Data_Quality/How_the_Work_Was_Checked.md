@@ -1,10 +1,10 @@
 # How the work was checked
 
-**Purpose** Show who did what, how the results were verified, which mistakes were found and what is still open.
+**Purpose** Show who did what, how the results were verified, which mistakes were found and what the checks do not cover.
 
 **Audience** Reviewers and anyone maintaining the project.
 
-**Status** Complete for the analysis. The Power BI report is specified but not built, so its code has not run in Power BI.
+**Status** Complete for the analysis. The Power BI monitoring report is a proposal, designed but not built.
 
 ## 1. Roles
 
@@ -30,7 +30,7 @@ A separate AI tool also audited the code and documents. Each of its findings was
 | Regions of stores | Town-name lookup | Coordinates against official boundaries | 9 stores corrected; all 174 then match |
 | Joins | 12 checks in SQL | Tests with planted errors | No lost or multiplied rows |
 | Transactions −9.5% | 2010 against 2021 | Resampling the stores 5,000 times | Interval −11.1% to −7.8% |
-| Power Query and DAX | Code read and partly rewritten in Python | None | Logic checked only; not run in Power BI |
+| Power Query and DAX of the proposed report | Code read and partly rewritten in Python | None | Logic checked only; not run in Power BI |
 
 ## 3. What the method audit changed
 
@@ -57,8 +57,8 @@ A separate AI tool also audited the code and documents. Each of its findings was
 | Inflation was empty for every year in Power Query, because the 2010 rate is blank | Reading the code | 2010 is set to 100; a test compares it with the SQL |
 | Wording such as "causes" and "proves" | Wording review | Associations only |
 
-## 5. Still open
+## 5. What the checks do not cover
 
-- Power Query and DAX have not run in Power BI, so the model has not been compared with the SQL totals there.
 - The price basis and the other nine questions have no answers (`Data_Owner_Questions.md`).
 - Checking with two methods does not catch an error that both share, such as a wrong business definition. A second AI tool can also have the same blind spots as the first.
+- The proposed Power BI report is not built, so its code has not run in Power BI.

@@ -1,16 +1,16 @@
 # Data model description
 
-**Purpose** Explain how the nine source tables became one star schema, and why.
+**Purpose** Explain how the proposed Power BI model turns the nine source tables into one star schema, and why.
 
 **Audience** BI developers and anyone who maintains or extends the model.
 
-**Status** Design completed, not built; after the build, the report is reconciled with `2_Analysis/Analysis_Evidence.xlsx` (sheet Reconciliation).
+**Status** Proposal: designed, not built in Power BI. The same rules already run in SQL for the analysis.
 
-![Data model: was and is](Data_Model.png)
+![Data model: source and proposed star schema](Data_Model.png)
 
 ## 1. From the source to the model
 
-The source was a snowflake of nine tables: a transactions table, stores, employees, customers, addresses, regions and two warehouse tables. A transaction reached its region only through three joins (transactions → stores → addresses → regions), customers had a second path to the same address table, and there was no date table. The model was rebuilt as a star schema with one fact table, four dimensions, one reference table (CPI), one parameter table and one measure table.
+The source was a snowflake of nine tables: a transactions table, stores, employees, customers, addresses, regions and two warehouse tables. A transaction reached its region only through three joins (transactions → stores → addresses → regions), customers had a second path to the same address table, and there was no date table. The proposed model is a star schema with one fact table, four dimensions, one reference table (CPI), one parameter table and one measure table.
 
 | Model table | Type | One row = | Key | Built from (SQL view) |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ The sources `Sklad` and `SkladProdejna` (warehouses) were left out of the model:
 | `Fact_Transactions[EmployeeID]` | `Dim_Employee[EmployeeID]` | No | Single | Used only for validation with `USERELATIONSHIP` |
 | `Dim_Employee[StoreID]` | `Dim_Store[StoreID]` | Yes | Single | Staffing by store |
 
-All relationships are one-to-many with single-direction filtering. Bidirectional filtering was removed because it created ambiguous filter paths.
+All relationships are one-to-many with single-direction filtering. Bidirectional filtering is not used, because it creates ambiguous filter paths.
 
 ## 3. Rules applied before the model
 
@@ -51,7 +51,7 @@ All relationships are one-to-many with single-direction filtering. Bidirectional
 
 ## 4. Where the details are
 
-- The ten changes, with the reason for each: `4_BI_Model/Data_Catalogue.xlsx`, sheet Data Model.
+- The ten proposed changes, with the reason for each: `4_BI_Model/Data_Catalogue.xlsx`, sheet Data Model.
 - Every column with its Czech source name: sheet Data Dictionary of the same workbook.
 - The transformation as code: `2_Analysis/sql/02_Data_Transformation.sql`.
 

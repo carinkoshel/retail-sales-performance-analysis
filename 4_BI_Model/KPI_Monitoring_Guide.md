@@ -1,10 +1,10 @@
-# KPI monitoring and roadmap
+# Proposed KPI monitoring and roadmap
 
-**Purpose** Define how the findings are monitored after the analysis, and schedule the next steps (section 5).
+**Purpose** Propose how the findings could be monitored after the analysis, and schedule the next steps (section 5).
 
 **Audience** Head of retail, regional managers, BI lead, data owner.
 
-**Status** Designed, not running. Baseline values are real (2010–2021 analysis); targets are proposals to be agreed.
+**Status** Proposal: designed, not built or running. Baseline values come from the finished analysis (2010–2021); targets are proposals to be agreed.
 
 ## 1. Proposed report pages
 
@@ -30,7 +30,9 @@
 
 Status rule: Green meets the target; Amber misses by at most 10% of the target (2 points for rates); Red misses by more. Every target in this table is an illustrative proposal by the analyst, not an approved business target; the owners agree them before use. Set them from the baseline, the gap to the best quartile and what is feasible, and review them once a year. Definitions: `4_BI_Model/DAX_Measures.md` and `4_BI_Model/Data_Catalogue.xlsx`.
 
-## 3. Monthly cycle (runbook)
+## 3. Monthly cycle (proposed runbook)
+
+Before first use, compare the report totals with the source data.
 
 1. Receive the extract with its extraction date and row counts (in this case study: the provided files plus public sources).
 2. Load it with explicit settings (`2_Analysis/run_sqlite.py` or `4_BI_Model/Power_Query_Import.m`); raw tables stay untouched.
@@ -47,7 +49,7 @@ Status rule: Green meets the target; Amber misses by at most 10% of the target (
 - No staffing alert on the plan alone: the plan follows floor area, so a store's gap is reviewed against workload once workload data exist (action 4). Watch a store whose anonymous transactions exceed 45% (an illustrative threshold).
 - A KPI red for two consecutive readings needs an action plan within 10 working days; red for four readings goes to the head of retail, who decides whether to change the target, the action or the owner.
 
-## 5. Roadmap
+## 5. Roadmap (proposed)
 
 The business actions 1–5 are defined in `1_Results/Business_Case.pdf` (page 4) and the dashboard; this roadmap schedules them together with the monitoring work. Each item appears once.
 

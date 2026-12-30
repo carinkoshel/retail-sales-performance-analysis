@@ -4,7 +4,7 @@
 
 **Audience** BI developers; business readers can use the business question column.
 
-**Status** Written for the rebuilt model; each measure has an expected value (section 4) to confirm after loading.
+**Status** Proposal: written for the proposed Power BI model, not run in Power BI; each measure has an expected value (section 4) to confirm after loading.
 
 ## 1. Conventions
 

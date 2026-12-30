@@ -131,7 +131,7 @@ SELECT (SELECT SUM(planned_headcount) FROM stg_store WHERE is_operating = 1) AS 
        (SELECT COUNT(*) FROM stg_employee)                                  AS employees_in_file,
        (SELECT ROUND(SUM(fte), 1) FROM stg_employee)                        AS fte_in_file;
 
--- Q9 Reconciliation figures for the Power BI model
+-- Q9 Reconciliation figures: source files against the cleaned data
 SELECT COUNT(*) AS transactions_in_model, ROUND(SUM(amount), 2) AS revenue_in_model FROM fact_transaction;
 
 -- ---------------------------------------------------------------------

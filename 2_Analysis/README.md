@@ -40,7 +40,7 @@ The source files are not in this folder. This is practice data, not data from a 
 
 - Dialect: SQL was written in ANSI style and tested on SQLite 3. Date conversion uses `SUBSTR` on `dd.mm.yyyy`; on PostgreSQL use `to_date(x, 'DD.MM.YYYY')`, on SQL Server `TRY_CONVERT(date, x, 104)`. `GLOB` (script 03) becomes `LIKE` or `SIMILAR TO`.
 - The tables are loaded as text and converted in script 02, so the cleaning rules are visible and nothing is lost.
-- The quartile and median thresholds in `04_Analytical_Queries.sql` use linear interpolation, matching Excel's `PERCENTILE` and the Power BI measures.
+- The quartile and median thresholds in `04_Analytical_Queries.sql` use linear interpolation, matching Excel's `PERCENTILE` and the rule in the proposed Power BI model.
 
 ## Date validation and tests
 

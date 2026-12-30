@@ -348,15 +348,15 @@ en:{
   // Governance & Roadmap
   q_gv:'Data Governance · Can management trust these numbers & what next?',
   gv_h:'How the data was checked, what is still open, and what to do next',
-  gv_sub:'This one-time HTML report needs no Power BI licence. Recurring monthly monitoring is proposed in Power BI: the data model and DAX measures are specified but not built.',
+  gv_sub:'The analysis, the data checks and this HTML dashboard are complete. Monthly KPI monitoring in Power BI is a proposal: the report is designed but not built.',
   gv_arch_t:'Deliverables and method',
   gv_dq_t:'Data quality scorecard (94.8%, 32 rules)',
   gv_dq_s:'Accuracy is the weakest area (78.4%): about half of the transactions are dated before the hire date of the employee or the registration of the customer.',
   gv_tmp_t:'Calendar Controls (C01–C06) & Temporal Integrity Audit (T01–T14)',
   gv_fix_t:'Material Cleaning Decisions & Open Clarification Questions',
   gv_geo_t:'Geodata & Sampling Caveats Verified in Audit',
-  gv_geo_b:'<b>1) 9 Store Regions Fixed:</b> Coordinate checks confirmed <code>ObecKraj.csv</code> assigned 9 stores (5.3% of 2021 revenue) to the wrong region due to homonym towns; fixed via <code>Region_Corrections.csv</code> (confirmed with the official region boundaries: all 174 operating stores match; 858 of 21,000 tested addresses had a lookup region that differs from the boundary region, and 734 of 18,283 customers (4.0%) live at one of them; their regions are taken from the boundary file in the model).<br><b>2) Sample & Trading-Calendar Signal (T11/T12):</b> Extract averages <b>0.98 transactions/store/day</b> and shows 1,192 closed-holiday store-days (&gt;200 m², Act No. 223/2016 Coll.) with flat weekday index (0.99–1.01); extract completeness and the store-area definition are kept as assumptions (clarification questions 3 and 8).',
-  gv_act_t:'Prioritised Management Action Plan (delivery roadmap: 4_BI_Model/KPI_Monitoring_Guide.md)',
+  gv_geo_b:'<b>1) 9 Store Regions Fixed:</b> Coordinate checks confirmed <code>ObecKraj.csv</code> assigned 9 stores (5.3% of 2021 revenue) to the wrong region due to homonym towns; fixed via <code>Region_Corrections.csv</code> (confirmed with the official region boundaries: all 174 operating stores match; 858 of 21,000 tested addresses had a lookup region that differs from the boundary region, and 734 of 18,283 customers (4.0%) live at one of them; their regions are taken from the boundary file).<br><b>2) Sample & Trading-Calendar Signal (T11/T12):</b> Extract averages <b>0.98 transactions/store/day</b> and shows 1,192 closed-holiday store-days (&gt;200 m², Act No. 223/2016 Coll.) with flat weekday index (0.99–1.01); extract completeness and the store-area definition are kept as assumptions (clarification questions 3 and 8).',
+  gv_act_t:'Prioritised Management Action Plan (proposed; schedule: 4_BI_Model/KPI_Monitoring_Guide.md)',
   gv_kt:'The checks removed known errors: decimal commas, former employees, out-of-period rows and nine wrong regions. They do not remove the open assumptions: the price basis and whether the extract is complete. Confirm the price basis first.'
 },
 cs:{
@@ -463,15 +463,15 @@ cs:{
   rg_kt:'Zjištění: personální plán sledoval plochu prodejny, ne tržby ani počet transakcí. Možné vysvětlení: plán se záměrně odvozuje od plochy nebo formátu. Před jakoukoli změnou porovnejte plán s pracovní zátěží (transakce, otevírací doba, formát, doba obsluhy, návštěvnost); doba obsluhy a návštěvnost ve výpisu nejsou (upřesňující otázka 10).',
   q_gv:'Správa dat · Lze číslům důvěřovat a jak dál?',
   gv_h:'Jak byla data zkontrolována, co zůstává otevřené a co dál',
-  gv_sub:'Tento jednorázový HTML report nevyžaduje licenci Power BI. Pravidelný měsíční monitoring je navržen v Power BI: datový model a DAX metriky jsou specifikovány, ale report není vytvořen.',
+  gv_sub:'Analýza, kontroly dat a tento HTML dashboard jsou hotové. Měsíční monitoring KPI v Power BI je návrh: report je navržen, ale není vytvořen.',
   gv_arch_t:'Výstupy a metodika',
   gv_dq_t:'Přehled kvality dat (94,8 %, 32 pravidel)',
   gv_dq_s:'Nejslabší oblastí je přesnost (78,4 %): zhruba polovina transakcí je datována před nástupem zaměstnance nebo registrací zákazníka.',
   gv_tmp_t:'Kalendářní kontroly (C01–C06) a Audit časové integrity (T01–T14)',
   gv_fix_t:'Klíčová pravidla čištění a otevřené upřesňující otázky',
   gv_geo_t:'Ověřená omezení geodat a vzorkování v auditu',
-  gv_geo_b:'<b>1) Opraveno 9 krajů prodejen:</b> Souřadnice odhalily, že <code>ObecKraj.csv</code> zařadilo 9 prodejen (5,3 % tržeb 2021) do jiného kraje kvůli shodným názvům obcí; opraveno tabulkou <code>Region_Corrections.csv</code> (potvrzeno oficiálními hranicemi krajů: všech 174 provozovaných prodejen sedí; u 858 z 21 000 testovaných adres se region z tabulky měst lišil od regionu podle hranic a bydlí na nich 734 z 18 283 zákazníků (4,0 %); v modelu se bere region z hraničního souboru).<br><b>2) Signál vzorkování a svátků (T11/T12):</b> Extrakt má v průměru <b>0,98 transakce/prodejnu/den</b> a vykazuje 1 192 transakčních dnů o zákonem uzavřených svátcích (&gt;200 m², zák. 223/2016 Sb.) při plochém rozložení v týdnu (0,99–1,01); úplnost výpisu a definice plochy zůstávají předpoklady (upřesňující otázky 3 a 8).',
-  gv_act_t:'Prioritizovaný akční plán vedení (plán dodávky: 4_BI_Model/KPI_Monitoring_Guide.md)',
+  gv_geo_b:'<b>1) Opraveno 9 krajů prodejen:</b> Souřadnice odhalily, že <code>ObecKraj.csv</code> zařadilo 9 prodejen (5,3 % tržeb 2021) do jiného kraje kvůli shodným názvům obcí; opraveno tabulkou <code>Region_Corrections.csv</code> (potvrzeno oficiálními hranicemi krajů: všech 174 provozovaných prodejen sedí; u 858 z 21 000 testovaných adres se region z tabulky měst lišil od regionu podle hranic a bydlí na nich 734 z 18 283 zákazníků (4,0 %); použit je region z hraničního souboru).<br><b>2) Signál vzorkování a svátků (T11/T12):</b> Extrakt má v průměru <b>0,98 transakce/prodejnu/den</b> a vykazuje 1 192 transakčních dnů o zákonem uzavřených svátcích (&gt;200 m², zák. 223/2016 Sb.) při plochém rozložení v týdnu (0,99–1,01); úplnost výpisu a definice plochy zůstávají předpoklady (upřesňující otázky 3 a 8).',
+  gv_act_t:'Prioritizovaný akční plán vedení (návrh; harmonogram: 4_BI_Model/KPI_Monitoring_Guide.md)',
   gv_kt:'Kontroly odstranily známé chyby: desetinné čárky, odešlé zaměstnance, řádky mimo období a devět chybných krajů. Neodstraňují otevřené předpoklady: cenovou bázi a to, zda je výpis úplný. Nejdřív je třeba potvrdit cenovou bázi.'
 }};
 
@@ -1054,9 +1054,9 @@ function renderGovernance(){
     <div class="pn" style="margin-bottom:16px">
       <div class="pn-head"><div><div class="ct">${t('gv_arch_t')}</div></div></div>
       <div class="split-grid">
-        <div class="split-card"><small>${lang==='cs'?'1. Jednorázová diagnostika (tento report)':'1. One-time analysis (this report)'}</small><b>HTML + SQL + Python</b><span>${lang==='cs'?'Nevyžaduje licenci; každé číslo lze zopakovat skripty v SQL a Pythonu.':'Needs no licence; every figure can be reproduced with the SQL and Python scripts.'}</span></div>
-        <div class="split-card"><small>${lang==='cs'?'2. Měsíční monitoring (navržený v Power BI)':'2. Monthly monitoring (proposed Power BI)'}</small><b>Star Schema + DAX</b><span>${lang==='cs'?'<code>Fact_Transactions</code> + 4 dimenze, ČSÚ CPI tabulka a DAX metriky.':'<code>Fact_Transactions</code> + 4 dimensions, ČSÚ CPI reference table and DAX measures.'}</span></div>
-        <div class="split-card"><small>${lang==='cs'?'3. Kontrola metodiky':'3. Method check'}</small><b>${lang==='cs'?'Provedené opravy':'Corrections applied'}</b><span>${lang==='cs'?'Cenová úprava podle CPI, kraje prodejen podle souřadnic, horizont aktuálnosti, počet zaměstnanců k poslednímu dni období a přesný věk.':'CPI price adjustment, store regions from coordinates, timeliness horizon, period-matched headcount and exact ages.'}</span></div>
+        <div class="split-card"><small>${lang==='cs'?'1. Hotovo: jednorázová analýza (tento report)':'1. Done: one-time analysis (this report)'}</small><b>HTML + SQL + Python</b><span>${lang==='cs'?'Nevyžaduje licenci; každé číslo lze zopakovat skripty v SQL a Pythonu.':'Needs no licence; every figure can be reproduced with the SQL and Python scripts.'}</span></div>
+        <div class="split-card"><small>${lang==='cs'?'2. Hotovo: kontrola metodiky':'2. Done: method check'}</small><b>${lang==='cs'?'Provedené opravy':'Corrections applied'}</b><span>${lang==='cs'?'Cenová úprava podle CPI, kraje prodejen podle souřadnic, horizont aktuálnosti, počet zaměstnanců k poslednímu dni období a přesný věk.':'CPI price adjustment, store regions from coordinates, timeliness horizon, period-matched headcount and exact ages.'}</span></div>
+        <div class="split-card"><small>${lang==='cs'?'3. Návrh, není vytvořen: měsíční monitoring v Power BI':'3. Proposed, not built: monthly monitoring in Power BI'}</small><b>Star Schema + DAX</b><span>${lang==='cs'?'<code>Fact_Transactions</code> + 4 dimenze, ČSÚ CPI tabulka a DAX metriky.':'<code>Fact_Transactions</code> + 4 dimensions, ČSÚ CPI reference table and DAX measures.'}</span></div>
       </div>
     </div>
     <div class="grid">
@@ -1122,8 +1122,8 @@ function renderChrome(){
   $('#badge').textContent=(st.mode==='all'?'':'✕ ')+(st.mode==='all'?t('b_all'):st.mode==='region'?t('b_reg',st.val):t('b_sto',(S.find(s=>String(s.id)===st.val)||{}).name));
   $('#ctx').innerHTML=`<div>${c2('Period <b>2010–2021</b> · Headcount <b>31 Dec 2021</b> · Currency <b>CZK</b> · <b>Practice case: not a real company</b>','Období <b>2010–2021</b> · Personál <b>31. 12. 2021</b> · Měna <b>CZK</b> · <b>Cvičný případ: nejde o skutečnou firmu</b>')}${info(t('ctx_base'))}</div><div class="ctx-right"><label${st.tab==='customers'||st.tab==='governance'?' hidden':''}><input type="checkbox" id="real" ${st.real?'checked':''}> ${t('price_toggle')}</label><button type="button" class="trust-pill" data-tab="governance">${t('trust_btn')}</button></div>`;
   $('#ft').innerHTML=lang==='cs'
-    ?'Zdroj: 9 souborů CSV (787 422 řádků v <code>Uctenka.csv</code>, v modelu 787 418 transakcí, 174 provozovaných prodejen); kraje opraveny dle <code>Region_Corrections.csv</code>; reálné částky v cenách 2010 podle průměrné roční míry inflace ČSÚ (<a href="https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38-" target="_blank" rel="noopener">csu.gov.cz</a>; kontrola OECD FRED CPALTT01CZA657N).'
-    :'Source: 9 CSV extract files (787,422 rows in <code>Uctenka.csv</code>, 787,418 transactions in the model, 174 operating stores); 9 store regions fixed via <code>Region_Corrections.csv</code>; real (2010 prices) deflated with the average annual consumer price inflation of the Czech Statistical Office (ČSÚ, <a href="https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38-" target="_blank" rel="noopener">csu.gov.cz</a>; cross-checked with OECD FRED CPALTT01CZA657N).';
+    ?'Zdroj: 9 souborů CSV (787 422 řádků v <code>Uctenka.csv</code>, po vyčištění 787 418 transakcí, 174 provozovaných prodejen); kraje opraveny dle <code>Region_Corrections.csv</code>; reálné částky v cenách 2010 podle průměrné roční míry inflace ČSÚ (<a href="https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38-" target="_blank" rel="noopener">csu.gov.cz</a>; kontrola OECD FRED CPALTT01CZA657N).'
+    :'Source: 9 CSV extract files (787,422 rows in <code>Uctenka.csv</code>, 787,418 transactions after cleaning, 174 operating stores); 9 store regions fixed via <code>Region_Corrections.csv</code>; real (2010 prices) deflated with the average annual consumer price inflation of the Czech Statistical Office (ČSÚ, <a href="https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38-" target="_blank" rel="noopener">csu.gov.cz</a>; cross-checked with OECD FRED CPALTT01CZA657N).';
 }
 
 const VIEWS={overview:renderOverview,stores:renderStores,customers:renderCustomers,regions:renderRegions,governance:renderGovernance};

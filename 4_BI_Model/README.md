@@ -1,10 +1,10 @@
-# BI model and Power BI specification
+# Proposed Power BI monitoring report: design and build guide
 
-**Purpose** Specify the proposed Power BI monitoring report: model, import code, measures and the steps to build it.
+**Purpose** Specify the proposed report: model, import code, measures and the steps to build it.
 
 **Audience** BI developers.
 
-**Status** The analysis dashboard (`../1_Results/Dashboard_Interactive_Demo.html`) is a demonstration of a one-time analysis and stays HTML. The recurring KPI monitoring dashboard is proposed for Power BI, because it is refreshed repeatedly (`KPI_Monitoring_Guide.md`); the build guide, import code and DAX below specify it, and its numbers have to match the expected values in `DAX_Measures.md`.
+**Status** Proposal: designed, not built. The finished analysis has its own dashboard (`../1_Results/Dashboard_Interactive_Demo.html`), a one-time demonstration that stays HTML. Monthly KPI monitoring is proposed in Power BI because it has to be refreshed.
 
 ## 1. Files
 
@@ -15,7 +15,6 @@
 | `Data_Catalogue.xlsx` | Sources, data dictionary, KPI dictionary |
 | `KPI_Monitoring_Guide.md` | KPI set, monthly runbook, alert rules and the roadmap |
 | `Power_Query_Import.m` | Import and shaping code for the fact table and three dimensions |
-| Power BI monitoring report | Proposed; specified by the build guide, import code and DAX, not built in this case study |
 
 ## 2. Build steps
 
@@ -24,7 +23,7 @@
 3. **Model.** Create `Dim_Date` and the relationships in `Data_Model_Description.md`; set every ID column to *Don't summarize*.
 4. **Measures.** Paste the measures from `DAX_Measures.md` into the table `Measures`.
 5. **Pages.** Build the pages listed in `KPI_Monitoring_Guide.md`, section 1.
-6. **Verify.** Compare the measures with the expected values in `DAX_Measures.md`, section 4, and fill in the yellow cells of the Reconciliation sheet.
+6. **Verify.** Compare the measures with the expected values in `DAX_Measures.md`, section 4, and the row counts and totals with the Reconciliation sheet; every difference should be 0.
 
 ## 3. Report pages
 

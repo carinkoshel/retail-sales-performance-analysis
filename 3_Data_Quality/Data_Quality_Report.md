@@ -33,14 +33,14 @@ The index is an average, so read it together with the lowest dimension (accuracy
 | Issue | Evidence | What was done |
 |---|---|---|
 | Decimal comma in amounts (critical) | 393,001 of 787,422 amounts (49.9%) | Imported with the Czech locale |
-| Report cards summed ID columns (critical) | `SUM` of `IDZAMESTNANEC` and `IDUCTENKA` | Replaced by count measures; ID columns set to *Don't summarize* |
+| Report cards in the original model summed ID columns (critical) | `SUM` of `IDZAMESTNANEC` and `IDUCTENKA` | Rows are counted instead; the proposed model uses count measures |
 | Out-of-period transactions after the data period (high) | 4 rows dated 2023–2024 | Excluded and logged |
 | Partial last month (high) | October 2022 covered 9 days | Flagged; comparisons limited to 2010–2021 |
 | Leavers in the employee table (high) | 198 of 1,730 employees | Kept and flagged; only active headcount counted (13% inflation avoided) |
 | Transactions dated before the employee was hired (high) | 400,559 transactions (50.9%) | Analysis kept at store level |
 | Unit of the staffing plan unknown (high) | 62 vs 90 operating stores below plan, by headcount vs FTE | Assumed people; question raised |
 | Region from a town-name lookup (high) | 9 stores in the wrong region (5.3% of 2021 revenue); their coordinates were correct | Override table, confirmed by a spatial join to the official region boundaries (section 6) |
-| Personal data in the model (high) | Names, e-mails, birth dates | Removed at import; age band kept |
+| Personal data in the original model (high) | Names, e-mails, birth dates | Left out of the analysis tables and the proposed model; age band kept |
 
 The other 29 issues (formats, spelling, trailing spaces, missing values and model hygiene) are in `Quality_Tracker.xlsx`, sheet Issue log.
 
