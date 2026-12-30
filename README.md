@@ -26,7 +26,7 @@ Regions, seasons, weekdays, opening hours and customer groups did not explain th
 Nine source files, 787,422 transaction records with amounts in CZK, 1,730 employees and 18,283 customers. Four records dated 2023–2024 were excluded, which leaves 787,418 transactions from January 2010 to 9 October 2022. Comparisons use the full years 2010–2021.
 
 - **51 validation checks and 32 scored rules** in 7 dimensions: data quality index 94.8%.
-- **38 issues logged,** each with evidence, impact and treatment; 5 remain open.
+- **An issue log of 38 problems,** each with evidence, impact and treatment; 5 remain open.
 - **18 pass/fail controls** run on every build and stop it if one fails.
 - **21,000 addresses matched to official region boundaries.**
 
@@ -41,6 +41,14 @@ Five problems that would have distorted the analysis:
 | Region taken from a town-name lookup | 9 stores and 5.3% of revenue in the wrong region; regional growth off by up to 6.6 points |
 
 Details: `3_Data_Quality/Data_Quality_Report.md`.
+
+## How this would run in a real company
+
+| Step | In this project | In a real company |
+|---|---|---|
+| Questions to the data owner | 10 questions, each with the assumption used meanwhile (`3_Data_Quality/Data_Owner_Questions.md`). The data owner is hypothetical, so nobody has answered | Answers replace the assumptions |
+| Query optimisation | The date checks had not finished after 25 minutes; with the transactions saved as an indexed table, the whole run takes about 45 seconds (`2_Analysis/sql/02_Data_Transformation.sql`) | The refresh is fast enough to repeat |
+| Monitoring | A monthly plan with KPIs and alert rules, not running (`4_BI_Model/KPI_Monitoring_Guide.md`) | The report is refreshed and flagged stores are reviewed every month |
 
 ## Limits
 
