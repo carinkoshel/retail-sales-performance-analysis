@@ -3,6 +3,9 @@
 The rule for the review flag is written again in Python and must give the same stores as the SQL view
 v_store_performance. This runs on generated test data. With `pytest --data <folder>` it runs on the
 source files and also checks the main published figures.
+
+The queries behind the main findings (Q2b, Q5, Q16, Q19) are run from 04_Analytical_Queries.sql itself and
+compared with the same figures calculated in Python.
 """
 
 import os
@@ -82,6 +85,80 @@ def test_python_flag_equals_sql_flag(database, data_dir):
         assert len(flag_python) == 29
         # share of the decline that sits in the flagged stores
         assert group_share(rows, flag_python) == (13, 29)
+
+
+def run_query(con, name):
+    """Run one query of 04_Analytical_Queries.sql, found by its comment, e.g. "-- Q5 "."""
+    path = os.path.join(HERE, "..", "sql", "04_Analytical_Queries.sql")
+    with open(path, encoding="utf-8") as f:
+        query = f.read().split(f"-- {name} ")[1].split(";\n")[0]
+    cursor = con.execute(f"-- {query}")
+    columns = [c[0] for c in cursor.description]
+    return [dict(zip(columns, row)) for row in cursor]
+
+
+def test_q2b_real_revenue_and_transactions(database, data_dir):
+    yearly = {
+        year: (transactions, revenue)
+        for year, transactions, revenue in database.execute(
+            "SELECT SUBSTR(transaction_date, 1, 4), COUNT(*), SUM(amount) FROM fact_transaction GROUP BY 1"
+        )
+    }
+    prices = dict(database.execute("SELECT year, cpi_2010 FROM ref_cpi"))[2021] / 100
+    (n0, r0), (n1, r1) = yearly["2010"], yearly["2021"]
+    row = run_query(database, "Q2b")[0]
+    got = [row["transactions_change_pct"], row["real_revenue_change_pct"]]
+    assert got == pytest.approx(
+        [100 * (n1 / n0 - 1), 100 * (r1 / prices / r0 - 1)], abs=0.051
+    )
+    if data_dir:
+        assert got == [-9.5, -27.5]
+        assert row["share_from_fewer_transactions_pct"] == 31
+
+
+def test_q5_stores_below_the_staffing_plan(database, data_dir):
+    day = "2021-12-31"
+    active = {}
+    for store, hired, left in database.execute(
+        "SELECT store_id, hire_date, leave_date FROM stg_employee"
+    ):
+        working = hired <= day and (left is None or left > day)
+        active[store] = active.get(store, 0) + working
+    expected = {0: [0, 0], 1: [0, 0]}  # flag -> [stores below plan, total gap]
+    for store, plan, flag in database.execute(
+        "SELECT store_id, planned_headcount, review_flag FROM v_store_performance"
+    ):
+        gap = plan - active[store]
+        expected[flag][0] += gap > 0
+        expected[flag][1] += gap
+    got = {
+        r["review_flag"]: [r["stores_below_plan"], r["total_gap"]]
+        for r in run_query(database, "Q5")
+    }
+    assert got == expected
+    if data_dir:
+        assert got == {0: [43, -190], 1: [29, 144]}
+
+
+def test_q16_and_q19_flagged_stores(database, data_dir):
+    stores = database.execute(
+        "SELECT store_name, review_flag, rev_2010, rev_2021 FROM v_store_performance"
+    ).fetchall()
+    flagged = {r[0] for r in stores if r[1]}
+    shares = [
+        (r["share_of_2010_revenue_pct"], r["share_of_change_pct"])
+        for r in run_query(database, "Q16")
+        if r["store_group"] == "flagged for review"
+    ][0]
+    assert tuple(round(x) for x in shares) == group_share(stores, flagged)
+
+    lowest_quarter = percentile_inc([r[3] for r in stores], 0.25)
+    first = {r[0] for r in stores if r[1] and r[3] <= lowest_quarter}
+    listed = run_query(database, "Q19")
+    assert {r["store_name"] for r in listed} == flagged
+    assert {r["store_name"] for r in listed if r["start_here"]} == first
+    if data_dir:
+        assert len(first) == 20
 
 
 def test_transactions_january_to_september_2022(database, data_dir):

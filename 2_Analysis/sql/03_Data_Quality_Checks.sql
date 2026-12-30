@@ -1,12 +1,12 @@
 -- =====================================================================
 -- Retail Sales Performance Analysis
 -- Script  : 03_Data_Quality_Checks.sql
--- Purpose : Calculate the 31 data quality rules (tested, passed, pass rate)
+-- Purpose : Calculate the 31 data quality rules (records tested and passed)
 --           that feed the DQ scorecard in 3_Data_Quality/Quality_Tracker.xlsx,
 --           plus un-scored referential integrity and join-multiplication gates (Q3).
 -- Input   : raw_* tables and v_param (run 02_Data_Transformation.sql first)
 -- IDs     : DQ30 is not used (it repeated DQ29)
--- Output  : one row per rule: rule_id, dimension, rule, tested, passed, pass_rate
+-- Output  : one row per rule: rule_id, dimension, rule, tested, passed (pass rate = passed / tested, calculated in the workbook)
 -- =====================================================================
 
 -- Q1 Completeness (DQ01-DQ06)
@@ -123,7 +123,7 @@ UNION ALL SELECT 'I02', 'Addresses with no case-insensitive town match in ObecKr
        COUNT(*)
 FROM raw_adresa a
 WHERE TRIM(a.MESTO) <> ''
-  AND NOT EXISTS (SELECT 1 FROM raw_obec_kraj ok WHERE LOWER(TRIM(ok.Mesto)) = LOWER(TRIM(a.MESTO)))
+  AND LOWER(TRIM(a.MESTO)) NOT IN (SELECT town_key FROM ref_town)
 UNION ALL SELECT 'I03', 'Duplicate case-folded town keys in ObecKraj (join fan-out risk)',
        (SELECT COUNT(*) FROM raw_obec_kraj) - (SELECT COUNT(DISTINCT LOWER(TRIM(Mesto))) FROM raw_obec_kraj)
 UNION ALL SELECT 'I04', 'Duplicate store IDs in ref_region_override (join fan-out risk)',

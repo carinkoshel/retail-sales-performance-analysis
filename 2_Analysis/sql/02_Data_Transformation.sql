@@ -6,16 +6,14 @@
 --           raw_* tables stay untouched; exclusions are explicit rules.
 -- Input   : raw_* tables
 -- Output  : v_param, ref_cpi, ref_town (table), stg_address, ref_region_override, stg_store, stg_employee, stg_customer,
---           dim_date, fact_transaction (indexed table), v_store_staffing, v_store_performance
+--           dim_date, fact_transaction (indexed table), v_full_years, v_store_staffing, v_store_performance
 -- Rules   : see the comments at each view. Reference date 2022-09-30;
 --           the continuous data ends on 2022-10-09.
 -- Dialect : SQLite
 -- =====================================================================
 
 CREATE INDEX IF NOT EXISTS ix_u_store    ON raw_uctenka(IDPRODEJNA);
-CREATE INDEX IF NOT EXISTS ix_u_customer ON raw_uctenka(IDZAKAZNIK);
-CREATE INDEX IF NOT EXISTS ix_u_employee ON raw_uctenka(IDZAMESTNANEC);
-CREATE INDEX IF NOT EXISTS ix_e_store    ON raw_zamestnanec(IDPRODEJNA);
+CREATE INDEX IF NOT EXISTS ix_a_address  ON raw_adresa(IDADRESA);
 
 -- Parameters used by the views. A new period also needs the calendar (dim_date), the base years in v_store_performance
 -- and the month grid in script 05. Gate I12 stops the run if rows fall outside the period without being documented here.
@@ -44,6 +42,7 @@ FROM r;
 
 -- Address with region. Town names are matched case-insensitively because
 -- 'Františkovy Lázně' (address) and 'Františkovy lázně' (region table) differ by one capital.
+-- SQLite's LOWER changes only letters without accents (Č stays Č); gate I02 stops the run if a town finds no match.
 -- Deduplicating ObecKraj on LOWER(TRIM(Mesto)) prevents silent join multiplication if town names collide.
 -- The region of an address is the region of the official boundaries where the spatial join (python/geo_region_check.py) found
 -- a different one; the lookup region stays in region_lookup. The table is empty when the file is missing.
@@ -174,9 +173,12 @@ FROM (SELECT u.IDUCTENKA                           AS transaction_id,
       FROM raw_uctenka u) r
 WHERE transaction_date BETWEEN (SELECT first_month || '-01' FROM v_param) AND (SELECT data_end_date FROM v_param);
 CREATE INDEX ix_fact_store_date ON fact_transaction (store_id, transaction_date);
-CREATE INDEX ix_fact_date ON fact_transaction (transaction_date);
-CREATE INDEX ix_fact_customer ON fact_transaction (customer_id);
-CREATE INDEX ix_fact_employee ON fact_transaction (employee_id);
+
+-- The transactions of the full years 2010-2021, the period of every comparison in script 04
+DROP VIEW IF EXISTS v_full_years;
+CREATE VIEW v_full_years AS
+SELECT f.* FROM fact_transaction f CROSS JOIN v_param p
+WHERE f.transaction_date BETWEEN p.first_month || '-01' AND p.analysis_end_date;
 
 -- Staffing per store on two explicit dates. A store with no employee row is NULL (missing HR record), never 0;
 -- a store with employee rows but nobody active is 0 (a real zero). hr_status keeps the three cases apart.
@@ -186,8 +188,6 @@ WITH x AS (
   SELECT s.store_id, s.planned_headcount, COALESCE(hr.n, 0) AS hr_records,
          CASE WHEN hr.n IS NULL THEN NULL ELSE (SELECT COUNT(*) FROM stg_employee e WHERE e.store_id = s.store_id
               AND e.hire_date <= p.analysis_end_date AND (e.leave_date IS NULL OR e.leave_date > p.analysis_end_date)) END AS active_period_end,
-         CASE WHEN hr.n IS NULL THEN NULL ELSE (SELECT SUM(e.fte) FROM stg_employee e WHERE e.store_id = s.store_id
-              AND e.hire_date <= p.analysis_end_date AND (e.leave_date IS NULL OR e.leave_date > p.analysis_end_date)) END AS fte_period_end,
          CASE WHEN hr.n IS NULL THEN NULL ELSE (SELECT COUNT(*) FROM stg_employee e WHERE e.store_id = s.store_id AND e.is_active = 1) END AS active_reference
   FROM stg_store s CROSS JOIN v_param p
   LEFT JOIN (SELECT store_id, COUNT(*) AS n FROM stg_employee GROUP BY store_id) hr ON hr.store_id = s.store_id)
@@ -205,6 +205,7 @@ perf AS (
          MAX(CASE WHEN y.yr = '2010' THEN y.revenue END) AS rev_2010,
          MAX(CASE WHEN y.yr = '2021' THEN y.revenue END) AS rev_2021
   FROM stg_store s JOIN store_year y ON y.store_id = s.store_id
+  WHERE s.area_m2 > 0   -- a store without an area has no revenue per m2 and must not move the quartile
   GROUP BY s.store_id, s.store_name, s.region, s.area_m2, s.planned_headcount
   HAVING rev_2010 IS NOT NULL AND rev_2021 IS NOT NULL),
 KPIs AS (SELECT *, rev_2021 / area_m2 AS rev_per_m2, rev_2021 / rev_2010 - 1 AS growth FROM perf),

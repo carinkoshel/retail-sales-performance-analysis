@@ -43,7 +43,7 @@ def test_impossible_and_badly_formatted_dates_are_counted():
     control = re.sub(r"^(\s*--.*\n)+", "", control.strip())
 
     con = sqlite3.connect(":memory:")
-    values = VALID + CALENDAR_INVALID + BAD_FORMAT
+    values = VALID + CALENDAR_INVALID + BAD_FORMAT + [""]
     con.execute("CREATE TABLE raw_uctenka (DATUMNAKUPU TEXT)")
     con.execute(
         "CREATE TABLE raw_zamestnanec (DATUMNASTUPU TEXT, DATUMODCHODU TEXT, DATUMNAROZENI TEXT)"
@@ -59,7 +59,13 @@ def test_impossible_and_badly_formatted_dates_are_counted():
     assert results
     for name, table, column, tested, wrong_format, invalid in results:
         found = (tested, wrong_format, invalid)
-        expected = (len(values), len(BAD_FORMAT), len(CALENDAR_INVALID))
+        # a blank date is an error, except the leave date (C03): blank = still employed
+        blank = 0 if name == "C03" else 1
+        expected = (
+            len(values) - 1 + blank,
+            len(BAD_FORMAT) + blank,
+            len(CALENDAR_INVALID),
+        )
         assert found == expected, f"{name} {table}.{column}"
 
 

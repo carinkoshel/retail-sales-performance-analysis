@@ -188,7 +188,8 @@ print(
 #    which keeps the number of transactions in every year but removes any customer behaviour.
 known = np.array(
     c.execute("""SELECT CAST(customer_id AS INT), CAST(substr(transaction_date,1,4) AS INT) - 2010 FROM fact_transaction
-                 WHERE customer_id IS NOT NULL AND transaction_date BETWEEN '2010-01-01' AND '2021-12-31'""").fetchall()
+                 WHERE customer_id IS NOT NULL AND transaction_date BETWEEN '2010-01-01' AND '2021-12-31'
+                 ORDER BY transaction_date, rowid""").fetchall()  # fixed order, so that every run shuffles the same way
 )
 customer = np.unique(known[:, 0], return_inverse=True)[1]
 year = known[:, 1]

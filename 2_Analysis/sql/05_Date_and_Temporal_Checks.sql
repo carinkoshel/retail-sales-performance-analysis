@@ -9,7 +9,8 @@
 --           stops a bad date, so the check compares the date with its own round trip.
 -- =====================================================================
 
--- A. Calendar validity controls (C01-C06): format dd.mm.yyyy and a real calendar date (leap years included)
+-- A. Calendar validity controls (C01-C06): format dd.mm.yyyy and a real calendar date (leap years included).
+-- A blank date counts as a wrong format, except the leave date (C03), where blank means still employed.
 WITH d(ctl, tbl, col, val) AS (
   SELECT 'C01', 'Uctenka',     'DATUMNAKUPU',     DATUMNAKUPU     FROM raw_uctenka
   UNION ALL SELECT 'C02', 'zamestnanec', 'DATUMNASTUPU',    DATUMNASTUPU    FROM raw_zamestnanec
@@ -18,8 +19,8 @@ WITH d(ctl, tbl, col, val) AS (
   UNION ALL SELECT 'C05', 'zakaznik',    'DATUMNAROZENI',   DATUMNAROZENI   FROM raw_zakaznik
   UNION ALL SELECT 'C06', 'zakaznik',    'DATUMREGISTRACE', DATUMREGISTRACE FROM raw_zakaznik)
 SELECT ctl, tbl, col,
-       SUM(CASE WHEN TRIM(val) <> '' THEN 1 ELSE 0 END) AS tested,
-       SUM(CASE WHEN TRIM(val) <> '' AND val NOT GLOB '[0-3][0-9].[01][0-9].[0-9][0-9][0-9][0-9]' THEN 1 ELSE 0 END) AS format_invalid,
+       SUM(CASE WHEN TRIM(val) <> '' OR ctl <> 'C03' THEN 1 ELSE 0 END) AS tested,
+       SUM(CASE WHEN (TRIM(val) <> '' OR ctl <> 'C03') AND val NOT GLOB '[0-3][0-9].[01][0-9].[0-9][0-9][0-9][0-9]' THEN 1 ELSE 0 END) AS format_invalid,
        SUM(CASE WHEN TRIM(val) <> '' AND val GLOB '[0-3][0-9].[01][0-9].[0-9][0-9][0-9][0-9]'
                  AND COALESCE(date(SUBSTR(val, 7, 4) || '-' || SUBSTR(val, 4, 2) || '-' || SUBSTR(val, 1, 2)), '')
                      <> SUBSTR(val, 7, 4) || '-' || SUBSTR(val, 4, 2) || '-' || SUBSTR(val, 1, 2) THEN 1 ELSE 0 END) AS calendar_invalid

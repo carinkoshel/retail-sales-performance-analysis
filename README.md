@@ -90,7 +90,7 @@ cd 2_Analysis
 pip install -r requirements.txt
 python -m pytest tests                                    # all tests
 python tests/make_demo_data.py --out /tmp/demo_data       # generate test data
-python run_sqlite.py --data /tmp/demo_data --quiet        # SQL: cleaning, quality rules, analysis
+python run_sqlite.py --data /tmp/demo_data                # SQL: cleaning, quality rules, analysis
 python python/analytics.py --data /tmp/demo_data          # Python: outliers, correlations, customer frequency
 ```
 

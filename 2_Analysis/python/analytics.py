@@ -17,9 +17,7 @@ import pandas as pd
 FILES = {  # name -> (delimiter, encoding)
     "Uctenka": (";", "utf-8-sig"),
     "zamestnanec": (";", "cp1250"),
-    "Adresa": (";", "cp1250"),
     "Prodejna": (",", "cp1250"),
-    "ObecKraj": (",", "cp1250"),
 }
 
 
@@ -167,13 +165,11 @@ def main():
         f"share of the real decline from fewer transactions: {share:.0%}"
     )
 
-    # where the decline sits: share of the net revenue change in the flagged stores (SQL Q16) and the scenario of Q15
-    # (the gap is printed as a check of the query only; it is not reported as a result)
+    # where the decline sits: share of the net revenue change in the flagged stores (SQL Q16)
     f, change = s[s.review], (s.rev21 - s.rev10).sum()
     print(
         f"flagged stores: {(f.rev21 - f.rev10).sum() / change:.0%} of the revenue decline, {f.rev10.sum() / s.rev10.sum():.0%} of 2010 revenue; "
-        f"growth {f.rev21.sum() / f.rev10.sum() - 1:+.1%} against {s[~s.review].rev21.sum() / s[~s.review].rev10.sum() - 1:+.1%} in the other stores; "
-        f"gap to median growth {(f.rev10 * (1 + s.growth.median()) - f.rev21).sum():,.0f}"
+        f"growth {f.rev21.sum() / f.rev10.sum() - 1:+.1%} against {s[~s.review].rev21.sum() / s[~s.review].rev10.sum() - 1:+.1%} in the other stores"
     )
     start = f[f.rev21 <= s.rev21.quantile(0.25)]
     print(
@@ -192,58 +188,15 @@ def main():
 
     # extract density check (~0.98 transactions/store/day over 2010-2021)
     # Too few for a real shop: levels per store are read with care.
-    u_full = u[u.d.between("2010-01-01", "2021-12-31")]
     n_days = (pd.Timestamp("2021-12-31") - pd.Timestamp("2010-01-01")).days + 1
-    tx_per_store_day = len(u_full) / (len(s) * n_days)
+    tx_per_store_day = len(u) / (len(s) * n_days)
     print(
-        f"extract coverage (2010-2021): {len(u_full):,} transactions across {len(s)} stores / {n_days:,} days = {tx_per_store_day:.2f} tx/store/day"
+        f"extract coverage (2010-2021): {len(u):,} transactions across {len(s)} stores / {n_days:,} days = {tx_per_store_day:.2f} tx/store/day"
     )
 
     # associations across stores (not drivers or causes)
     print(
         f"r(area, revenue 2021) = {s.area.corr(s.rev21):.2f}; r(plan, area) = {s.plan.corr(s.area):.2f}; r(plan, revenue) = {s.plan.corr(s.rev21):.2f}; r(headcount on 31 Dec 2021, revenue) = {s.hc.corr(s.rev21):.2f}; r(headcount on 30 Sep 2022, revenue) = {s.hc_ref.corr(s.rev21):.2f}"
-    )
-
-    # Exploratory cross-sectional regressions (NOT causal):
-    # Note 1: hc on 31 Dec 2021 scales strongly with rev21 (r = +0.95), so gap = plan - hc(2021) suffers simultaneity
-    #         with growth = rev21 / rev10 - 1 (stores that contracted shed staff, widening the end-of-period gap).
-    # Note 2: rpm10 = rev10 / area shares rev10 with growth (denominator vs numerator ratio coupling), while rpm = rev21 / area
-    #         shares rev21 with growth. Report both strictly as descriptive associations.
-    s_ols = s.dropna(
-        subset=["hc", "plan", "area", "rev10", "rev21", "growth", "rpm"]
-    ).copy()
-    s_ols["gap"], s_ols["rpm10"] = s_ols.plan - s_ols.hc, s_ols.rev10 / s_ols.area
-
-    # Ordinary least squares of growth on the given columns plus an intercept.
-    # Returns each coefficient with its t-statistic, then R2 and n, as one line of text.
-    def ols(cols):
-        X = np.column_stack([np.ones(len(s_ols))] + [s_ols[c] for c in cols])
-        y = s_ols.growth.values
-        beta, *_ = np.linalg.lstsq(X, y, rcond=None)
-        res = y - X @ beta
-        # standard errors from the residual variance and (X'X)^-1
-        se = np.sqrt(
-            np.diag((res @ res) / (len(y) - X.shape[1]) * np.linalg.inv(X.T @ X))
-        )
-        r2 = 1 - (res**2).sum() / ((y - y.mean()) ** 2).sum()
-        return (
-            " | ".join(
-                f"{n}: {b_:+.4f} (t = {b_ / s_:+.1f})"
-                for n, b_, s_ in zip(["const"] + cols, beta, se)
-            )
-            + f" | R2 = {r2:.3f}, n = {len(y)}"
-        )
-
-    print(
-        "OLS (descriptive only; simultaneity + rev10 coupling) growth ~ gap + area + rpm10:",
-        ols(["gap", "area", "rpm10"]),
-    )
-    print(
-        "OLS (descriptive only; NOT a valid control: rev/m2 2021 contains the outcome year) growth ~ gap + area + rpm21:",
-        ols(["gap", "area", "rpm"]),
-    )
-    print(
-        f"r(plan, area) = {s.plan.corr(s.area):.2f}: the plan follows floor area, so the staffing gap is larger in larger stores"
     )
 
 

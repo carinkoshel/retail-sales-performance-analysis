@@ -10,8 +10,6 @@ import csv
 import os
 import random
 
-BASE = os.path.dirname(os.path.abspath(__file__))
-
 
 def write_csv(path, delimiter, encoding, headers, rows):
     with open(path, "w", newline="", encoding=encoding) as f:

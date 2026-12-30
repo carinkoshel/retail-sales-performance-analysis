@@ -2,7 +2,7 @@
 -- Retail Sales Performance Analysis
 -- Script  : 01_Data_Inspection.sql
 -- Purpose : Understand the raw data before any transformation.
--- Input   : raw_* tables (the nine CSV files loaded as text, see run_sqlite.py)
+-- Input   : raw_* tables (eight of the nine CSV files, loaded as text; dates.csv is not used)
 -- Dialect : SQLite; tested on version 3.45
 -- =====================================================================
 
@@ -60,27 +60,3 @@ GROUP BY OTVIRACIDOBA;
 
 -- Q8 Warehouse types
 SELECT TYP AS warehouse_type, COUNT(*) AS warehouses FROM raw_sklad GROUP BY TYP;
-
--- Q9 Shape of the transaction-amount distribution (CASTKA): mean, median and spread, same linear-interpolation
--- percentile method as v_store_performance (02_Data_Transformation.sql). The headline average transaction value
--- is a mean (revenue / transactions); this checks how far it sits from the median, i.e. how skewed amounts are.
--- A mean/median ratio near 1.0 means the mean is a fair summary; further from 1.0 means report both, not just the mean.
-WITH amt AS (
-  SELECT CAST(REPLACE(CASTKA, ',', '.') AS REAL) AS a
-  FROM raw_uctenka WHERE TRIM(CASTKA) <> ''),
-ranked AS (SELECT a, ROW_NUMBER() OVER (ORDER BY a) AS rn, COUNT(*) OVER () AS n FROM amt),
-pos AS (SELECT MAX(n) AS n, 1 + (MAX(n) - 1) * 0.25 AS p25, 1 + (MAX(n) - 1) * 0.5 AS p50,
-                1 + (MAX(n) - 1) * 0.75 AS p75, 1 + (MAX(n) - 1) * 0.95 AS p95 FROM ranked),
-pct AS (
-  SELECT p,
-         (SELECT a FROM ranked WHERE rn = CAST(p AS INTEGER))
-       + (p - CAST(p AS INTEGER)) * ((SELECT a FROM ranked WHERE rn = CAST(p AS INTEGER) + 1)
-                                     - (SELECT a FROM ranked WHERE rn = CAST(p AS INTEGER))) AS value
-  FROM (SELECT p25 AS p FROM pos UNION ALL SELECT p50 FROM pos UNION ALL SELECT p75 FROM pos UNION ALL SELECT p95 FROM pos))
-SELECT (SELECT n FROM pos) AS tested,
-       ROUND((SELECT AVG(a) FROM amt), 0) AS mean,
-       ROUND((SELECT value FROM pct, pos WHERE p = pos.p50), 0) AS median,
-       ROUND((SELECT value FROM pct, pos WHERE p = pos.p25), 0) AS p25,
-       ROUND((SELECT value FROM pct, pos WHERE p = pos.p75), 0) AS p75,
-       ROUND((SELECT value FROM pct, pos WHERE p = pos.p95), 0) AS p95,
-       ROUND((SELECT AVG(a) FROM amt) / NULLIF((SELECT value FROM pct, pos WHERE p = pos.p50), 0), 2) AS mean_over_median;

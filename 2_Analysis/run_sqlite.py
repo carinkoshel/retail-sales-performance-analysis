@@ -36,25 +36,23 @@ SCRIPTS = [
     "05_Date_and_Temporal_Checks.sql",  # before the analysis, because its gates can stop the run
     "04_Analytical_Queries.sql",
 ]
+MAX_ROWS = 40  # rows shown on screen per query
 
 
 def load(con, data_dir):
     for key, (table, sep, enc) in SOURCES.items():
-        matches = [
-            p
-            for p in glob.glob(os.path.join(data_dir, f"*{key}.csv"))
-            if os.path.basename(p).endswith(f"{key}.csv")
-        ]
-        # exact file name wins over longer names that end with the same text (e.g. Sklad vs SkladProdejna)
-        exact = [
-            p
-            for p in matches
-            if os.path.basename(p) in (f"{key}.csv",)
-            or os.path.basename(p).split("_", 1)[-1] == f"{key}.csv"
-        ]
-        if not matches:
-            sys.exit(f"Source file not found: *{key}.csv in {data_dir}")
-        path = (exact or matches)[0]
+        # the exported names carry a number in front ("1794154992909_Prodejna.csv"); the part after it must match
+        # exactly, because "SkladProdejna.csv" also ends with "Prodejna.csv"
+        path = next(
+            (
+                p
+                for p in glob.glob(os.path.join(data_dir, f"*{key}.csv"))
+                if os.path.basename(p).split("_")[-1] == f"{key}.csv"
+            ),
+            None,
+        )
+        if path is None:
+            sys.exit(f"Source file not found: {key}.csv in {data_dir}")
         df = pd.read_csv(path, sep=sep, encoding=enc, dtype=str, keep_default_na=False)
         df.to_sql(table, con, if_exists="replace", index=False)
         print(f"loaded {table}: {len(df):,} rows")
@@ -139,9 +137,9 @@ def main():
                 if not a.quiet:
                     print(f"\n-- {label(stmt) or 'result'}")
                     print(" | ".join(d[0] for d in cur.description))
-                    for r in rows[:15]:
+                    for r in rows[:MAX_ROWS]:
                         print(" | ".join("" if v is None else str(v) for v in r))
-                    if len(rows) > 15:
+                    if len(rows) > MAX_ROWS:
                         print(f"... {len(rows)} rows")
         con.commit()
         if failed:

@@ -263,3 +263,10 @@ def test_transactions_outside_the_analysis_period_are_excluded():
         "SELECT COUNT(*) FROM fact_transaction WHERE transaction_id IN ('T1', 'T2', 'T3', 'T5', 'T6')"
     )
     assert count.fetchone()[0] == 3
+
+
+def test_store_without_an_area_does_not_enter_the_ranking():
+    blank = "UPDATE raw_prodejna SET PLOCHA = '' WHERE IDPRODEJNA = '1'"
+    con = build(extra=[blank])
+    ranked = con.execute("SELECT store_id FROM v_store_performance").fetchall()
+    assert ranked == [("2",)]
