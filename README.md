@@ -45,9 +45,9 @@ Details: `3_Data_Quality/Data_Quality_Report.md`.
 
 | Step | In this project | In a real company |
 |---|---|---|
-| Questions to the data owner | 10 questions, each with the assumption used meanwhile (`3_Data_Quality/Data_Owner_Questions.md`). The data owner is hypothetical, so nobody has answered | Answers replace the assumptions |
+| Questions to the data owner | 10 questions, each with a working assumption, so the analysis could continue without a data owner (`3_Data_Quality/Data_Owner_Questions.md`) | Answers replace the assumptions |
 | Query optimisation | The date checks had not finished after 25 minutes; with the transactions saved as an indexed table, the whole run takes about 45 seconds (`2_Analysis/sql/02_Data_Transformation.sql`) | The refresh is fast enough to repeat |
-| Monitoring | The tool follows the use: HTML for this one-time analysis; Power BI proposed for monthly KPIs, because they have to be refreshed (designed, not built: `4_BI_Model/KPI_Monitoring_Guide.md`) | The report is refreshed and flagged stores are reviewed every month |
+| Monitoring | The tool follows the use: a one-time analysis needs only HTML. A Power BI report is designed for regular use, but not built (`4_BI_Model/KPI_Monitoring_Guide.md`) | KPIs are refreshed and flagged stores reviewed every month |
 
 ## Limits
 
@@ -57,7 +57,7 @@ Details: `3_Data_Quality/Data_Quality_Report.md`.
 
 ## Personal data
 
-This is practice data, not data from a real company. Two of the files contain names, e-mails and birth dates, so they are treated the way real personal data would be:
+Two of the files contain names, e-mails and birth dates. This is practice data, but it is treated the way real personal data would be:
 
 - The source files are not published; the tests run on generated data.
 - Names and e-mails were used only to check for duplicates. They are not in the analysis tables.
@@ -78,12 +78,12 @@ Each folder answers one question.
 | `1_Results` | What was found? | `Business_Case.pdf` (start here), `Dashboard_Interactive_Demo.html` (English and Czech), `Executive_Summary_CS.md`, `images/` (dashboard screenshot) |
 | `2_Analysis` | How was it computed? | `Analysis_Evidence.xlsx` (calculations, hypotheses, uncertainty), five SQL scripts, Python, tests, `run_sqlite.py` |
 | `3_Data_Quality` | Can the numbers be trusted? | `Data_Quality_Report.md` (start here), issue log (`Quality_Tracker.xlsx`), questions to the data owner, `How_the_Work_Was_Checked.md` |
-| `4_BI_Model` | How could it be monitored? | Proposal, not built: Power BI report for monthly KPI monitoring (data model, DAX, Power Query, KPI guide with roadmap); data catalogue with KPI definitions; `README.md` is the build guide |
+| `4_BI_Model` | How could it be monitored? | Design of the Power BI report (data model, DAX, Power Query, KPI guide with roadmap); data catalogue with KPI definitions; `README.md` is the build guide |
 | `5_Reference` | What went in? | Data notes, CPI method and reference data (CSV); source files are not included (see Personal data) |
 
 ## Reproduce
 
-The source files are not included. This runs everything on generated test data:
+This runs everything on generated test data:
 
 ```
 cd 2_Analysis

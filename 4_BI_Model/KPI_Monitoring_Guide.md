@@ -57,7 +57,7 @@ The business actions 1–5 are defined in `1_Results/Business_Case.pdf` (page 4)
 |---|---|---|---|
 | Days 1–14 | Action 1: confirm the price basis | It decides whether the headline is −9.6% or −27.5% | `3_Data_Quality/Data_Owner_Questions.md`, question 1 |
 | Days 1–30 | Agree KPIs, targets and owners; first scorecard | Targets in section 2 are proposals | Head of retail, BI lead |
-| Days 1–30 | Build the proposed Power BI monitoring report and reconcile it with the SQL totals | Recurring use needs a refreshable report; the HTML dashboard is a one-time demonstration | A workspace; `4_BI_Model/README.md` |
+| Days 1–30 | Build the Power BI report and reconcile it with the SQL totals | Regular use needs a report that refreshes | A workspace; `4_BI_Model/README.md` |
 | Days 1–60 | Action 2: review the 29 flagged stores, 20 first | They are low on both level and growth, so they are a place to start; their 29% of the decline is about what the rule itself produces | Regional managers, a checklist |
 | Days 1–60 | Action 3: find out why regular customers buy less often | 71% of the decline is outside the flagged stores | Purchase history per customer; a customer survey |
 | Days 31–60 | Run the monthly cycle twice and test the escalation path | Proves the runbook (sections 3–4) | Report owner |

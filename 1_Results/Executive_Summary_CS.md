@@ -36,7 +36,6 @@ Kraje, sezónnost, dny v týdnu, otevírací doba ani skupiny zákazníků pokle
 - Zdrojem je devět souborů se 787 422 záznamy transakcí. Čtyři záznamy z let 2023–2024 byly vyřazeny, zbývá 787 418 transakcí. Souvislá data končí 9. 10. 2022, takže výsledky popisují toto období, ne současnost.
 - Data nepocházejí ze skutečné firmy, výsledky tedy ukazují postup, ne skutečný trh. Na prodejnu a den připadá asi jedna transakce a chybí týdenní i sváteční výkyvy. Trendy a podíly jsou spolehlivější než celkové tržby jednotlivých prodejen.
 - Zjištění jsou souvislosti, ne prokázané příčiny.
-- Analýza, kontroly dat a HTML dashboard jsou hotové. Měsíční monitoring KPI v Power BI je pouze návrh: report není vytvořen.
 
 ## Zdroje
 

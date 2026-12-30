@@ -4,7 +4,7 @@
 
 **Audience** Reviewers and anyone maintaining the project.
 
-**Status** Complete for the analysis. The Power BI monitoring report is a proposal, designed but not built.
+**Status** Complete for the analysis.
 
 ## 1. Roles
 
@@ -59,6 +59,6 @@ A separate AI tool also audited the code and documents. Each of its findings was
 
 ## 5. What the checks do not cover
 
-- The price basis and the other nine questions have no answers (`Data_Owner_Questions.md`).
+- The price basis and the other nine questions rest on working assumptions (`Data_Owner_Questions.md`).
 - Checking with two methods does not catch an error that both share, such as a wrong business definition. A second AI tool can also have the same blind spots as the first.
 - The proposed Power BI report is not built, so its code has not run in Power BI.

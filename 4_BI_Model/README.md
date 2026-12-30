@@ -4,7 +4,7 @@
 
 **Audience** BI developers.
 
-**Status** Proposal: designed, not built. The finished analysis has its own dashboard (`../1_Results/Dashboard_Interactive_Demo.html`), a one-time demonstration that stays HTML. Monthly KPI monitoring is proposed in Power BI because it has to be refreshed.
+**Status** Designed, not built. The finished analysis has an HTML dashboard (`../1_Results/Dashboard_Interactive_Demo.html`), which is enough for one-time use; this report is for KPIs that need a monthly refresh.
 
 ## 1. Files
 

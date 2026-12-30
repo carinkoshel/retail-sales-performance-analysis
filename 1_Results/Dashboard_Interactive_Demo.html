@@ -348,7 +348,7 @@ en:{
   // Governance & Roadmap
   q_gv:'Data Governance · Can management trust these numbers & what next?',
   gv_h:'How the data was checked, what is still open, and what to do next',
-  gv_sub:'The analysis, the data checks and this HTML dashboard are complete. Monthly KPI monitoring in Power BI is a proposal: the report is designed but not built.',
+  gv_sub:'The tool follows the use: a one-time analysis needs only HTML. A Power BI report is designed for regular use, but not built.',
   gv_arch_t:'Deliverables and method',
   gv_dq_t:'Data quality scorecard (94.8%, 32 rules)',
   gv_dq_s:'Accuracy is the weakest area (78.4%): about half of the transactions are dated before the hire date of the employee or the registration of the customer.',
@@ -463,7 +463,7 @@ cs:{
   rg_kt:'Zjištění: personální plán sledoval plochu prodejny, ne tržby ani počet transakcí. Možné vysvětlení: plán se záměrně odvozuje od plochy nebo formátu. Před jakoukoli změnou porovnejte plán s pracovní zátěží (transakce, otevírací doba, formát, doba obsluhy, návštěvnost); doba obsluhy a návštěvnost ve výpisu nejsou (upřesňující otázka 10).',
   q_gv:'Správa dat · Lze číslům důvěřovat a jak dál?',
   gv_h:'Jak byla data zkontrolována, co zůstává otevřené a co dál',
-  gv_sub:'Analýza, kontroly dat a tento HTML dashboard jsou hotové. Měsíční monitoring KPI v Power BI je návrh: report je navržen, ale není vytvořen.',
+  gv_sub:'Nástroj odpovídá použití: pro jednorázovou analýzu stačí HTML. Report v Power BI pro pravidelné použití je navržen, ale není vytvořen.',
   gv_arch_t:'Výstupy a metodika',
   gv_dq_t:'Přehled kvality dat (94,8 %, 32 pravidel)',
   gv_dq_s:'Nejslabší oblastí je přesnost (78,4 %): zhruba polovina transakcí je datována před nástupem zaměstnance nebo registrací zákazníka.',
@@ -1056,7 +1056,7 @@ function renderGovernance(){
       <div class="split-grid">
         <div class="split-card"><small>${lang==='cs'?'1. Hotovo: jednorázová analýza (tento report)':'1. Done: one-time analysis (this report)'}</small><b>HTML + SQL + Python</b><span>${lang==='cs'?'Nevyžaduje licenci; každé číslo lze zopakovat skripty v SQL a Pythonu.':'Needs no licence; every figure can be reproduced with the SQL and Python scripts.'}</span></div>
         <div class="split-card"><small>${lang==='cs'?'2. Hotovo: kontrola metodiky':'2. Done: method check'}</small><b>${lang==='cs'?'Provedené opravy':'Corrections applied'}</b><span>${lang==='cs'?'Cenová úprava podle CPI, kraje prodejen podle souřadnic, horizont aktuálnosti, počet zaměstnanců k poslednímu dni období a přesný věk.':'CPI price adjustment, store regions from coordinates, timeliness horizon, period-matched headcount and exact ages.'}</span></div>
-        <div class="split-card"><small>${lang==='cs'?'3. Návrh, není vytvořen: měsíční monitoring v Power BI':'3. Proposed, not built: monthly monitoring in Power BI'}</small><b>Star Schema + DAX</b><span>${lang==='cs'?'<code>Fact_Transactions</code> + 4 dimenze, ČSÚ CPI tabulka a DAX metriky.':'<code>Fact_Transactions</code> + 4 dimensions, ČSÚ CPI reference table and DAX measures.'}</span></div>
+        <div class="split-card"><small>${lang==='cs'?'3. Návrh: měsíční KPI v Power BI':'3. Proposed: monthly KPIs in Power BI'}</small><b>Star Schema + DAX</b><span>${lang==='cs'?'<code>Fact_Transactions</code> + 4 dimenze, ČSÚ CPI tabulka a DAX metriky.':'<code>Fact_Transactions</code> + 4 dimensions, ČSÚ CPI reference table and DAX measures.'}</span></div>
       </div>
     </div>
     <div class="grid">
