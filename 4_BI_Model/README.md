@@ -23,18 +23,12 @@
 2. **Import.** Create the model queries in `Power_Query_Import.m` (explicit delimiter, encoding and the Czech locale). Check the row counts against `../2_Analysis/Analysis_Evidence.xlsx`, sheet Reconciliation.
 3. **Model.** Create `Dim_Date` and the relationships in `Data_Model_Description.md`; set every ID column to *Don't summarize*.
 4. **Measures.** Paste the measures from `DAX_Measures.md` into the table `Measures`.
-5. **Pages.** Build the analytical pages below.
+5. **Pages.** Build the pages listed in `KPI_Monitoring_Guide.md`, section 1.
 6. **Verify.** Compare the measures with the expected values in `DAX_Measures.md`, section 4, and fill in the yellow cells of the Reconciliation sheet.
 
 ## 3. Report pages
 
-| Page | Question | Visuals | Measures |
-|---|---|---|---|
-| 1 Overview | Why did revenue fall? | Four KPI cards; columns of transactions per year; indexed lines (2010 = 100) of transactions, revenue and average transaction value | `Revenue`, `Transactions`, `Average Transaction Value`, `Transactions YoY` |
-| 2 Store map | Which stores perform worst? | Map of stores coloured by growth; table of flagged stores; store detail through drill-through | `Revenue per m2`, `Revenue Growth 2010-2021`, `Flagged Stores`, `Dim_Store[ReviewFlag]` |
-| 3 Customers | What is associated with the decline: customers? | Donut of transactions with and without a customer ID; average transaction value by group | `Anonymous Share`, `ATV Uplift` |
-| 4 Regions and staffing | What is associated with it: regions and staffing? | Bars of revenue per store by region; scatter of plan and headcount against revenue; table of largest gaps | `Planned Headcount`, `Active Headcount at Period End`, `Staffing Gap at Period End` |
-| 5 Data trust & roadmap *(HTML demo)* | Can management trust these numbers & what next? | DQI scorecard (94.8% across 32 rules), temporal controls (C01–C06, T01–T14), region fix log, action plan | None (governance & roadmap view) |
+The pages are listed in `KPI_Monitoring_Guide.md`, section 1; the KPIs they show are in section 2.
 
 ## 4. Design rules
 

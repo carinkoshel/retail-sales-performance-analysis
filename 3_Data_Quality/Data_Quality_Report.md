@@ -12,7 +12,7 @@ The data quality index was **94.8%** (unweighted mean of the seven dimension ave
 
 ## 2. Method
 
-Every source table was profiled, 51 validation checks were run on keys, completeness, ranges, consistency, business logic and coverage, and 32 scored rules were derived from them (`2_Analysis/sql/03_Data_Quality_Checks.sql`). A rule's pass rate is records passed divided by records tested. Thresholds were proposed by the analyst (completeness 95%, except 90% for the customer ID rule, which makes the dimension threshold 94.2%; validity 99%, uniqueness 99.9%, integrity 100%, consistency 98%, accuracy 95%, timeliness 95%) and need agreement with the data owner. Status: Green at or above the threshold, Amber up to 5 points below, Red further below.
+Every source table was profiled, 44 validation checks were run on keys, completeness, ranges, consistency, business logic and coverage, and 32 scored rules were derived from them (`2_Analysis/sql/03_Data_Quality_Checks.sql`). A rule's pass rate is records passed divided by records tested. Thresholds were proposed by the analyst (completeness 95%, except 90% for the customer ID rule, which makes the dimension threshold 94.2%; validity 99%, uniqueness 99.9%, integrity 100%, consistency 98%, accuracy 95%, timeliness 95%) and need agreement with the data owner. Status: Green at or above the threshold, Amber up to 5 points below, Red further below.
 
 ## 3. Results by dimension
 
