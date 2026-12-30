@@ -2,15 +2,15 @@
 
 **Cvičný případ: data nepocházejí ze skutečné firmy.**
 
-Zaznamenané tržby řetězce klesly mezi lety 2010 a 2021 o 9,6 %. Ubylo transakcí (−9,5 %), jejich průměrná hodnota se nezměnila. Známí zákazníci neodešli, ale nakupovali méně často. Pokles má celý řetězec; 29 prodejen tvoří 13 % tržeb a 29 % poklesu.
+Zaznamenané tržby řetězce klesly mezi lety 2010 a 2021 o 9,6 %. Ubylo transakcí (−9,5 %), jejich zaznamenaná průměrná hodnota se nezměnila. Známí zákazníci neodešli, ale nakupovali méně často. Pokles má celý řetězec; 29 prodejen tvoří 13 % tržeb a 29 % poklesu.
 
 **Doporučení:** potvrdit cenovou bázi dat, posoudit 29 označených prodejen (nejdřív 20 z nich) a zároveň zjistit, proč stálí zákazníci nakupují méně často. Samotné posouzení prodejen by většinu poklesu neřešilo.
 
 ## Hlavní zjištění
 
-- **Méně transakcí, ne menší nákupy.** Počet transakcí klesl z 63 969 na 57 915. Do roku 2014 byl stabilní, od roku 2015 klesal každý rok. Průměrná hodnota transakce zůstala kolem 3 150.
-- **Zákazníci zůstali, ale nakupovali méně často.** U transakcí s ID zákazníka (60 % všech) klesl počet nakupujících zákazníků o 2,4 % a počet nákupů na zákazníka o 7,6 %. Z těch, kdo nakoupili v letech 2010–2012, nakoupilo 99,7 % i v letech 2019–2021. Anonymní zákazníky spočítat nelze.
-- **29 prodejen je místo, kde začít, ne vysvětlení poklesu.** Mají tržby na m² v nejnižší čtvrtině a růst nejvýše na úrovni mediánu. Jejich tržby klesly o 21,5 %, u ostatních 145 prodejen o 7,8 %. Na ostatní prodejny připadá 71 % poklesu. Nízký růst je součástí pravidla výběru, takže podíl kolem 29 % se dá čekat i při náhodném rozložení růstu mezi prodejny.
+- **Podle záznamů méně transakcí o stejné hodnotě.** Počet transakcí klesl z 63 969 na 57 915. Do roku 2014 byl stabilní, od roku 2015 klesal každý rok. Průměrná hodnota transakce zůstala kolem 3 150.
+- **Zákazníci zůstali, ale nakupovali méně často.** U transakcí s ID zákazníka (60 % všech) klesl počet nakupujících zákazníků o 2,4 % a počet nákupů na zákazníka o 7,6 %. Z těch, kdo nakoupili v letech 2010–2012, nakoupilo 99,7 % i v letech 2019–2021. Anonymní zákazníky spočítat nelze. Náhodně rozložený úbytek transakcí by dal téměř stejná čísla, takže jde o popis poklesu, ne o jeho vysvětlení.
+- **29 prodejen je místo, kde začít, ne vysvětlení poklesu.** Mají tržby na m² v nejnižší čtvrtině a růst nejvýše na úrovni mediánu. Jejich tržby klesly o 21,5 %, u ostatních 145 prodejen o 7,8 %. Na ostatní prodejny připadá 71 % poklesu. Nízký růst je součástí pravidla výběru, takže podíl kolem 29 % se dá čekat i při náhodném rozložení růstu mezi prodejny. Prodejny označené podle dřívějších let si později nevedly hůř než ostatní.
 - **20 z 29 prodejen má i nízké celkové tržby.** Jejich označení tedy nevysvětluje velikost prodejny, a proto mají přednost. Seznam je v dokumentu `Business_Case.pdf` na str. 3.
 - **Personální plán sleduje plochu, ne tržby.** Všech 29 prodejen bylo koncem roku 2021 pod plánem, z ostatních 43 ze 145. Neznamená to, že pokles způsobil nedostatek lidí: skutečný počet zaměstnanců odpovídá tržbám, plán ne.
 
@@ -32,9 +32,9 @@ Kraje, sezónnost, dny v týdnu, otevírací doba ani skupiny zákazníků pokle
 
 ## Spolehlivost a omezení
 
-- Před analýzou proběhlo 37 kontrol a 32 hodnocených pravidel (index kvality dat 94,8 %). Zaznamenáno bylo 27 problémů, 5 zůstává otevřených.
+- Před analýzou proběhlo 37 kontrol a 31 hodnocených pravidel (index kvality dat 94,8 %). Zaznamenáno bylo 28 problémů, 6 zůstává otevřených; jeden je kritický (cenová báze). Výpočet se zastaví, pokud neprojde některá z 23 kontrol typu ano/ne.
 - Zdrojem je devět souborů se 787 422 záznamy transakcí. Čtyři záznamy z let 2023–2024 byly vyřazeny, zbývá 787 418 transakcí. Souvislá data končí 9. 10. 2022, takže výsledky popisují toto období, ne současnost.
-- Data nepocházejí ze skutečné firmy, výsledky tedy ukazují postup, ne skutečný trh. Na prodejnu a den připadá asi jedna transakce a chybí týdenní i sváteční výkyvy. Trendy a podíly jsou spolehlivější než celkové tržby jednotlivých prodejen.
+- Data nepocházejí ze skutečné firmy a zřejmě byla vygenerována: částky jsou rozloženy rovnoměrně, polovina transakcí předchází nástupu zaměstnance a chybí týdenní i sváteční výkyvy. Výsledky tedy ukazují postup, ne skutečný trh. Trendy a podíly jsou spolehlivější než celkové tržby jednotlivých prodejen.
 - Zjištění jsou souvislosti, ne prokázané příčiny.
 
 ## Zdroje

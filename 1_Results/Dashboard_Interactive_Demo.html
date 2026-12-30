@@ -176,15 +176,15 @@ code{font-size:11px;background:var(--bg);padding:1px 4px;border-radius:3px}
 <script>
 const D=JSON.parse(document.getElementById('d').textContent);
 const CPI=[100.0,101.9,105.263,106.736,107.163,107.485,108.237,110.943,113.273,116.445,120.171,124.737];
-// v6 Data Quality & Temporal Integrity summary (32 scored rules across 7 dimensions; 27 logged issues)
-const DQ_RAW={idx:94.8,rules:32,checks:37,issues:27,dims:[
+// v6 Data Quality & Temporal Integrity summary (31 scored rules across 7 dimensions; 28 logged issues)
+const DQ_RAW={idx:94.8,rules:31,checks:37,issues:28,dims:[
   {k:'Completeness',k_cs:'Úplnost',v:93.2,th:94.2,st:'Amber',note_en:'40.3% of transactions lack a customer ID (kept & labelled anonymous)',note_cs:'40,3 % transakcí nemá ID zákazníka (ponecháno a označeno jako anonymní)'},
   {k:'Validity',k_cs:'Platnost',v:100.0,th:99.0,st:'Green',note_en:'4 out-of-period rows (2023–24) excluded; 49.9% decimal comma parsed; C01–C06 calendar checks pass (0 impossible dates)',note_cs:'4 řádky mimo období (2023–24) vyloučeny; 49,9 % desetinných čárek opraveno; kalendářní kontroly C01–C06 bez chyb'},
   {k:'Uniqueness',k_cs:'Jedinečnost',v:99.9,th:99.9,st:'Green',note_en:'All 6 primary keys 100% unique; 54 e-mails are shared by different customers (e-mails are not loaded: personal data)',note_cs:'Všech 6 primárních klíčů 100% jedinečných; 54 e-mailů sdílí různí zákazníci (e-maily se nenačítají: osobní údaje)'},
   {k:'Integrity',k_cs:'Integrita',v:100.0,th:100.0,st:'Green',note_en:'Zero orphan store, employee, or customer keys across all 787,422 source rows',note_cs:'Žádné sirotčí klíče prodejen, zaměstnanců ani zákazníků napříč všemi 787 422 zdrojovými řádky'},
   {k:'Consistency',k_cs:'Konzistence',v:92.4,th:98.0,st:'Red',note_en:'510 rows had "pokladni" without diacritics; town-name case standardised',note_cs:'510 řádků „pokladni“ bez diakritiky; sjednocena velikost písmen názvů obcí'},
-  {k:'Accuracy',k_cs:'Přesnost',v:78.4,th:95.0,st:'Red',note_en:'50.9% transactions predate hire & 50.9% predate customer reg.; DQ31/32 added: 9 stores corrected from coordinates (Region_Corrections.csv)',note_cs:'50,9 % transakcí před nástupem i registrací; doplněno DQ31/32: 9 prodejen opraveno dle souřadnic (Region_Corrections.csv)'},
-  {k:'Timeliness',k_cs:'Aktuálnost',v:100.0,th:95.0,st:'Green',note_en:'100% (153/153 months) within 2010-01–2022-09 extract; all 174 stores active in every month 2010–2021 (T10)',note_cs:'100 % (153/153 měsíců) v extraktu 2010-01–2022-09; všech 174 prodejen obchodovalo každý měsíc 2010–2021 (T10)'}
+  {k:'Accuracy',k_cs:'Přesnost',v:78.4,th:95.0,st:'Red',note_en:'50.9% transactions predate hire & 50.9% predate customer reg.; 9 stores had the wrong region and were corrected from coordinates',note_cs:'50,9 % transakcí před nástupem i registrací; 9 prodejen mělo chybný kraj a bylo opraveno podle souřadnic'},
+  {k:'Coverage',k_cs:'Pokrytí',v:100.0,th:95.0,st:'Green',note_en:'100% (153/153 months) within 2010-01–2022-09 extract; all 174 stores active in every month 2010–2021 (T10). It does not measure how recent the data is',note_cs:'100 % (153/153 měsíců) v extraktu 2010-01–2022-09; všech 174 prodejen obchodovalo každý měsíc 2010–2021 (T10). Neměří, jak jsou data čerstvá'}
 ]};
 // 9 stores whose raw ObecKraj town lookup pointed to another Czech region (fixed in Region_Corrections.csv)
 const GEO_FIXED={
@@ -253,12 +253,12 @@ en:{
   tabs:{overview:'1. Revenue & Drivers',stores:'2. Store Matrix & Map',customers:'3. Customers',regions:'4. Regions & Staffing',governance:'5. Data Quality & Next Steps'},
   ctx_base:'Period: <b>2010–2021 full years</b> (continuous data to 9 Oct 2022, 4 anomalous 2023–2024 rows excluded; Sep 2022 last complete month; 2022 not in the yearly comparison) · Headcount: <b>31 Dec 2021</b> (period-matched) · Currency: <b>CZK</b>',
   price_toggle:'Adjust for inflation (real, 2010 prices)',
-  trust_btn:'Data quality <strong>94.8%</strong> (32 rules) · details →',
+  trust_btn:'Data quality <strong>94.8%</strong> (31 rules) · details →',
   kt:'KEY TAKEAWAY',
   // Overview
   q_ov:'Question 1 · Why did revenue fall between 2010 and 2021?',
   ov_h_all:(d,s)=>'If amounts are in current prices, real revenue fell '+d+' over 2010–2021: '+s+'% from fewer transactions and '+(100-s)+'% from average transaction value (ATV) lagging CPI',
-  ov_h_all_n:(d,c,a)=>'Recorded revenue fell '+d+' over 2010–2021, driven by fewer transactions ('+c+'); the average transaction value (ATV) stayed flat ('+a+')',
+  ov_h_all_n:(d,c,a)=>'Recorded revenue fell '+d+' over 2010–2021: fewer transactions ('+c+') of the same recorded average value (ATV '+a+')',
   ov_h_sc:(w,c,a)=>'In '+w+': transactions changed '+c+' since 2010 while ATV moved '+a,
   ov_sub_r:'<b>Basis:</b> amounts converted to 2010 prices with the consumer price index of the Czech Statistical Office (ČSÚ, +24.7% by 2021). <b>Note:</b> this view holds only if the recorded amounts are in current prices (clarification question 1). If they are already in constant prices, the recorded chain-wide fall of 9.6% stands.',
   ov_sub_n:'<b>Basis:</b> amounts as recorded. <b>Note:</b> consumer prices rose 24.7% over the same years. If the amounts are in current prices, the flat chain-wide ATV (3,159 → 3,156) means 19.9% less in real terms. The price basis is not confirmed (clarification question 1).',
@@ -309,7 +309,7 @@ en:{
   st_kt:'Begin with the stores marked START HERE and check location, layout, local competition and staffing. Larger stores tend to have lower revenue per m², so for the others the flag may only reflect their size.',
   // Customers
   q_cu:'Question 3 · Did the chain lose customers, or did they buy less often?',
-  cu_h:(a,b)=>a+'% of transactions lack a customer ID; the +'+b+'% higher ATV with ID is likely selection bias',
+  cu_h:(a,b)=>a+'% of transactions lack a customer ID; the +'+b+'% higher ATV with ID looks like a property of the generated data',
   cu_sub:(tot,n)=>'<b>Scope & price basis:</b> '+tot+' transactions across '+n+' store(s) pooled over 2010–2021 as recorded. The share of anonymous transactions is stable: 40.1–40.6% every year and 37.9–41.9% across all stores.',
   k_an:'Anonymous transactions',k_id:'Identified transactions',k_diff:'ATV difference (ID vs anon)',k_fq:'Purchases per customer',
   def_an:(a,tot)=>a+' of '+tot+' transactions (2010–2021) have blank CustomerID.',
@@ -325,7 +325,7 @@ en:{
   cu_tbl_t:'Top 8 Stores by Anonymous Transaction Share (vs 40.3% chain benchmark)',
   cu_tbl_s:'Even the stores with the highest share are within about 1.6 points of the chain average.',
   h_sh:'Anonymous %',h_vs:'vs 40.3% avg',h_rec:'Transactions',h_aid:'ATV (with ID)',h_aan:'ATV (anonymous)',
-  cu_kt:'Known customers were not lost: 99.7% of those who bought in 2010–2012 also bought in 2019–2021. They bought less often. Finding out why comes before any loyalty investment: the 16.8% higher ATV with an ID probably reflects who chooses to identify themselves, not an effect of the ID.',
+  cu_kt:'Known customers were not lost: 99.7% of those who bought in 2010–2012 also bought in 2019–2021. They bought less often. A fall in transactions spread at random gives almost the same figures, so this describes the decline and does not explain it. Finding out why comes before any loyalty investment: the largest amount is exactly 1,000 higher with an ID, a sign of generated data, so the 16.8% higher ATV is not an effect of the ID.',
   // Regions & Staffing
   q_rg:'Question 4 · Do regions or staffing explain the decline?',
   rg_h:(lo,hi,g1,g2)=>'All regions declined ('+g1+' to '+g2+') and earn similar revenue per store ('+lo+'M–'+hi+'M); the staffing plan follows floor area, not revenue',
@@ -350,12 +350,12 @@ en:{
   gv_h:'How the data was checked, what is still open, and what to do next',
   gv_sub:'The tool follows the use: a one-time analysis needs only HTML. A Power BI report is designed for regular use, but not built.',
   gv_arch_t:'Deliverables and method',
-  gv_dq_t:'Data quality scorecard (94.8%, 32 rules)',
+  gv_dq_t:'Data quality scorecard (94.8%, 31 rules)',
   gv_dq_s:'Accuracy is the weakest area (78.4%): about half of the transactions are dated before the hire date of the employee or the registration of the customer.',
   gv_tmp_t:'Calendar Controls (C01–C06) & Temporal Integrity Audit (T01–T14)',
   gv_fix_t:'Material Cleaning Decisions & Open Clarification Questions',
-  gv_geo_t:'Geodata & Sampling Caveats Verified in Audit',
-  gv_geo_b:'<b>1) 9 Store Regions Fixed:</b> Coordinate checks confirmed <code>ObecKraj.csv</code> assigned 9 stores (5.3% of 2021 revenue) to the wrong region due to homonym towns; fixed via <code>Region_Corrections.csv</code> (confirmed with the official region boundaries: all 174 operating stores match; 858 of 21,000 tested addresses had a lookup region that differs from the boundary region, and 734 of 18,283 customers (4.0%) live at one of them; their regions are taken from the boundary file).<br><b>2) Sample & Trading-Calendar Signal (T11/T12):</b> Extract averages <b>0.98 transactions/store/day</b> and shows 1,192 closed-holiday store-days (&gt;200 m², Act No. 223/2016 Coll.) with flat weekday index (0.99–1.01); extract completeness and the store-area definition are kept as assumptions (clarification questions 3 and 8).',
+  gv_geo_t:'Region correction and signs that the data is generated',
+  gv_geo_b:'<b>1) 9 Store Regions Fixed:</b> Coordinate checks confirmed <code>ObecKraj.csv</code> assigned 9 stores (5.3% of 2021 revenue) to the wrong region due to homonym towns; fixed via <code>Region_Corrections.csv</code> (confirmed with the official region boundaries: all 174 operating stores match; 858 of 21,000 tested addresses had a lookup region that differs from the boundary region, and 734 of 18,283 customers (4.0%) live at one of them; their regions are taken from the boundary file).<br><b>2) The data is probably generated:</b> amounts are spread evenly from 20 to a fixed maximum, half of the transactions are dated before the employee was hired, stores average <b>0.98 transactions a day</b>, and large stores sell on 2,311 of 3,825 store-days when the law closes them (Act No. 223/2016 Coll.). The results show the method, not a real market.',
   gv_act_t:'Prioritised Management Action Plan (proposed; schedule: 4_BI_Model/KPI_Monitoring_Guide.md)',
   gv_kt:'The checks removed known errors: decimal commas, former employees, out-of-period rows and nine wrong regions. They do not remove the open assumptions: the price basis and whether the extract is complete. Confirm the price basis first.'
 },
@@ -373,11 +373,11 @@ cs:{
   tabs:{overview:'1. Tržby a faktory',stores:'2. Matice prodejen a mapa',customers:'3. Zákazníci',regions:'4. Kraje a personál',governance:'5. Kvalita dat a další kroky'},
   ctx_base:'Období: <b>celé roky 2010–2021</b> (souvislá data do 9. 10. 2022, 4 anomální řádky z let 2023–2024 vyřazeny; září 2022 poslední úplný měsíc; rok 2022 mimo roční srovnání) · Personál: <b>31. 12. 2021</b> (sladěno s obdobím) · Měna: <b>CZK</b>',
   price_toggle:'Očistit o inflaci (reálné ceny 2010)',
-  trust_btn:'Kvalita dat <strong>94,8 %</strong> (32 pravidel) · podrobnosti →',
+  trust_btn:'Kvalita dat <strong>94,8 %</strong> (31 pravidel) · podrobnosti →',
   kt:'HLAVNÍ ZÁVĚR',
   q_ov:'Otázka 1 · Proč tržby v letech 2010–2021 klesly?',
   ov_h_all:(d,s)=>'Jsou-li částky v běžných cenách, reálné tržby klesly za 2010–2021 o '+d+': z '+s+' % kvůli nižšímu počtu transakcí a z '+(100-s)+' % kvůli zaostávání ATV za CPI',
-  ov_h_all_n:(d,c,a)=>'Zaznamenané tržby klesly za 2010–2021 o '+d+'; pokles táhne nižší počet transakcí ('+c+'), průměrná hodnota transakce (ATV) se nezměnila ('+a+')',
+  ov_h_all_n:(d,c,a)=>'Zaznamenané tržby klesly za 2010–2021 o '+d+': méně transakcí ('+c+') při stejné zaznamenané průměrné hodnotě (ATV '+a+')',
   ov_h_sc:(w,c,a)=>'Vybraný rozsah ('+w+'): transakce se od roku 2010 změnily o '+c+', ATV o '+a,
   ov_sub_r:'<b>Základ:</b> částky přepočtené na ceny roku 2010 indexem spotřebitelských cen ČSÚ (+24,7 % do roku 2021). <b>Pozor:</b> tento pohled platí jen tehdy, jsou-li zaznamenané částky v běžných cenách (upřesňující otázka 1). Jsou-li už ve stálých cenách, platí zaznamenaný pokles celého řetězce o 9,6 %.',
   ov_sub_n:'<b>Základ:</b> částky tak, jak jsou zaznamenány. <b>Pozor:</b> spotřebitelské ceny za stejnou dobu vzrostly o 24,7 %. Jsou-li částky v běžných cenách, stálé ATV celého řetězce (3 159 → 3 156) znamená reálný pokles o 19,9 %. Cenová báze není potvrzena (upřesňující otázka 1).',
@@ -426,7 +426,7 @@ cs:{
   st_conf_note:(f,o)=>'<strong>Proč je všech 29 prodejen pod personálním plánem:</strong> plán sleduje plochu (r = +0,96), ne tržby (r = −0,09), a označené prodejny jsou větší (průměrně 513 m² oproti 351 m²). Tržby na zaměstnance jsou podobné: <strong>'+f+'</strong> v označených prodejnách, <strong>'+o+'</strong> v ostatních. Jde o souvislost; proč plán sleduje plochu, není známo.',
   st_kt:'Začněte prodejnami s označením ZAČÍT ZDE a ověřte polohu, uspořádání, místní konkurenci a personál. Větší prodejny mívají nižší tržby na m², takže u ostatních může označení odrážet jen velikost.',
   q_cu:'Otázka 3 · Ztratil řetězec zákazníky, nebo nakupovali méně často?',
-  cu_h:(a,b)=>a+' % transakcí nemá ID zákazníka; o '+b+' % vyšší ATV s ID je zřejmě výběrové zkreslení',
+  cu_h:(a,b)=>a+' % transakcí nemá ID zákazníka; o '+b+' % vyšší ATV s ID je zřejmě vlastnost vygenerovaných dat',
   cu_sub:(tot,n)=>'<b>Rozsah a cenová báze:</b> '+tot+' transakcí v '+n+' prodejnách souhrnně za 2010–2021 v zaznamenaných částkách. Podíl anonymních transakcí je stabilní: 40,1–40,6 % každý rok a 37,9–41,9 % napříč prodejnami.',
   k_an:'Anonymní transakce',k_id:'Identifikované transakce',k_diff:'Rozdíl ATV (s ID vs anonymní)',k_fq:'Nákupy na zákazníka',
   def_an:(a,tot)=>a+' z '+tot+' transakcí (2010–2021) nemá vyplněné ID zákazníka.',
@@ -442,7 +442,7 @@ cs:{
   cu_tbl_t:'Top 8 prodejen podle podílu anonymních transakcí (oproti 40,3 % průměru sítě)',
   cu_tbl_s:'I prodejny s nejvyšším podílem se od průměru řetězce liší nejvýše asi o 1,6 p. b.',
   h_sh:'Anonymní %',h_vs:'vs 40,3 % prům.',h_rec:'Transakce',h_aid:'ATV (s ID)',h_aan:'ATV (anonymní)',
-  cu_kt:'Známí zákazníci neodešli: 99,7 % těch, kdo nakoupili v letech 2010–2012, nakoupilo i v letech 2019–2021. Nakupovali však méně často. Nejdřív je třeba zjistit proč, teprve potom investovat do věrnostního programu: o 16,8 % vyšší ATV s ID zřejmě odráží to, kdo se identifikuje, ne účinek ID.',
+  cu_kt:'Známí zákazníci neodešli: 99,7 % těch, kdo nakoupili v letech 2010–2012, nakoupilo i v letech 2019–2021. Nakupovali však méně často. Náhodně rozložený úbytek transakcí dává téměř stejná čísla, jde tedy o popis poklesu, ne o jeho vysvětlení. Nejdřív je třeba zjistit proč, teprve potom investovat do věrnostního programu: nejvyšší částka je s ID vyšší přesně o 1 000, což je známka vygenerovaných dat, takže o 16,8 % vyšší ATV není účinkem ID.',
   q_rg:'Otázka 4 · Vysvětlují pokles kraje nebo personál?',
   rg_h:(lo,hi,g1,g2)=>'Klesly všechny kraje ('+g1+' až '+g2+') a tržby na prodejnu jsou podobné ('+lo+'–'+hi+' M); personální plán sleduje plochu, ne tržby',
   rg_h_1:(w,v,g)=>'Vybraný rozsah ('+w+'): '+v+' M tržeb/prodejnu v roce 2021 (růst '+g+'); personál k 31. 12. 2021',
@@ -465,12 +465,12 @@ cs:{
   gv_h:'Jak byla data zkontrolována, co zůstává otevřené a co dál',
   gv_sub:'Nástroj odpovídá použití: pro jednorázovou analýzu stačí HTML. Report v Power BI pro pravidelné použití je navržen, ale není vytvořen.',
   gv_arch_t:'Výstupy a metodika',
-  gv_dq_t:'Přehled kvality dat (94,8 %, 32 pravidel)',
+  gv_dq_t:'Přehled kvality dat (94,8 %, 31 pravidel)',
   gv_dq_s:'Nejslabší oblastí je přesnost (78,4 %): zhruba polovina transakcí je datována před nástupem zaměstnance nebo registrací zákazníka.',
   gv_tmp_t:'Kalendářní kontroly (C01–C06) a Audit časové integrity (T01–T14)',
   gv_fix_t:'Klíčová pravidla čištění a otevřené upřesňující otázky',
-  gv_geo_t:'Ověřená omezení geodat a vzorkování v auditu',
-  gv_geo_b:'<b>1) Opraveno 9 krajů prodejen:</b> Souřadnice odhalily, že <code>ObecKraj.csv</code> zařadilo 9 prodejen (5,3 % tržeb 2021) do jiného kraje kvůli shodným názvům obcí; opraveno tabulkou <code>Region_Corrections.csv</code> (potvrzeno oficiálními hranicemi krajů: všech 174 provozovaných prodejen sedí; u 858 z 21 000 testovaných adres se region z tabulky měst lišil od regionu podle hranic a bydlí na nich 734 z 18 283 zákazníků (4,0 %); použit je region z hraničního souboru).<br><b>2) Signál vzorkování a svátků (T11/T12):</b> Extrakt má v průměru <b>0,98 transakce/prodejnu/den</b> a vykazuje 1 192 transakčních dnů o zákonem uzavřených svátcích (&gt;200 m², zák. 223/2016 Sb.) při plochém rozložení v týdnu (0,99–1,01); úplnost výpisu a definice plochy zůstávají předpoklady (upřesňující otázky 3 a 8).',
+  gv_geo_t:'Oprava krajů a známky vygenerovaných dat',
+  gv_geo_b:'<b>1) Opraveno 9 krajů prodejen:</b> Souřadnice odhalily, že <code>ObecKraj.csv</code> zařadilo 9 prodejen (5,3 % tržeb 2021) do jiného kraje kvůli shodným názvům obcí; opraveno tabulkou <code>Region_Corrections.csv</code> (potvrzeno oficiálními hranicemi krajů: všech 174 provozovaných prodejen sedí; u 858 z 21 000 testovaných adres se region z tabulky měst lišil od regionu podle hranic a bydlí na nich 734 z 18 283 zákazníků (4,0 %); použit je region z hraničního souboru).<br><b>2) Data byla zřejmě vygenerována:</b> částky jsou rozloženy rovnoměrně od 20 po pevné maximum, polovina transakcí předchází nástupu zaměstnance, na prodejnu připadá <b>0,98 transakce denně</b> a velké prodejny prodávají ve 2 311 z 3 825 dnů, kdy mají mít podle zákona zavřeno (zák. 223/2016 Sb.). Výsledky ukazují postup, ne skutečný trh.',
   gv_act_t:'Prioritizovaný akční plán vedení (návrh; harmonogram: 4_BI_Model/KPI_Monitoring_Guide.md)',
   gv_kt:'Kontroly odstranily známé chyby: desetinné čárky, odešlé zaměstnance, řádky mimo období a devět chybných krajů. Neodstraňují otevřené předpoklady: cenovou bázi a to, zda je výpis úplný. Nejdřív je třeba potvrdit cenovou bázi.'
 }};
@@ -1010,29 +1010,29 @@ function renderGovernance(){
     ['<b>Odešlí zaměstnanci (198 / 1 730)</b>','Odděleni příznakem <code>IsActive</code>; pro srovnání s tržbami 2021 použit stav k <code>31. 12. 2021</code>','Vyřešeno','g'],
     ['<b>4 řádky mimo období (2023–24)</b>','Vyloučeny v SQL i M kódu a zapsány v Quality Trackeru','Vyřešeno','g'],
     ['<b>9 krajů z ObecKraj opraveno</b>','Opraveno tabulkou <code>Region_Corrections.csv</code> dle souřadnic (5,3 % tržeb); potvrzeno prostorovým spojením s oficiálními hranicemi','Vyřešeno','g'],
-    ['<b>Cenová báze</b>','Předpoklad běžné ceny; deflováno dle ČSÚ CPI (ověřeno OECD)','Předpoklad · Q1',''],
-    ['<b>Jednotka plánu a vzorkování</b>','Předpoklad osob; prodejna 175 vyloučena; ověřit úplnost (0,98 tx/den) a svátky (T11)','Předpoklad · Q2, Q3, Q8','']
+    ['<b>Cenová báze</b>','Předpoklad běžné ceny; deflováno dle ČSÚ CPI (ověřeno OECD)','Otevřené, kritické · Q1',''],
+    ['<b>Jednotka plánu a svátky</b>','Předpoklad osob; prodejna 175 vyloučena; prodeje o svátcích zůstávají otevřenou otázkou (T11)','Předpoklad · Q2, Q8','']
   ]:[
     ['<b>Decimal comma (49.9%)</b>','Imported with explicit <code>cs-CZ</code> locale; raw CSVs untouched','Resolved','g'],
     ['<b>Leavers (198 / 1,730)</b>','Flagged via <code>IsActive</code>; period-matched on <code>31 Dec 2021</code> against 2021 revenue (1,467 active)','Resolved','g'],
     ['<b>4 out-of-period rows (2023–24)</b>','Excluded by explicit date rule in SQL & Power Query; logged in Quality Tracker','Resolved','g'],
     ['<b>9 store regions corrected</b>','Corrected via <code>Region_Corrections.csv</code> from coordinates (5.3% of revenue); confirmed by the spatial join to the official boundaries','Resolved','g'],
-    ['<b>Price basis</b>','Assumed current prices; deflated via ČSÚ CPI (cross-checked with OECD)','Assumption · Q1',''],
-    ['<b>Plan unit & Extract sampling</b>','Assumed headcount; Store 175 excluded; verify sampling (0.98 tx/store/day) & holiday law (T11)','Assumption · Q2, Q3, Q8','']
+    ['<b>Price basis</b>','Assumed current prices; deflated via ČSÚ CPI (cross-checked with OECD)','Open, critical · Q1',''],
+    ['<b>Plan unit and holidays</b>','Assumed headcount; Store 175 excluded; sales on closed holidays remain an open question (T11)','Assumption · Q2, Q8','']
   ]).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="tag ${r[3]}">${r[2]}</span></td></tr>`).join('');
 
   const tmpRows=(lang==='cs'?[
     ['<b>C01–C06</b> Kalendářní platnost','0 neexistujících ani chybných dat napříč 827 646 záznamy (kryto testem <code>test_date_validation.py</code>)','Blokující brána OK','g'],
-    ['<b>T10 / T10b</b> Úplnost měsíců','Všech 174 provozovaných prodejen obchodovalo v každém ze 144 měsíců 2010–2021 (0 prázdných buněk)','Srovnání čisté','g'],
+    ['<b>T10 / T10b</b> Úplnost měsíců','Všech 174 provozovaných prodejen obchodovalo v každém ze 144 měsíců 2010–2021 (0 prázdných buněk)','Srovnání platí','g'],
     ['<b>T04 / T09</b> Návaznost dat','50,9 % transakcí před nástupem zaměstnance; 96,3 % zákazníků nakoupilo před registrací','Délka vztahu nepoužitelná',''],
-    ['<b>T08</b> Věk při registraci','270 zákazníků registrováno před 15. rokem (nejmladší 6,8 let); věk opraven na dokončené roky','Věkové limity porušeny',''],
-    ['<b>T11 / T12</b> Svátky a vzorek','1 192 transakčních dnů o uzavřených svátcích (&gt;200 m², zák. 223/2016 Sb.); 0,98 transakce/prodejnu/den','Předpoklad','a']
+    ['<b>T08</b> Věk při registraci','270 zákazníků registrováno před 15. rokem (nejmladší 6,8 let); věk v dokončených letech','Data registrace nespolehlivá',''],
+    ['<b>T11 / T12</b> Svátky a hustota dat','Prodeje ve 2 311 z 3 825 dnů o uzavřených svátcích (&gt;200 m², zák. 223/2016 Sb.); 0,98 transakce/prodejnu/den','Zřejmě vygenerováno','a']
   ]:[
     ['<b>C01–C06</b> Calendar validity gate','0 impossible or malformed dates across 827,646 dates tested (guarded by <code>test_date_validation.py</code>)','Gate Passed','g'],
-    ['<b>T10 / T10b</b> Full 144-month trading','All 174 operating stores recorded transactions in every single month 2010–2021 (0 gaps)','Base Compare Safe','g'],
+    ['<b>T10 / T10b</b> Full 144-month trading','All 174 operating stores recorded transactions in every single month 2010–2021 (0 gaps)','Comparison valid','g'],
     ['<b>T04 / T09</b> Pre-hire & pre-reg dates','50.9% transactions predate hire date; 96.3% customers’ 1st transaction predates registration','Tenure Invalid',''],
-    ['<b>T08</b> Registration age plausibility','270 customers registered under age 15 (youngest 6.8 yrs); age fixed to completed calendar years','Age Rule Failed',''],
-    ['<b>T11 / T12</b> Holidays & extract density','1,192 closed-holiday store-days (&gt;200 m², Act 223/2016 Coll.); 0.98 tx/store/day suggests possible sampling','Assumption','a']
+    ['<b>T08</b> Registration age plausibility','270 customers registered under age 15 (youngest 6.8 yrs); age in completed years','Registration dates not trusted',''],
+    ['<b>T11 / T12</b> Holidays & extract density','Sales on 2,311 of 3,825 closed-holiday store-days (&gt;200 m², Act 223/2016 Coll.); 0.98 tx/store/day','Probably generated','a']
   ]).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="tag ${r[3]}">${r[2]}</span></td></tr>`).join('');
 
   const actRows=(lang==='cs'?[
@@ -1054,9 +1054,9 @@ function renderGovernance(){
     <div class="pn" style="margin-bottom:16px">
       <div class="pn-head"><div><div class="ct">${t('gv_arch_t')}</div></div></div>
       <div class="split-grid">
-        <div class="split-card"><small>${lang==='cs'?'1. Hotovo: jednorázová analýza (tento report)':'1. Done: one-time analysis (this report)'}</small><b>HTML + SQL + Python</b><span>${lang==='cs'?'Nevyžaduje licenci; každé číslo lze zopakovat skripty v SQL a Pythonu.':'Needs no licence; every figure can be reproduced with the SQL and Python scripts.'}</span></div>
-        <div class="split-card"><small>${lang==='cs'?'2. Hotovo: kontrola metodiky':'2. Done: method check'}</small><b>${lang==='cs'?'Provedené opravy':'Corrections applied'}</b><span>${lang==='cs'?'Cenová úprava podle CPI, kraje prodejen podle souřadnic, horizont aktuálnosti, počet zaměstnanců k poslednímu dni období a přesný věk.':'CPI price adjustment, store regions from coordinates, timeliness horizon, period-matched headcount and exact ages.'}</span></div>
-        <div class="split-card"><small>${lang==='cs'?'3. Návrh: měsíční KPI v Power BI':'3. Proposed: monthly KPIs in Power BI'}</small><b>Star Schema + DAX</b><span>${lang==='cs'?'<code>Fact_Transactions</code> + 4 dimenze, ČSÚ CPI tabulka a DAX metriky.':'<code>Fact_Transactions</code> + 4 dimensions, ČSÚ CPI reference table and DAX measures.'}</span></div>
+        <div class="split-card"><small>${lang==='cs'?'1. Hotovo: jednorázová analýza (tento report)':'1. Done: one-time analysis (this report)'}</small><b>HTML + SQL + Python</b><span>${lang==='cs'?'Nevyžaduje licenci; hlavní čísla lze zopakovat skripty v SQL a Pythonu.':'Needs no licence; the main figures can be reproduced with the SQL and Python scripts.'}</span></div>
+        <div class="split-card"><small>${lang==='cs'?'2. Hotovo: kontrola metodiky':'2. Done: method check'}</small><b>${lang==='cs'?'Provedené opravy':'Corrections applied'}</b><span>${lang==='cs'?'Cenová úprava podle CPI, kraje prodejen podle souřadnic, kontroly, které při chybě zastaví výpočet, počet zaměstnanců k poslednímu dni období a přesný věk.':'CPI price adjustment, store regions from coordinates, controls that stop the run on an error, period-matched headcount and exact ages.'}</span></div>
+        <div class="split-card"><small>${lang==='cs'?'3. Návrh: měsíční KPI v Power BI':'3. Proposed: monthly KPIs in Power BI'}</small><b>${lang==='cs'?'Hvězdicové schéma + DAX':'Star schema + DAX'}</b><span>${lang==='cs'?'<code>Fact_Transactions</code> + 4 dimenze, ČSÚ CPI tabulka a DAX metriky.':'<code>Fact_Transactions</code> + 4 dimensions, ČSÚ CPI reference table and DAX measures.'}</span></div>
       </div>
     </div>
     <div class="grid">

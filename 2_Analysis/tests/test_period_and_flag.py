@@ -4,7 +4,7 @@ A. Period completeness (DAX: Period Is Complete). The old rule accepted a period
 B. Review flag: the Power Query rule must give the same stores as the SQL view v_store_performance.
 
 Part B runs on generated test data. With `pytest --data <folder>` it runs on the source files
-and also checks the published figures (29 stores, -2.8%).
+and also checks the main published figures.
 """
 
 import calendar
@@ -117,6 +117,15 @@ def median(vals):  # List.Median
     return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2
 
 
+def group_share(rows, flagged):
+    """Share of the flagged stores in 2010 revenue and in the decline, in whole percent."""
+    r0 = {r[0]: r[2] for r in rows}
+    change = {r[0]: r[3] - r[2] for r in rows}
+    return tuple(
+        round(100 * sum(v[s] for s in flagged) / sum(v.values())) for v in (r0, change)
+    )
+
+
 def test_power_query_flag_equals_sql_flag(database, data_dir):
     c = database
     rows = c.execute("""SELECT s.store_id, s.area_m2,
@@ -141,6 +150,8 @@ def test_power_query_flag_equals_sql_flag(database, data_dir):
     assert flag_pq == flag_sql
     if data_dir:
         assert len(flag_pq) == 29
+        # share of the decline that sits in the flagged stores
+        assert group_share(rows, flag_pq) == (13, 29)
 
 
 def test_transactions_january_to_september_2022(database, data_dir):
@@ -152,3 +163,22 @@ def test_transactions_january_to_september_2022(database, data_dir):
     new = database.execute(query, ("2022-01-01", "2022-09-30")).fetchone()[0]
     old = database.execute(query, ("2021-01-01", "2021-09-30")).fetchone()[0]
     assert round(100 * (new / old - 1), 1) == -2.8
+
+
+def test_main_published_figures(database, data_dir):
+    if data_dir is None:
+        pytest.skip("needs the source files: pytest --data <folder>")
+    query = """SELECT COUNT(*), SUM(f.amount), SUM(f.amount) / MAX(c.cpi_2010) * 100,
+                      1.0 * COUNT(f.customer_id) / COUNT(DISTINCT f.customer_id), COUNT(DISTINCT f.customer_id)
+               FROM fact_transaction f JOIN ref_cpi c ON c.year = CAST(SUBSTR(f.transaction_date, 1, 4) AS INTEGER)
+               WHERE c.year = ?"""
+    first = database.execute(query, (2010,)).fetchone()
+    last = database.execute(query, (2021,)).fetchone()
+    change = [round(100 * (b / a - 1), 1) for a, b in zip(first, last)]
+    assert (first[0], last[0]) == (63969, 57915)
+    # transactions, revenue as recorded, revenue in 2010 prices, purchases per customer, buying customers
+    assert change == [-9.5, -9.6, -27.5, -7.6, -2.4]
+    total = database.execute("SELECT COUNT(*), SUM(amount) FROM fact_transaction")
+    transactions, revenue = total.fetchone()
+    assert transactions == 787418
+    assert round(revenue, 1) == 2485619209.5

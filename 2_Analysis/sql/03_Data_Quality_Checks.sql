@@ -1,10 +1,11 @@
 -- =====================================================================
 -- Retail Sales Performance Analysis
 -- Script  : 03_Data_Quality_Checks.sql
--- Purpose : Calculate the 32 data quality rules (tested, passed, pass rate)
+-- Purpose : Calculate the 31 data quality rules (tested, passed, pass rate)
 --           that feed the DQ scorecard in 3_Data_Quality/Quality_Tracker.xlsx,
 --           plus un-scored referential integrity and join-multiplication gates (Q3).
 -- Input   : raw_* tables and v_param (run 02_Data_Transformation.sql first)
+-- IDs     : DQ30 is not used (it repeated DQ29)
 -- Output  : one row per rule: rule_id, dimension, rule, tested, passed, pass_rate
 -- =====================================================================
 
@@ -85,26 +86,24 @@ UNION ALL SELECT 'DQ28', 'Accuracy', 'Store has employees and transactions', COU
                  AND EXISTS (SELECT 1 FROM raw_uctenka u WHERE u.IDPRODEJNA = p.IDPRODEJNA) THEN 1 ELSE 0 END)
 FROM raw_prodejna p
 
--- Q1 Accuracy against geography (DQ31-DQ32). A bounding-box test (coordinates inside the extreme points of Czechia) passes for every
--- address, so it is not scored: a rule that cannot fail would only dilute the index.
+-- Q1 Accuracy against geography (DQ31-DQ32). DQ11 only shows that the coordinates are readable and lie in the country;
+-- these two rules test whether they agree with the town and the region.
 UNION ALL SELECT 'DQ31', 'Accuracy', 'Address within 30 km of the mean position of its town name', COUNT(*),
        SUM(CASE WHEN 111.2 * SQRT(POWER(lat - mlat, 2) + POWER(COS(RADIANS(lat)) * (lon - mlon), 2)) <= 30 THEN 1 ELSE 0 END)
 FROM (SELECT CAST(REPLACE(SOURADNICEX, ',', '.') AS REAL) AS lat, CAST(REPLACE(SOURADNICEY, ',', '.') AS REAL) AS lon,
              AVG(CAST(REPLACE(SOURADNICEX, ',', '.') AS REAL)) OVER (PARTITION BY LOWER(TRIM(MESTO))) AS mlat,
              AVG(CAST(REPLACE(SOURADNICEY, ',', '.') AS REAL)) OVER (PARTITION BY LOWER(TRIM(MESTO))) AS mlon
       FROM raw_adresa WHERE TRIM(SOURADNICEX) <> '')
-UNION ALL SELECT 'DQ32', 'Accuracy', 'Store region from the town-name lookup confirmed by its coordinates', COUNT(*),
-       SUM(CASE WHEN o.store_id IS NULL THEN 1 ELSE 0 END)
-FROM raw_prodejna p LEFT JOIN ref_region_override o ON o.store_id = p.IDPRODEJNA
+UNION ALL SELECT 'DQ32', 'Accuracy', 'Store region from the town-name lookup equals the region of the official boundaries', COUNT(*),
+       COALESCE(SUM(CASE WHEN pg.region_polygon IS NULL OR pg.region_polygon = ad.region_lookup THEN 1 ELSE 0 END), 0)
+FROM raw_prodejna p
+LEFT JOIN stg_address ad ON ad.address_id = p.IDADRESA
+LEFT JOIN ref_address_region pg ON pg.address_id = p.IDADRESA   -- lists only the addresses whose region differs; rerun geo_region_check.py for new addresses
+WHERE EXISTS (SELECT 1 FROM ref_address_region)                 -- not tested when the boundary file is missing
 
--- Q1 Timeliness (DQ29-DQ30): coverage of the extract period, taken from the parameters (v_param), not from the current date.
--- Freshness (age of the extract at the reporting date) is reported separately in Q2 and is not part of the index.
-UNION ALL SELECT 'DQ29', 'Timeliness', 'Months with data within the extract period (first to last complete month)',
-       (SELECT (CAST(SUBSTR(last_complete_month, 1, 4) AS INTEGER) - CAST(SUBSTR(first_month, 1, 4) AS INTEGER)) * 12
-               + CAST(SUBSTR(last_complete_month, 6, 2) AS INTEGER) - CAST(SUBSTR(first_month, 6, 2) AS INTEGER) + 1 FROM v_param),
-       (SELECT COUNT(DISTINCT SUBSTR(DATUMNAKUPU, 7, 4) || '-' || SUBSTR(DATUMNAKUPU, 4, 2)) FROM raw_uctenka
-        WHERE SUBSTR(DATUMNAKUPU, 7, 4) || '-' || SUBSTR(DATUMNAKUPU, 4, 2) BETWEEN (SELECT first_month FROM v_param) AND (SELECT last_complete_month FROM v_param))
-UNION ALL SELECT 'DQ30', 'Timeliness', 'Months without gaps within the extract period',
+-- Q1 Coverage (DQ29): months of the extract period with data; the period comes from the parameters (v_param).
+-- It does not say how recent the data is: the age of the extract is reported in Q2 and is not part of the index.
+UNION ALL SELECT 'DQ29', 'Coverage', 'Months with data within the extract period (first to last complete month)',
        (SELECT (CAST(SUBSTR(last_complete_month, 1, 4) AS INTEGER) - CAST(SUBSTR(first_month, 1, 4) AS INTEGER)) * 12
                + CAST(SUBSTR(last_complete_month, 6, 2) AS INTEGER) - CAST(SUBSTR(first_month, 6, 2) AS INTEGER) + 1 FROM v_param),
        (SELECT COUNT(DISTINCT SUBSTR(DATUMNAKUPU, 7, 4) || '-' || SUBSTR(DATUMNAKUPU, 4, 2)) FROM raw_uctenka
@@ -114,7 +113,7 @@ UNION ALL SELECT 'DQ30', 'Timeliness', 'Months without gaps within the extract p
 SELECT 'Freshness' AS item, (SELECT reporting_date FROM v_param) AS reporting_date, (SELECT data_end_date FROM v_param) AS last_date_in_extract,
        CAST(julianday((SELECT reporting_date FROM v_param)) - julianday((SELECT data_end_date FROM v_param)) AS INTEGER) AS extract_age_days;
 
--- Q3 Referential integrity & join-multiplication gates (not scored in DQI; any failure != 0 blocks refresh)
+-- Q3 Referential integrity & join-multiplication gates (not scored in DQI; run_sqlite.py stops before the analysis if any failure is not 0)
 SELECT 'I01' AS control_id, 'Orphan customer addresses (zakaznik.IDADRESA not in Adresa)' AS control,
        COUNT(*) AS failures
 FROM raw_zakaznik z
@@ -140,6 +139,22 @@ UNION ALL SELECT 'I06', 'Orphan warehouse keys (raw_sklad_prodejna / raw_sklad)'
 UNION ALL SELECT 'I07', 'Boundary-region file: duplicate address IDs or addresses missing from Adresa (join fan-out / orphan risk)',
        ((SELECT COUNT(*) FROM raw_address_region_polygon) - (SELECT COUNT(*) FROM ref_address_region))
      + (SELECT COUNT(*) FROM raw_address_region_polygon p WHERE NOT EXISTS (SELECT 1 FROM raw_adresa a WHERE a.IDADRESA = p.address_id))
+UNION ALL SELECT 'I08', 'Duplicate transaction IDs (revenue counted twice)',
+       (SELECT COUNT(*) FROM raw_uctenka) - (SELECT COUNT(DISTINCT IDUCTENKA) FROM raw_uctenka)
+UNION ALL SELECT 'I09', 'Transactions of a store that does not exist',
+       COUNT(*)
+FROM raw_uctenka WHERE IDPRODEJNA NOT IN (SELECT IDPRODEJNA FROM raw_prodejna)
+UNION ALL SELECT 'I10', 'Transactions of an employee or a customer that does not exist (blank customer = anonymous)',
+       COUNT(*)
+FROM raw_uctenka
+WHERE IDZAMESTNANEC NOT IN (SELECT IDZAMESTNANEC FROM raw_zamestnanec)
+   OR (TRIM(IDZAKAZNIK) <> '' AND IDZAKAZNIK NOT IN (SELECT IDZAKAZNIK FROM raw_zakaznik))
+UNION ALL SELECT 'I11', 'Amounts that are not a positive number',
+       COUNT(*)
+FROM raw_uctenka
+WHERE TRIM(CASTKA) = '' OR TRIM(CASTKA) GLOB '*[^0-9.,]*' OR CAST(REPLACE(CASTKA, ',', '.') AS REAL) <= 0
+UNION ALL SELECT 'I12', 'Rows left out of the fact table: difference from the documented number (v_param)',
+       ABS((SELECT COUNT(*) FROM raw_uctenka) - (SELECT COUNT(*) FROM fact_transaction) - (SELECT excluded_rows FROM v_param))
 UNION ALL SELECT 'J01', 'Join row drift: stg_address vs raw_adresa',
        ABS((SELECT COUNT(*) FROM stg_address) - (SELECT COUNT(*) FROM raw_adresa))
 UNION ALL SELECT 'J02', 'Join row drift: stg_store vs raw_prodejna',

@@ -171,7 +171,7 @@ DIVIDE (
 ) - 1
 ```
 
-The uplift is a comparison, not an effect: customers who identify themselves may already be larger spenders (selection bias).
+The uplift is a comparison, not an effect: in this data the maximum amount is exactly 1,000 higher with an ID, a sign of generated data (`3_Data_Quality/Data_Quality_Report.md`, section 8).
 
 ## 4. Expected values after loading
 

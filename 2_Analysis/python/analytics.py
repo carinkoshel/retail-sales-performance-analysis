@@ -191,7 +191,7 @@ def main():
     )
 
     # extract density check (~0.98 transactions/store/day over 2010-2021)
-    # A low rate suggests the extract may be a sample; levels per store are read with care.
+    # Too few for a real shop: levels per store are read with care.
     u_full = u[u.d.between("2010-01-01", "2021-12-31")]
     n_days = (pd.Timestamp("2021-12-31") - pd.Timestamp("2010-01-01")).days + 1
     tx_per_store_day = len(u_full) / (len(s) * n_days)

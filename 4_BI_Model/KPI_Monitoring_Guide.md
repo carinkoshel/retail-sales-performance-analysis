@@ -32,12 +32,12 @@ Status rule: Green meets the target; Amber misses by at most 10% of the target (
 
 ## 3. Monthly cycle (proposed runbook)
 
-Before first use, compare the report totals with the source data.
+Before first use, compare the report totals with the source data, and set the period dates and fix the review thresholds at the baseline values (section 2).
 
 1. Receive the extract with its extraction date and row counts (in this case study: the provided files plus public sources).
 2. Load it with explicit settings (`2_Analysis/run_sqlite.py` or `4_BI_Model/Power_Query_Import.m`); raw tables stay untouched.
-3. Run `2_Analysis/sql/03_Data_Quality_Checks.sql` and `2_Analysis/sql/05_Date_and_Temporal_Checks.sql`; any impossible or wrongly formatted date (controls C01–C06) blocks the refresh. If the data quality index falls by more than 2 points, or any integrity rule is below 100%, stop and raise it with the data owner.
-4. Reconcile row counts and revenue with the source; accept the refresh only if the difference is 0.
+3. Run `2_Analysis/sql/03_Data_Quality_Checks.sql` and `2_Analysis/sql/05_Date_and_Temporal_Checks.sql`; any failed control (C01–C06, I01–I12, J01–J05) stops the run. If the data quality index falls by more than 2 points, or any integrity rule is below 100%, stop and raise it with the data owner.
+4. Reconcile row counts and revenue with the source; accept the refresh only if the difference equals the documented exclusions (for this extract: 4 rows, 5,554.94).
 5. Refresh the model and compare a fixed past period with the expected values (`DAX_Measures.md`, section 4).
 6. Once a year, add the latest published annual inflation to the CPI (`5_Reference/CPI_Source_and_Method.md`).
 7. Publish; update the scorecard, apply the Priority Review List entry and exit rules, and add a line to the refresh log.
@@ -63,7 +63,7 @@ The business actions 1–5 are defined in `1_Results/Business_Case.pdf` (page 4)
 | Days 31–60 | Run the monthly cycle twice and test the escalation path | Proves the runbook (sections 3–4) | Report owner |
 | Days 30–90 | Action 4: check the staffing plan against workload | The plan follows area, not revenue or transactions; whether it should is untested | Workload data: transactions, opening hours, format, service time, footfall (questions 2 and 10) |
 | Days 60–90 | Action 5: explain the average transaction value, only if action 1 confirms current prices | About 69% of the real decline would then be unexplained | Item-level price and mix data; not in this extract |
-| Later | Customer identification experiment | Identified customers spend about 17% more, but this is probably selection bias, so it does not justify an investment now | Test stores and similar control stores, 8–12 weeks, decision rule written before the start |
+| Later | Customer identification experiment | Transactions with an ID are about 17% larger, but this looks like a property of the generated data, so it does not justify an investment | Test stores and similar control stores, 8–12 weeks, decision rule written before the start |
 | Later | Monthly instead of yearly readings; public data on competitors and local income | Timing, seasonality and differences between stores | Transactions data; public statistics |
 
 ## 6. Pitfalls

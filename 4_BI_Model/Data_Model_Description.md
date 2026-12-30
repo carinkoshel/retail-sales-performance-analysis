@@ -58,6 +58,7 @@ All relationships are one-to-many with single-direction filtering. Bidirectional
 ## 5. Limitations
 
 - The model was designed on the nine files provided; a refresh schedule and data owner were not defined.
+- The base years, the thresholds of the review flag and the period dates must be set again before the first monthly use: as written, the flag compares 2010 with 2021 and is recalculated at every refresh.
 - The unit of `PlannedHeadcount` (people or FTE) and of the warehouse area are working assumptions (clarification questions 2 and 8 in `3_Data_Quality/Data_Owner_Questions.md`).
 
 ## 6. Store performance columns and the review flag
@@ -79,7 +80,7 @@ The date table derives `LastCompleteDate` (the end of the last complete month, 2
 
 ## 8. Joins that must not lose or multiply rows
 
-Town names and store corrections are deduplicated before each join. The gates I01–I07 and J01–J05 in `03_Data_Quality_Checks.sql` stop the run if a key has no match or a join multiplies rows, and `tests/test_integrity_and_joins.py` tests the gates with planted errors.
+Town names and store corrections are deduplicated before each join. The gates I01–I12 and J01–J05 in `03_Data_Quality_Checks.sql` stop the run before the analysis if a key has no match, an amount is invalid, a row is dropped without a documented reason or a join multiplies rows. `tests/test_integrity_and_joins.py` tests each gate with a planted error.
 
 ## 9. From source field to measure
 

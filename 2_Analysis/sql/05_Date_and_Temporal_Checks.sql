@@ -3,7 +3,7 @@
 -- Purpose : (A) control that every date is a real calendar date, not only the right format;
 --           (B) temporal integrity audit: do the dates agree with each other and with business logic.
 -- Input   : raw_* tables and the model views from 02_Data_Transformation.sql
--- Output  : control results (gate: any failure blocks a refresh) and audit results (not scored in the index)
+-- Output  : control results (gate: run_sqlite.py stops before the analysis if any date is invalid) and audit results (not scored in the index)
 -- Why     : SQLite date() silently rolls an impossible date forward (date('2021-02-31') returns 2021-03-03), and
 --           the Python code parses with errors='coerce', which turns an impossible date into a blank. Neither
 --           stops a bad date, so the check compares the date with its own round trip.
@@ -37,8 +37,10 @@ WITH RECURSIVE
      hire AS (SELECT employee_id, store_id, hire_date, leave_date FROM stg_employee),
      cust AS (SELECT c.customer_id, c.registration_date, MIN(f.transaction_date) AS first_tx
               FROM stg_customer c JOIN fact_transaction f ON f.customer_id = c.customer_id GROUP BY c.customer_id),
-     closed(d) AS (VALUES ('2017-01-01'),('2017-04-17'),('2017-05-08'),('2017-09-28'),('2018-01-01'),('2018-04-02'),('2018-05-08'),
-                          ('2018-09-28'),('2019-01-01'),('2019-04-22'),('2019-05-08'),('2019-09-28'),('2020-01-01')),
+     closed(d) AS (VALUES ('2016-10-28'),('2016-12-25'),('2016-12-26'),('2017-01-01'),('2017-04-17'),('2017-05-08'),('2017-09-28'),
+                          ('2017-10-28'),('2017-12-25'),('2017-12-26'),('2018-01-01'),('2018-04-02'),('2018-05-08'),('2018-09-28'),
+                          ('2018-10-28'),('2018-12-25'),('2018-12-26'),('2019-01-01'),('2019-04-22'),('2019-05-08'),('2019-09-28'),
+                          ('2019-10-28'),('2019-12-25'),('2019-12-26'),('2020-01-01')),   -- the 7 full closing days a year (24 December closes only from noon)
      big AS (SELECT store_id FROM stg_store WHERE area_m2 > 200 AND is_operating = 1)
 SELECT 'T01' AS id, 'Employee leave date on or after hire date' AS check_name, COUNT(*) AS tested, SUM(CASE WHEN leave_date < hire_date THEN 1 ELSE 0 END) AS failed FROM hire WHERE leave_date IS NOT NULL
 UNION ALL SELECT 'T02', 'Employee hired on or before the reference date', COUNT(*), SUM(CASE WHEN hire_date > (SELECT reference_date FROM v_param) THEN 1 ELSE 0 END) FROM hire
@@ -71,7 +73,7 @@ UNION ALL SELECT 'T10', 'Operating store has at least one transaction in every m
 UNION ALL SELECT 'T10b', 'Operating store trades in all 12 months of both base years 2010 and 2021 (store x year)', COUNT(*), SUM(CASE WHEN active_months < 12 THEN 1 ELSE 0 END) FROM sy
 UNION ALL SELECT 'T14', 'Operating store has at least one employee record (missing HR records are not zero staff)', (SELECT COUNT(*) FROM stg_store WHERE is_operating = 1),
        (SELECT COUNT(*) FROM stg_store s WHERE s.is_operating = 1 AND NOT EXISTS (SELECT 1 FROM stg_employee e WHERE e.store_id = s.store_id))
-UNION ALL SELECT 'T11', 'No transaction on a public holiday on which the act on retail trading hours (223/2016 Coll.) closes stores above 200 m² (2017-2019 and 1 Jan 2020)',
+UNION ALL SELECT 'T11', 'No transaction on a public holiday on which the act on retail trading hours (223/2016 Coll.) closes stores above 200 m² (28 Oct 2016 to 1 Jan 2020, 25 days)',
        (SELECT COUNT(*) FROM big) * (SELECT COUNT(*) FROM closed),
        (SELECT COUNT(*) FROM (SELECT DISTINCT f.store_id, f.transaction_date FROM fact_transaction f JOIN big b ON b.store_id = f.store_id JOIN closed c ON c.d = f.transaction_date));
 

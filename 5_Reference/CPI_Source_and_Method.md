@@ -68,7 +68,7 @@ The price basis of the amounts is question 1 in `3_Data_Quality/Data_Owner_Quest
 | Reading | The decline is mostly lower spending per transaction | The decline is fewer transactions; spending per transaction held |
 | Store flags, rankings, outliers | Unchanged | Unchanged |
 
-The headline in every document states −9.6% as recorded and −27.5% as conditional on Scenario A.
+The headline in every document states −9.6% as recorded and −27.5% as conditional on Scenario A. The open question is logged as issue E28 (critical).
 
 One signal speaks against scenario A: the size of transactions did not change between 2010 and 2021 in any decile (at most 0.8%; query `Q18`), although consumer prices rose 24.7%. This is unusual for amounts in current prices, but it does not settle the question.
 

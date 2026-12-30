@@ -1,5 +1,5 @@
 year,inflation_pct_czso,inflation_pct_oecd_unrounded,cpi_2010_100,source
-2010,0,,100.0,Base year (2010 = 100)
+2010,0,,100.0,Base year (2010 = 100); 0 because the rate is not used (published: 1.5)
 2011,1.9,1.9172,101.9,"CZSO average annual inflation 2000-2021 (csu.gov.cz), same series in the Statistical Yearbook 2023; cross-check OECD MEI via FRED CPALTT01CZA657N"
 2012,3.3,3.2876,105.26,"CZSO average annual inflation 2000-2021 (csu.gov.cz), same series in the Statistical Yearbook 2023; cross-check OECD MEI via FRED CPALTT01CZA657N"
 2013,1.4,1.4383,106.74,"CZSO average annual inflation 2000-2021 (csu.gov.cz), same series in the Statistical Yearbook 2023; cross-check OECD MEI via FRED CPALTT01CZA657N"

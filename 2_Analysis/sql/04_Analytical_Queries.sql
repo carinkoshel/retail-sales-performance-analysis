@@ -7,9 +7,10 @@
 -- Basis   : full years 2010-2021, current prices unless stated (Q2b is in 2010 prices); staffing period-matched at 2021-12-31 (Q5) and snapshot on 2022-09-30 (Q5b, Q8)
 -- =====================================================================
 
--- Q1 Yearly trend: transactions, revenue, average transaction value and transactions year on year (2022 is partial)
+-- Q1 Yearly trend: transactions, revenue, average transaction value and transactions year on year (2022 is partial, so it has no change)
 SELECT year, transactions, ROUND(revenue, 0) AS revenue, ROUND(revenue / transactions, 0) AS average_transaction,
-       ROUND(100.0 * (transactions - LAG(transactions) OVER (ORDER BY year)) / LAG(transactions) OVER (ORDER BY year), 1) AS transactions_yoy_pct
+       CASE WHEN year <= (SELECT CAST(SUBSTR(analysis_end_date, 1, 4) AS INTEGER) FROM v_param)
+            THEN ROUND(100.0 * (transactions - LAG(transactions) OVER (ORDER BY year)) / LAG(transactions) OVER (ORDER BY year), 1) END AS transactions_yoy_pct
 FROM (SELECT CAST(STRFTIME('%Y', transaction_date) AS INTEGER) AS year, COUNT(*) AS transactions, SUM(amount) AS revenue
       FROM fact_transaction GROUP BY 1)
 ORDER BY year;
@@ -94,9 +95,11 @@ SELECT region, COUNT(*) AS stores, ROUND(SUM(rev_2021) / COUNT(*), 0) AS revenue
        ROUND(100 * (SUM(rev_2021) / SUM(rev_2010) - 1), 1) AS growth_pct
 FROM v_store_performance GROUP BY region ORDER BY revenue_per_store_2021 DESC;
 
--- Q7 Customers: transactions with and without a customer ID, 2010-2021 (selection bias possible)
+-- Q7 Customers: transactions with and without a customer ID, 2010-2021. The same even spread and a maximum exactly
+--    1,000 higher with an ID are signs that the amounts were generated
 SELECT CASE has_customer WHEN 1 THEN 'with customer ID' ELSE 'anonymous' END AS transaction_type,
        COUNT(*) AS transactions, ROUND(SUM(amount) / COUNT(*), 0) AS average_transaction,
+       MIN(amount) AS min_amount, MAX(amount) AS max_amount,
        ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS share_pct
 FROM fact_transaction WHERE transaction_date BETWEEN (SELECT first_month || '-01' FROM v_param) AND (SELECT analysis_end_date FROM v_param)
 GROUP BY has_customer;
@@ -169,10 +172,20 @@ SELECT c.gender, COUNT(*), ROUND(SUM(f.amount) / COUNT(*), 0)
 FROM fact_transaction f JOIN stg_customer c ON c.customer_id = f.customer_id
 WHERE f.transaction_date BETWEEN (SELECT first_month || '-01' FROM v_param) AND (SELECT analysis_end_date FROM v_param) GROUP BY c.gender;
 
--- Q14 Catchment: share of customer transactions made in the customer's home region (2010-2021 full years)
-SELECT ROUND(100.0 * SUM(CASE WHEN c.region = s.region THEN 1 ELSE 0 END) / COUNT(*), 1) AS pct_in_home_region, COUNT(*) AS transactions
-FROM fact_transaction f JOIN stg_customer c ON c.customer_id = f.customer_id JOIN stg_store s ON s.store_id = f.store_id
-WHERE c.region <> 'Unknown' AND f.transaction_date BETWEEN (SELECT first_month || '-01' FROM v_param) AND (SELECT analysis_end_date FROM v_param);
+-- Q14 Catchment: share of customer transactions made in the customer's home region (2010-2021 full years),
+-- and the share expected if customers chose stores at random (share of transactions by customer region x share by store region)
+WITH f AS MATERIALIZED (
+  SELECT c.region AS customer_region, s.region AS store_region, COUNT(*) AS n
+  FROM fact_transaction t JOIN stg_customer c ON c.customer_id = t.customer_id JOIN stg_store s ON s.store_id = t.store_id
+  WHERE c.region <> 'Unknown' AND t.transaction_date BETWEEN (SELECT first_month || '-01' FROM v_param) AND (SELECT analysis_end_date FROM v_param)
+  GROUP BY 1, 2),
+t AS (SELECT SUM(n) AS total FROM f),
+cu AS (SELECT customer_region AS region, SUM(n) AS n FROM f GROUP BY 1),
+st AS (SELECT store_region AS region, SUM(n) AS n FROM f GROUP BY 1)
+SELECT ROUND(100.0 * (SELECT SUM(n) FROM f WHERE customer_region = store_region) / total, 1) AS pct_in_home_region,
+       ROUND(100.0 * (SELECT SUM(1.0 * cu.n * st.n) FROM cu JOIN st ON st.region = cu.region) / total / total, 1) AS pct_expected_by_chance,
+       total AS transactions
+FROM t;
 
 -- Q15 Opportunity size: how much more the flagged stores would have earned in 2021 if their revenue had changed since 2010
 -- like the median store. Scenario, not a forecast: it says nothing about why the gap exists or whether it can be closed.

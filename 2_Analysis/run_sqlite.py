@@ -1,9 +1,14 @@
-"""Load the nine CSV files into SQLite and run the SQL scripts in order.
+"""Load the source CSV files into SQLite and run the SQL scripts.
 
 Usage:  python run_sqlite.py --data ../5_Reference/Source_Data [--db retail.db] [--quiet]
 
 The CSV files are loaded as text into raw_* tables (nothing is converted on load);
 all cleaning happens in 02_Data_Transformation.sql.
+
+The run stops after the first script with a failed gate, so no analysis is made from bad data.
+
+A database saved with --db holds the source tables, including names, e-mails and birth dates:
+delete it after use and never share it.
 """
 
 import argparse
@@ -28,8 +33,8 @@ SCRIPTS = [
     "01_Data_Inspection.sql",
     "02_Data_Transformation.sql",
     "03_Data_Quality_Checks.sql",
+    "05_Date_and_Temporal_Checks.sql",  # before the analysis, because its gates can stop the run
     "04_Analytical_Queries.sql",
-    "05_Date_and_Temporal_Checks.sql",
 ]
 
 
@@ -105,8 +110,8 @@ def main():
     con = sqlite3.connect(a.db)
     load(con, a.data)
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sql")
-    failed = []
     for name in SCRIPTS:
+        failed = []
         print(f"\n=== {name}")
         with open(os.path.join(here, name), encoding="utf-8") as f:
             text = f.read()
@@ -124,7 +129,7 @@ def main():
             if first.startswith(("SELECT", "WITH")):
                 rows = cur.fetchall()
                 columns = [d[0] for d in cur.description]
-                # gates: I01-I07 / J01-J05 (failures) and C01-C06 (invalid dates)
+                # gates: I01-I12 / J01-J05 (failures) and C01-C06 (invalid dates)
                 checks = [
                     i
                     for i, c in enumerate(columns)
@@ -139,12 +144,12 @@ def main():
                     if len(rows) > 15:
                         print(f"... {len(rows)} rows")
         con.commit()
-    if failed:
-        print(
-            f"\nGATE FAILED: {', '.join(failed)}. Do not use these results.",
-            file=sys.stderr,
-        )
-        return 1
+        if failed:
+            print(
+                f"\nGATE FAILED in {name}: {', '.join(failed)}. The run stopped before the next script.",
+                file=sys.stderr,
+            )
+            return 1
     return 0
 
 

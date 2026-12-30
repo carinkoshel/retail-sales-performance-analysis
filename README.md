@@ -12,10 +12,10 @@
 
 ## The answer
 
-1. **Fewer transactions, not smaller ones.** Transactions fell 9.5%; the average transaction value stayed at about 3,150.
-2. **Customers stayed but bought less often.** Among customers with an ID, the number of buying customers fell 2.4% and purchases per customer fell 7.6%.
-3. **29 stores are the place to start, not the explanation.** They hold 13% of 2010 revenue and 29% of the decline. Low growth is part of the selection rule, so a share of about this size is expected; the other 71% is spread across the chain.
-4. **One assumption needs confirming first.** If the amounts are in current prices, revenue fell 27.5% in real terms, because consumer prices rose 24.7%. The data gives a reason for caution, so both readings are reported.
+1. **As recorded, the chain made fewer transactions of the same size.** Transactions fell 9.5%; the average transaction value stayed at about 3,150. After inflation, each transaction may also be worth less (point 4).
+2. **Customers stayed but bought less often.** Among customers with an ID, the number of buying customers fell 2.4% and purchases per customer fell 7.6%. A fall in transactions spread at random gives almost the same figures, so this describes the decline and does not explain it.
+3. **29 stores are the place to start, not the explanation.** They hold 13% of 2010 revenue and 29% of the decline. Low growth is part of the selection rule, so a share of about this size is expected, and stores flagged on earlier years did not do worse later than the others. The other 71% is spread across the chain.
+4. **One assumption needs confirming first.** If the amounts are in current prices, revenue fell 27.5% in real terms, because consumer prices rose 24.7%, and about two thirds of that fall is a lower value per transaction. The price basis is a critical open issue, so both readings are reported.
 
 **Recommendation:** confirm the price basis, review the 29 stores (20 of them first), and find out why regular customers buy less often. The staffing plan also needs a check: it follows floor area, while revenue does not.
 
@@ -25,9 +25,9 @@ Regions, seasons, weekdays, opening hours and customer groups did not explain th
 
 Nine source files, 787,422 transaction records with amounts in CZK, 1,730 employees and 18,283 customers. Four records dated 2023–2024 were excluded, which leaves 787,418 transactions from January 2010 to 9 October 2022. Comparisons use the full years 2010–2021.
 
-- **37 validation checks and 32 scored rules** in 7 dimensions: data quality index 94.8%.
-- **An issue log of 27 problems,** each with evidence, impact and treatment; 5 remain open.
-- **18 pass/fail controls** run on every build and stop it if one fails.
+- **37 validation checks and 31 scored rules** in 7 dimensions: data quality index 94.8%.
+- **An issue log of 28 problems,** each with evidence, impact and treatment; 6 remain open, one of them critical (the price basis).
+- **23 pass/fail controls,** such as duplicate transactions, unknown stores and invalid amounts. If one fails, the run stops before the analysis. Each control was tested with a planted error.
 
 Five problems that would have distorted the analysis:
 
@@ -46,12 +46,12 @@ Details: `3_Data_Quality/Data_Quality_Report.md`.
 | Step | In this project | In a real company |
 |---|---|---|
 | Questions to the data owner | 10 questions, each with a working assumption, so the analysis could continue without a data owner (`3_Data_Quality/Data_Owner_Questions.md`) | Answers replace the assumptions |
-| Query optimisation | The date checks had not finished after 25 minutes; with the transactions saved as an indexed table, the whole run takes about 45 seconds (`2_Analysis/sql/02_Data_Transformation.sql`) | The refresh is fast enough to repeat |
+| Query optimisation | The date checks had not finished after 25 minutes; with the transactions saved as an indexed table, the whole run takes about one minute (`2_Analysis/sql/02_Data_Transformation.sql`) | The refresh is fast enough to repeat |
 | Monitoring | The tool follows the use: a one-time analysis needs only HTML. A Power BI report is designed for regular use, but not built (`4_BI_Model/KPI_Monitoring_Guide.md`) | KPIs are refreshed and flagged stores reviewed every month |
 
 ## Limits
 
-- **The data is not from a real company,** so the results show the method, not a real market. It holds about one transaction per store per day, with no weekday or holiday pattern: trends and shares are safer than store totals.
+- **The data is not from a real company and looks generated.** Amounts are spread evenly between 20 and a fixed maximum, half of the transactions are dated before the employee was hired, and there is no weekday or holiday pattern. The results show the method, not a real market (`3_Data_Quality/Data_Quality_Report.md`, section 8).
 - **Associations, not causes:** the results show where to look. They do not prove why revenue fell.
 - **Real terms:** the −27.5% holds only if the recorded amounts are in current prices.
 
@@ -60,14 +60,14 @@ Details: `3_Data_Quality/Data_Quality_Report.md`.
 Two of the files contain names, e-mails and birth dates. This is practice data, but it is treated the way real personal data would be:
 
 - The source files are not published; the tests run on generated data.
-- Names and e-mails were used only to check for duplicates. They are not in the analysis tables.
+- Names and e-mails were used only to check for duplicates. They are not in the analysis tables. A database saved by the script still holds the source tables, so it is deleted after use.
 - Birth dates are used for age checks and age bands; only the age band is kept.
 
 This follows the GDPR principle of data minimisation: keep only what the question needs.
 
 ## How it was made
 
-The analyst chose the business question, reviewed the KPIs, hypotheses and findings, and decided what to use, with an AI assistant for proposals, code and documentation drafts. The main figures were checked with a second method. Roles, checks and mistakes found: `3_Data_Quality/How_the_Work_Was_Checked.md`.
+The analyst chose the business question, reviewed the KPIs, hypotheses and findings, and decided what to use, with an AI assistant for proposals, code and documentation drafts. The main figures were checked with a test or a second method. Roles, checks and mistakes found: `3_Data_Quality/How_the_Work_Was_Checked.md`.
 
 ## What is in this folder
 
@@ -94,4 +94,4 @@ python run_sqlite.py --data /tmp/demo_data --quiet        # SQL: cleaning, quali
 python python/analytics.py --data /tmp/demo_data          # Python: outliers, correlations, customer frequency
 ```
 
-With the source files in `5_Reference/Source_Data`, use that folder after `--data`; `pytest` accepts it too and then also checks the published figures.
+With the source files in `5_Reference/Source_Data`, use that folder after `--data`; `pytest` accepts it too and then also checks the main published figures.

@@ -17,7 +17,8 @@ CREATE INDEX IF NOT EXISTS ix_u_customer ON raw_uctenka(IDZAKAZNIK);
 CREATE INDEX IF NOT EXISTS ix_u_employee ON raw_uctenka(IDZAMESTNANEC);
 CREATE INDEX IF NOT EXISTS ix_e_store    ON raw_zamestnanec(IDPRODEJNA);
 
--- Parameters used by all views (single place to change them)
+-- Parameters used by the views. A new period also needs the calendar (dim_date), the base years in v_store_performance
+-- and the month grid in script 05. Gate I12 stops the run if rows fall outside the period without being documented here.
 DROP VIEW IF EXISTS v_param;
 CREATE VIEW v_param AS
 SELECT '2022-09-30' AS reference_date,       -- current-state snapshot (staffing now, age bands)
@@ -25,6 +26,7 @@ SELECT '2022-09-30' AS reference_date,       -- current-state snapshot (staffing
        '2022-10-09' AS data_end_date,        -- last date of the continuous series
        '2010-01'    AS first_month,          -- first month of the extract
        '2022-09'    AS last_complete_month,  -- last complete month of the extract
+       4            AS excluded_rows,        -- documented rows outside the period: 4 transactions dated 2023-2024 (issue E03)
        '2026-11-14' AS reporting_date;       -- date of the monitoring cycle: set at every refresh (used for freshness only)
 
 -- Price deflator: average annual consumer price inflation (percent), Czech Statistical Office (CZSO/ČSÚ):

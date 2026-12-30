@@ -2,7 +2,8 @@
 
 Usage: python uncertainty_check.py --db retail.db
 Prints: bootstrap intervals for the headline changes, the stability of the review flag,
-the noise level of store growth, and the relations between plan, headcount, area and revenue.
+the noise level of store growth, the relations between plan, headcount, area and revenue,
+and what the customer and regional results look like when the data is shuffled at random.
 Stores are resampled with replacement (5,000 resamples, seed 7). The intervals describe store-to-store variability only:
 stores are treated as exchangeable and the years and the price basis are fixed; they are not proof beyond these assumptions."""
 
@@ -181,4 +182,63 @@ print(
         100 * (later_growth(early) - later_growth(~early)),
         *(100 * np.percentile(differences, [2.5, 97.5])),
     )
+)
+
+# 8. Is "customers stayed but bought less often" a separate finding? The years are shuffled between the transactions (60 times),
+#    which keeps the number of transactions in every year but removes any customer behaviour.
+known = np.array(
+    c.execute("""SELECT CAST(customer_id AS INT), CAST(substr(transaction_date,1,4) AS INT) - 2010 FROM fact_transaction
+                 WHERE customer_id IS NOT NULL AND transaction_date BETWEEN '2010-01-01' AND '2021-12-31'""").fetchall()
+)
+customer = np.unique(known[:, 0], return_inverse=True)[1]
+year = known[:, 1]
+
+
+def customer_changes(y):
+    """Change 2010-2021 in buying customers and in purchases per customer; share of 2010-2012 buyers who bought in 2019-2021."""
+    bought = np.zeros((customer.max() + 1, 12), dtype=bool)
+    bought[customer, y] = True
+    buyers, tx = bought.sum(0), np.bincount(y, minlength=12)
+    early_buyers, late_buyers = bought[:, :3].any(1), bought[:, 9:].any(1)
+    return (
+        buyers[11] / buyers[0] - 1,
+        (tx[11] / buyers[11]) / (tx[0] / buyers[0]) - 1,
+        (early_buyers & late_buyers).sum() / early_buyers.sum(),
+    )
+
+
+observed = customer_changes(year)
+by_chance = np.array([customer_changes(rng.permutation(year)) for _ in range(60)])
+for name, value, sample in zip(
+    ("buying customers", "purchases per customer", "bought again 2019-2021"),
+    observed,
+    by_chance.T,
+):
+    print(
+        "8. %s: %.2f%%; with the years shuffled between transactions %.2f%% (%.2f to %.2f)"
+        % (
+            name,
+            100 * value,
+            100 * sample.mean(),
+            100 * sample.min(),
+            100 * sample.max(),
+        )
+    )
+
+# 9. Do regions differ more than chance? Growth is recalculated after shuffling the stores between the regions (5,000 times).
+region_of = dict(c.execute("SELECT store_id, region FROM v_store_performance"))
+region = np.unique([region_of[stores[i]] for i in keep], return_inverse=True)[1]
+
+
+def region_spread(r):
+    """Highest minus lowest regional growth 2010-2021."""
+    growth = np.bincount(r, RK[:, 11]) / np.bincount(r, RK[:, 0]) - 1
+    return growth.max() - growth.min()
+
+
+spread = region_spread(region)
+random_spread = np.array([region_spread(rng.permutation(region)) for _ in range(5000)])
+print(
+    "9. Regional growth: spread %.1f points; as large or larger in %.0f%% of random groupings"
+    % (100 * spread, 100 * np.mean(random_spread >= spread))
 )
