@@ -10,7 +10,7 @@
 
 ## 1. From the source to the model
 
-The source was a snowflake of nine tables: a transactions table, stores, employees, customers, addresses, regions and two warehouse tables. A transaction reached its region only through three joins (transactions → stores → addresses → regions), customers had a second path to the same address table, and there was no date table. The model was rebuilt as a star schema with one fact table, four dimensions, one reference table (CPI), one measure table and two security tables (`UserAccess`, `Customer_Store`).
+The source was a snowflake of nine tables: a transactions table, stores, employees, customers, addresses, regions and two warehouse tables. A transaction reached its region only through three joins (transactions → stores → addresses → regions), customers had a second path to the same address table, and there was no date table. The model was rebuilt as a star schema with one fact table, four dimensions, one reference table (CPI), one parameter table and one measure table.
 
 | Model table | Type | One row = | Key | Built from (SQL view) |
 |---|---|---|---|---|
@@ -22,8 +22,6 @@ The source was a snowflake of nine tables: a transactions table, stores, employe
 | `Ref_CPI` | Reference | One year | `Year` | Power Query `Ref_CPI` from `CPI_Czechia_2010_2021.csv` (ČSÚ average annual inflation, unrounded cumulative `CPI2010` matching SQL `ref_cpi`); read through a calculated column on `Dim_Date` |
 | `Ref_Parameters` | Parameter table | One row | none | Disconnected single-row Power Query table exposing `AnalysisEndDate` (`2021-12-31`) and model parameters to DAX measures |
 | `Measures` | Measure table | none | none | see `DAX_Measures.md` |
-| `UserAccess` | Security (hidden) | One access grant | none (`UserPrincipalName` + grant) | `5_Reference/UserAccess.csv`: `UserPrincipalName`, `AccessLevel` (Executive / Region / Store), `Region`, `StoreID`; invalid rows are dropped at refresh. No relationship: read by the RLS rules only |
-| `Customer_Store` | Security bridge (hidden) | One customer–store pair with at least one transaction | `CustomerKey` + `StoreID` | distinct pairs from `Fact_Transactions` (registered customers only) |
 
 The sources `Sklad` and `SkladProdejna` (warehouses) were left out of the model: no analysis used them and the unit of the warehouse area was unclear (a median 12 times the store area).
 
@@ -32,11 +30,10 @@ The sources `Sklad` and `SkladProdejna` (warehouses) were left out of the model:
 | From (many) | To (one) | Active | Direction | Note |
 |---|---|---|---|---|
 | `Fact_Transactions[StoreID]` | `Dim_Store[StoreID]` | Yes | Single | All transactions have a store |
-| `Fact_Transactions[CustomerKey]` | `Dim_Customer[CustomerKey]` | Yes | Single | 0 for the 40.3% anonymous transactions (`CustomerID` stays blank); the anonymous member keeps these rows visible when a security filter is applied to `Dim_Customer` |
+| `Fact_Transactions[CustomerKey]` | `Dim_Customer[CustomerKey]` | Yes | Single | 0 for the 40.3% anonymous transactions (`CustomerID` stays blank); the anonymous member gives every transaction a customer row, so the anonymous group has a name in reports |
 | `Fact_Transactions[TransactionDate]` | `Dim_Date[Date]` | Yes | Single | Date table 2010-01-01 to 2022-12-31; periods after `LastCompleteDate` (2022-09-30) are not compared year on year |
 | `Fact_Transactions[EmployeeID]` | `Dim_Employee[EmployeeID]` | No | Single | Used only for validation with `USERELATIONSHIP` |
 | `Dim_Employee[StoreID]` | `Dim_Store[StoreID]` | Yes | Single | Staffing by store |
-| `Customer_Store[StoreID]` | `Dim_Store[StoreID]` | Yes | Single | Security bridge; the `Dim_Customer` rule looks up the permitted stores in it, so no bidirectional filter is needed |
 
 All relationships are one-to-many with single-direction filtering. Bidirectional filtering was removed because it created ambiguous filter paths.
 
@@ -57,7 +54,6 @@ All relationships are one-to-many with single-direction filtering. Bidirectional
 - The ten changes, with the reason for each: `4_BI_Model/Data_Catalogue.xlsx`, sheet Data Model.
 - Every column with its Czech source name: sheet Data Dictionary of the same workbook.
 - The transformation as code: `2_Analysis/sql/02_Data_Transformation.sql`.
-- Security on the model: `RLS_Design_and_Testing.md`.
 
 ## 5. Limitations
 
@@ -75,7 +71,7 @@ All relationships are one-to-many with single-direction filtering. Bidirectional
 | `Growth_2010_2021` | `Revenue2021` ÷ `Revenue2010` − 1 (current prices) |
 | `ReviewFlag` | `RevenuePerM2_2021` ≤ 25th percentile (linear interpolation) and `Growth_2010_2021` ≤ median, over operating stores |
 
-Why Power Query: Power BI reads the source CSV files, not the SQLite database, so the SQL view `v_store_performance` is not available to the model; it stays the reference implementation, and the expected result is 29 flagged stores with thresholds of 2,139 per m² and −9.7%. Why not a DAX measure: row-level security cannot be removed in DAX, so a measure would calculate the thresholds over the stores a user may see. A column computed at refresh uses the whole network. `tests/test_period_and_flag.py` re-implements the Power Query algorithm and confirms it returns the same 29 stores as the SQL view.
+Why Power Query: Power BI reads the source CSV files, not the SQLite database, so the SQL view `v_store_performance` is not available to the model; it stays the reference implementation, and the expected result is 29 flagged stores with thresholds of 2,139 per m² and −9.7%. Why not a DAX measure: a measure would have to ignore every filter in the report, and one missed filter would change the thresholds. A column computed at refresh always uses the whole network. `tests/test_period_and_flag.py` re-implements the Power Query algorithm and confirms it returns the same 29 stores as the SQL view.
 
 ## 7. Period completeness
 

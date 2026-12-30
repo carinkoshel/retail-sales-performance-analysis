@@ -1,6 +1,6 @@
 # BI model and Power BI specification
 
-**Purpose** Specify the proposed Power BI monitoring report: model, import code, measures, security and the steps to build it.
+**Purpose** Specify the proposed Power BI monitoring report: model, import code, measures and the steps to build it.
 
 **Audience** BI developers.
 
@@ -13,7 +13,6 @@
 | `Data_Model_Description.md`, `Data_Model.png` | Star schema, relationships, design decisions |
 | `Data_Lineage.md` | Each model field traced to its source column and transformation |
 | `DAX_Measures.md` | Measures with expected values for verification |
-| `RLS_Design_and_Testing.md` | Row-level security design and test plan T1–T12 (designed, not tested in Power BI) |
 | `Data_Catalogue.xlsx` | Sources, data dictionary, KPI dictionary |
 | `KPI_Monitoring_Guide.md` | KPI set, monthly runbook, alert rules and the roadmap |
 | `Power_Query_Import.m` | Import and shaping code for the fact table and three dimensions |
@@ -21,13 +20,12 @@
 
 ## 2. Build steps
 
-1. **Parameters.** Create `ProjectRoot` (the project folder; the only machine-specific value), `DataStartDate` (`2010-01-01`), `DataEndDate` (`2022-10-09`), `AnalysisEndDate` (`2021-12-31`), `ReferenceDate` (`2022-09-30`), `BaseYear` (`2010`), and `AnalysisYear` (`2021`), then the folder queries `SourceFolder` (`5_Reference\Source_Data\`) and `ReferenceFolder` (`5_Reference\`), which are derived from `ProjectRoot`, the helper functions (`ReadCsv` for source files, `ReadReferenceCsv` for reference files, `CompletedYears`, `PercentileInc`), the shared staging query (`Stg_AddressRegion`), and the reference queries (`Ref_CPI`, `Ref_Parameters`, `UserAccess`). Place the nine source files in `5_Reference\Source_Data\`; they are not in the repository.
+1. **Parameters.** Create `ProjectRoot` (the project folder; the only machine-specific value), `DataStartDate` (`2010-01-01`), `DataEndDate` (`2022-10-09`), `AnalysisEndDate` (`2021-12-31`), `ReferenceDate` (`2022-09-30`), `BaseYear` (`2010`), and `AnalysisYear` (`2021`), then the folder queries `SourceFolder` (`5_Reference\Source_Data\`) and `ReferenceFolder` (`5_Reference\`), which are derived from `ProjectRoot`, the helper functions (`ReadCsv` for source files, `ReadReferenceCsv` for reference files, `CompletedYears`, `PercentileInc`), the shared staging query (`Stg_AddressRegion`), and the reference queries (`Ref_CPI`, `Ref_Parameters`). Place the nine source files in `5_Reference\Source_Data\`; they are not in the repository.
 2. **Import.** Create the model queries in `Power_Query_Import.m` (explicit delimiter, encoding and the Czech locale). Check the row counts against `../2_Analysis/Analysis_Evidence.xlsx`, sheet Reconciliation.
 3. **Model.** Create `Dim_Date` and the relationships in `Data_Model_Description.md`; set every ID column to *Don't summarize*.
 4. **Measures.** Paste the measures from `DAX_Measures.md` into the table `Measures`.
 5. **Pages.** Build the analytical pages below.
-6. **Security.** Create the role in `RLS_Design_and_Testing.md` and run tests T1–T12 in Power BI Desktop (View as) and in the Power BI Service before any user gets access.
-7. **Verify.** Compare the measures with the expected values in `DAX_Measures.md`, section 4, and fill in the yellow cells of the Reconciliation sheet.
+6. **Verify.** Compare the measures with the expected values in `DAX_Measures.md`, section 4, and fill in the yellow cells of the Reconciliation sheet.
 
 ## 3. Report pages
 
@@ -48,4 +46,4 @@
 
 ## 5. Where the review flag is calculated
 
-The review flag and its inputs (`Revenue2010`, `Revenue2021`, `RevenuePerM2_2021`, `Growth_2010_2021`, `ReviewFlag`) are columns of `Dim_Store` created in Power Query, with the parameters `BaseYear` (2010) and `AnalysisYear` (2021) and the function `PercentileInc`; DAX only counts the flagged stores (`Flagged Stores`). The SQL view `v_store_performance` is not imported: Power BI reads the CSV files, and a refresh-time column uses the whole network, which a DAX measure cannot do under row-level security. After the first refresh, check that `Flagged Stores` equals 29 and that `Transactions YoY` is blank for the year 2022 and −2.8% for January–September 2022. Details: `Data_Model_Description.md`, sections 5 and 6.
+The review flag and its inputs (`Revenue2010`, `Revenue2021`, `RevenuePerM2_2021`, `Growth_2010_2021`, `ReviewFlag`) are columns of `Dim_Store` created in Power Query, with the parameters `BaseYear` (2010) and `AnalysisYear` (2021) and the function `PercentileInc`; DAX only counts the flagged stores (`Flagged Stores`). The SQL view `v_store_performance` is not imported: Power BI reads the CSV files, and a refresh-time column uses the whole network, whatever is filtered in the report. After the first refresh, check that `Flagged Stores` equals 29 and that `Transactions YoY` is blank for the year 2022 and −2.8% for January–September 2022. Details: `Data_Model_Description.md`, sections 5 and 6.

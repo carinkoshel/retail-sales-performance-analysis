@@ -242,10 +242,10 @@ const L={
 en:{
   kk:'RETAIL SALES PERFORMANCE ANALYSIS · MANAGEMENT SUMMARY',
   ttl:'Why revenue fell and which stores to review first',
-  scopeLbl:'View as / Scope',
-  sc_all:'Executive (all 174 stores)',
-  sc_reg:'Regional manager (by region)',
-  sc_sto:'Store manager (single store)',
+  scopeLbl:'Show',
+  sc_all:'All 174 stores',
+  sc_reg:'One region',
+  sc_sto:'One store',
   b_all:'Scope: all 174 operating stores (Store 175 never opened)',
   b_reg:r=>'Scope: '+r+' region',
   b_sto:n=>'Scope: '+n,
@@ -346,11 +346,11 @@ en:{
   rg_tbl_t:'Top 8 Stores by Staffing Plan Gap on 31 Dec 2021 (Planned − Active)',
   rg_tbl_s:'Large stores (477–644 m²) have a high plan despite modest revenue.',
   h_pln:'Plan',h_act:'Active 21',h_gap:'Gap',
-  rg_kt:'Observed: the staffing plan tracked floor area, not revenue or transactions. Possible explanation: the plan is set by area or format on purpose. Before any change, compare the plan with workload (transactions, opening hours, format, service time, footfall); service time and footfall are not in this extract (clarification question 11).',
+  rg_kt:'Observed: the staffing plan tracked floor area, not revenue or transactions. Possible explanation: the plan is set by area or format on purpose. Before any change, compare the plan with workload (transactions, opening hours, format, service time, footfall); service time and footfall are not in this extract (clarification question 10).',
   // Governance & Roadmap
   q_gv:'Data Governance · Can management trust these numbers & what next?',
   gv_h:'How the data was checked, what is still open, and what to do next',
-  gv_sub:'This one-time HTML report needs no Power BI licence. Recurring monthly monitoring is proposed in Power BI: the data model, DAX measures and access rules are specified but not built.',
+  gv_sub:'This one-time HTML report needs no Power BI licence. Recurring monthly monitoring is proposed in Power BI: the data model and DAX measures are specified but not built.',
   gv_arch_t:'Deliverables and method',
   gv_dq_t:'Data quality scorecard (94.8%, 32 rules)',
   gv_dq_s:'Accuracy is the weakest area (78.4%): about half of the transactions are dated before the hire date of the employee or the registration of the customer.',
@@ -364,10 +364,10 @@ en:{
 cs:{
   kk:'ANALÝZA MALOOBCHODNÍHO PRODEJE · SHRNUTÍ PRO VEDENÍ',
   ttl:'Proč klesly tržby a které prodejny posoudit jako první',
-  scopeLbl:'Zobrazit jako / Rozsah',
-  sc_all:'Vedení (všech 174 prodejen)',
-  sc_reg:'Regionální manažer (podle kraje)',
-  sc_sto:'Vedoucí prodejny (jedna prodejna)',
+  scopeLbl:'Zobrazit',
+  sc_all:'Všech 174 prodejen',
+  sc_reg:'Jeden kraj',
+  sc_sto:'Jedna prodejna',
   b_all:'Rozsah: všech 174 provozovaných prodejen (prodejna 175 neotevřena)',
   b_reg:r=>'Rozsah: kraj '+r,
   b_sto:n=>'Rozsah: '+n,
@@ -464,10 +464,10 @@ cs:{
   rg_tbl_t:'Top 8 prodejen s největším rozdílem proti plánu k 31. 12. 2021 (Plán − Aktivní)',
   rg_tbl_s:'Velké prodejny (477–644 m²) mají vysoký plán i při nižších tržbách.',
   h_pln:'Plán',h_act:'Aktivní 21',h_gap:'Rozdíl',
-  rg_kt:'Zjištění: personální plán sledoval plochu prodejny, ne tržby ani počet transakcí. Možné vysvětlení: plán se záměrně odvozuje od plochy nebo formátu. Před jakoukoli změnou porovnejte plán s pracovní zátěží (transakce, otevírací doba, formát, doba obsluhy, návštěvnost); doba obsluhy a návštěvnost ve výpisu nejsou (upřesňující otázka 11).',
+  rg_kt:'Zjištění: personální plán sledoval plochu prodejny, ne tržby ani počet transakcí. Možné vysvětlení: plán se záměrně odvozuje od plochy nebo formátu. Před jakoukoli změnou porovnejte plán s pracovní zátěží (transakce, otevírací doba, formát, doba obsluhy, návštěvnost); doba obsluhy a návštěvnost ve výpisu nejsou (upřesňující otázka 10).',
   q_gv:'Správa dat · Lze číslům důvěřovat a jak dál?',
   gv_h:'Jak byla data zkontrolována, co zůstává otevřené a co dál',
-  gv_sub:'Tento jednorázový HTML report nevyžaduje licenci Power BI. Pravidelný měsíční monitoring je navržen v Power BI: datový model, DAX metriky a přístupová pravidla jsou specifikovány, ale report není vytvořen.',
+  gv_sub:'Tento jednorázový HTML report nevyžaduje licenci Power BI. Pravidelný měsíční monitoring je navržen v Power BI: datový model a DAX metriky jsou specifikovány, ale report není vytvořen.',
   gv_arch_t:'Výstupy a metodika',
   gv_dq_t:'Přehled kvality dat (94,8 %, 32 pravidel)',
   gv_dq_s:'Nejslabší oblastí je přesnost (78,4 %): zhruba polovina transakcí je datována před nástupem zaměstnance nebo registrací zákazníka.',
@@ -1059,13 +1059,13 @@ function renderGovernance(){
     ['1','<b>Potvrdit cenovou bázi</b>','Rozhoduje, zda tržby klesly o 9,6 %, nebo reálně o 27,5 %. Rozložení částek se od roku 2010 nezměnilo, což je při růstu cen neobvyklé','Jedno odsouhlasené hlavní číslo','Finance · první 2 týdny'],
     ['2','<b>Posoudit 29 označených prodejen</b>','13 % tržeb roku 2010, 29 % poklesu; začít 20 prodejnami, které mají i nízké celkové tržby','Růst oproti podobným prodejnám, které ještě nebyly posouzeny','Regionální manažeři · 1.–60. den'],
     ['3','<b>Zjistit, proč stálí zákazníci nakupují méně často</b>','Nákupy na zákazníka −7,6 %, nakupující zákazníci −2,4 %; 71 % poklesu je mimo označené prodejny','Nákupy na zákazníka','Marketing a CRM · 1.–60. den'],
-    ['4','<b>Ověřit personální plán</b>','Plán sleduje plochu, ne tržby. Chybí data o době obsluhy a návštěvnosti (otázka 11); do té doby se plán nemění','Rozdíl mezi plánem a pracovní zátěží','HR a provoz · 30.–90. den'],
+    ['4','<b>Ověřit personální plán</b>','Plán sleduje plochu, ne tržby. Chybí data o době obsluhy a návštěvnosti (otázka 10); do té doby se plán nemění','Rozdíl mezi plánem a pracovní zátěží','HR a provoz · 30.–90. den'],
     ['5','<b>Vysvětlit vývoj ATV</b>','Jen pokud krok 1 potvrdí běžné ceny: pak reálné ATV kleslo o 19,9 % a jsou třeba data o cenách, slevách a sortimentu','Reálné ATV podle skupin zboží','Kategorový management · 60.–90. den']
   ]:[
     ['1','<b>Confirm the price basis</b>','Decides whether revenue fell 9.6%, or 27.5% in real terms. The spread of amounts has not changed since 2010, which is unusual when prices rise','One agreed headline figure','Finance · first 2 weeks'],
     ['2','<b>Review the 29 flagged stores</b>','13% of 2010 revenue, 29% of the decline; start with the 20 that also have low total revenue','Growth against similar stores not yet reviewed','Regional managers · days 1–60'],
     ['3','<b>Find out why regular customers buy less often</b>','Purchases per customer −7.6%, buying customers −2.4%; 71% of the decline is outside the flagged stores','Purchases per customer','Marketing and CRM · days 1–60'],
-    ['4','<b>Check the staffing plan</b>','The plan follows floor area, not revenue. Service time and footfall data are missing (question 11); the plan is not changed until then','Gap between plan and workload','HR and operations · days 30–90'],
+    ['4','<b>Check the staffing plan</b>','The plan follows floor area, not revenue. Service time and footfall data are missing (question 10); the plan is not changed until then','Gap between plan and workload','HR and operations · days 30–90'],
     ['5','<b>Explain the ATV</b>','Only if action 1 confirms current prices: real ATV then fell 19.9%, and price, discount and product data are needed','Real ATV by product group','Category management · days 60–90']
   ]).map(r=>`<tr data-ar="${r[0]}"><td>${r[0]}</td><td>${r[1]}<br><button type="button" class="lnk" data-go="${r[0]}">${c2('Show the evidence','Zobrazit podklady')} →</button></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
 
@@ -1075,7 +1075,7 @@ function renderGovernance(){
       <div class="pn-head"><div><div class="ct">${t('gv_arch_t')}</div></div></div>
       <div class="split-grid">
         <div class="split-card"><small>${lang==='cs'?'1. Jednorázová diagnostika (tento report)':'1. One-time analysis (this report)'}</small><b>HTML + SQL + Python</b><span>${lang==='cs'?'Nevyžaduje licenci; každé číslo lze zopakovat skripty v SQL a Pythonu.':'Needs no licence; every figure can be reproduced with the SQL and Python scripts.'}</span></div>
-        <div class="split-card"><small>${lang==='cs'?'2. Měsíční monitoring (navržený v Power BI)':'2. Monthly monitoring (proposed Power BI)'}</small><b>Star Schema + DAX + RLS</b><span>${lang==='cs'?'<code>Fact_Transactions</code> + 4 dimenze, ČSÚ CPI tabulka a dynamické RLS podle <code>UserAccess</code>.':'<code>Fact_Transactions</code> + 4 dimensions, ČSÚ CPI reference table, and dynamic RLS via <code>UserAccess</code>.'}</span></div>
+        <div class="split-card"><small>${lang==='cs'?'2. Měsíční monitoring (navržený v Power BI)':'2. Monthly monitoring (proposed Power BI)'}</small><b>Star Schema + DAX</b><span>${lang==='cs'?'<code>Fact_Transactions</code> + 4 dimenze, ČSÚ CPI tabulka a DAX metriky.':'<code>Fact_Transactions</code> + 4 dimensions, ČSÚ CPI reference table and DAX measures.'}</span></div>
         <div class="split-card"><small>${lang==='cs'?'3. Kontrola metodiky':'3. Method check'}</small><b>${lang==='cs'?'Provedené opravy':'Corrections applied'}</b><span>${lang==='cs'?'Cenová úprava podle CPI, kraje prodejen podle souřadnic, horizont aktuálnosti, počet zaměstnanců k poslednímu dni období a přesný věk.':'CPI price adjustment, store regions from coordinates, timeliness horizon, period-matched headcount and exact ages.'}</span></div>
       </div>
     </div>

@@ -67,7 +67,7 @@ The first six stores were found in the first check; Broumov, Rudná and Hlinsko 
 | Středočeský growth | −17.3% | −18.6% |
 | Network totals, store flags, outliers | unchanged | unchanged |
 
-Row-level security is affected too: a regional manager's scope follows `Region`, so nine stores were visible to the wrong region. The map points themselves were correct; the regional colours, panels and tests were not.
+The map points themselves were correct; the regional colours, panels and tests were not.
 
 ## 4. Quality scores
 
@@ -77,5 +77,5 @@ The scorecard passed a "town matches region lookup" rule at 99.98% (DQ22). That 
 
 1. Assign the region by a spatial join of the coordinates to the official region boundaries (open data of the Czech Office for Surveying, Mapping and Cadastre), with the postal code as a second check; keep `ObecKraj` only for the district.
 2. Until then, `5_Reference/Region_Corrections.csv` is applied as an override in the SQL view (`ref_region_override`) and in Power Query, and the issue is logged as E33 (high, mitigated).
-3. Recompute the regional figures, the map legend, the security test expectations and every document that quotes them.
+3. Recompute the regional figures, the map legend and every document that quotes them.
 4. The region of the 734 customers is corrected in the model from the boundary join: `5_Reference/Address_Region_Polygon_Check.csv` (the 858 discrepant addresses only, with both regions; addresses not in the file keep the lookup region, which agreed with the boundaries) is loaded into `raw_address_region_polygon` (SQL) and `Stg_AddressRegion` (Power Query), and the boundary region overrides the lookup region; the lookup region is kept as `region_lookup`; gate I07 checks the file for duplicates and orphans. The home-region share of customer transactions is 9.9% (9.8% with the lookup region; 9.6% before the nine store regions were corrected), so the conclusion that customers rarely shop in the home region does not change. In production the file should be replaced by a join to the boundary layer.

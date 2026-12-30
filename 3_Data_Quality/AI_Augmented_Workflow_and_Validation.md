@@ -49,7 +49,6 @@ The tests print one of these labels on every line, and `[SKIPPED]` where the sou
 | CPI, 2010 = 100 | SQL view `ref_cpi` | Power Query `Ref_CPI` logic re-implemented in `test_reference_and_cpi.py`, reading `CPI_Czechia_2010_2021.csv` | CPI 2010 = 100, 2021 = 124.7373; largest difference 2.8e-14 over 12 years; a blank base-year rate gives 100, a missing later rate or a gap in years stops with an error; rates in the CSV, the SQL view and `analytics.py` identical | Static/code-level validation only |
 | Reference file paths in Power Query | `Power_Query_Import.m` | `test_reference_and_cpi.py` (parses the M code) | Four reference files read through `ReadReferenceCsv` from `5_Reference`, all present with the expected columns; six source files read through `ReadCsv` from `5_Reference/Source_Data` | Static/code-level validation only; source files present: Verified against the original source dataset |
 | Region overrides | SQL view `ref_region_override` | `Region_Corrections.csv` (read by Power Query) | Same 9 stores and regions | Static/code-level validation only |
-| Row-level security logic | Design in `RLS_Design_and_Testing.md` | Rules re-implemented in `test_rls_logic.py` | Executive: 174 operating stores, 182.8M; Jihočeský: 10 stores, 11.8M; two regions: 19 stores, 20.9M; stores 1 and 22: 3,409 and 3,119 transactions; no record: nothing; anonymous transactions kept | Verified against the original source dataset (logic only); Power BI enforcement Not yet verified |
 | Inflation adjustment | ČSÚ annual consumer price inflation | OECD via FRED (CPALTT01CZA657N) | Within 0.06 points in every year | Verified against public data |
 | Store and customer regions | Town-name lookup (`ObecKraj`) | Spatial join of coordinates to official region boundaries (`geo_region_check.py`, check G7) | 9 stores corrected; all 174 operating stores match the boundaries; 858 of 21,000 addresses differ, and 734 of 18,283 customers live at one of them (`Geodata_Check.md`, section 1a) | Verified against the original source dataset |
 | Integrity of joins | Gates I01–I07, J01–J05 in SQL | Unit tests (`test_integrity_and_joins.py`) | All gates 0; tests pass, including a duplicate-row case | Verified against the original source dataset and generated test data |
@@ -88,8 +87,7 @@ The tests print one of these labels on every line, and `[SKIPPED]` where the sou
 | Store map bubbles drawn unsorted | Chart-level review | Sorted largest first |
 | Power Query read the four reference files from `SourceFolder`, where they do not exist | Remediation inspection of the file paths | Single parameter `ProjectRoot`; `SourceFolder` and `ReferenceFolder` derived from it; `ReadReferenceCsv` for reference files; path test added |
 | Power Query CPI: the 2010 rate is blank in the CSV, so the cumulative product was null for every year | Remediation inspection of `Ref_CPI` | Base year set to 100 explicitly; later blank rates and gaps raise an error; regression test against SQL added |
-| RLS design: no `UserAccess` table in the model, no default deny for executives, customers protected only by a visual filter, anonymous transactions lost under a customer filter | Remediation review of the security design | `UserAccess` and `Customer_Store` loaded; one role with grants as data; `CustomerKey` 0 for anonymous transactions; logic test added; design and testing separated |
-| Recommendation "re-base the staffing plan on revenue" was not supported: revenue is not a staffing driver, and the reason the plan follows area is unknown | Remediation review of the recommendations | Replaced everywhere by a review of the plan against workload, split into observation, possible explanation, hypothesis and the data needed (clarification question 11) |
+| Recommendation "re-base the staffing plan on revenue" was not supported: revenue is not a staffing driver, and the reason the plan follows area is unknown | Remediation review of the recommendations | Replaced everywhere by a review of the plan against workload, split into observation, possible explanation, hypothesis and the data needed (clarification question 10) |
 | Causal wording ("does not drive", "drag down", "all of it because", "the decline is not noise"); r = −0.06 used as evidence about revenue per m² | Remediation wording sweep | Association wording; both correlations stated with what they measure; bootstrap assumptions stated |
 | Driver tree image showed the lookup-region range (−1.9% to −17.3%), the 30 Sep 2022 staffing count (33 of 145) and 3,372 | Remediation review of the PDF | Image corrected to −1.8% to −18.6%, 43 of 145 (31 Dec 2021) and 3,373 |
 | "Data as of 30 September 2022" mixed the extract end, the last complete month and the comparison period | Remediation date sweep | The three dates stated separately everywhere |
@@ -103,9 +101,7 @@ The tests print one of these labels on every line, and `[SKIPPED]` where the sou
 
 - Power Query M and DAX have been checked by static tests and their logic re-implemented in Python, but they have not run in Power BI Desktop.
 - Reconciliation of the Power BI model with the SQL totals.
-- Row-level security tests T1–T12 in Power BI Desktop and the Power BI Service.
-- Network benchmarks for restricted users: a business decision (clarification question 10).
-- Workload data for the staffing review: not in the extract (clarification question 11).
+- Workload data for the staffing review: not in the extract (clarification question 10).
 
 ## 7. Limits of the method
 

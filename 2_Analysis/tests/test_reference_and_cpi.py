@@ -59,7 +59,7 @@ ref_calls = sorted(set(re.findall(r'ReadReferenceCsv\("([^"]+)"\)', m_code)))
 src_calls = sorted(set(re.findall(r'ReadCsv\("([^"]+)"', m_code)))
 report(
     "M code reads reference files only through ReadReferenceCsv",
-    not (set(src_calls) & set(os.listdir(REF))) and len(ref_calls) == 4,
+    not (set(src_calls) & set(os.listdir(REF))) and len(ref_calls) == 3,
     "Static/code-level validation only",
     f"reference files {ref_calls}",
 )
@@ -112,7 +112,6 @@ needed = {
     "CPI_Czechia_2010_2021.csv": {"year", "inflation_pct_czso"},
     "Region_Corrections.csv": {"store_id", "region_corrected"},
     "Address_Region_Polygon_Check.csv": {"address_id", "region_polygon"},
-    "UserAccess.csv": {"UserPrincipalName", "AccessLevel", "Region", "StoreID"},
 }
 for name, cols in needed.items():
     rows = read_ref(name)

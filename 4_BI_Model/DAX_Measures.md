@@ -114,9 +114,8 @@ DIVIDE (
 -- Revenue2010, Revenue2021, RevenuePerM2_2021 and Growth_2010_2021. The SQL view v_store_performance is not imported because
 -- Power BI reads the CSV files, not the SQLite database; the view remains the reference implementation and its result (29 flagged
 -- stores, bottom-quartile threshold 2,139 per m2, median growth -9.7%) is the expected value.
--- Why not a query-time measure: row-level security filters cannot be removed by REMOVEFILTERS or ALL, so a measure would compute the
--- quartile and the median over the stores the user may see (a regional manager would get regional thresholds). A column computed at
--- refresh uses the whole network. DAX only reads the column.
+-- Why not a query-time measure: the quartile and the median would have to ignore every filter in the report, and one missed filter would
+-- change the thresholds. A column computed at refresh always uses the whole network. DAX only reads the column.
 Flagged Stores = CALCULATE ( COUNTROWS ( Dim_Store ), Dim_Store[IsOperating] = TRUE (), Dim_Store[ReviewFlag] = TRUE () )
 ```
 

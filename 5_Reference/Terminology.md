@@ -42,7 +42,7 @@
 | **Extract end**, **last complete month**, **comparison period** | Three different dates, always stated separately: the continuous data ends on 9 October 2022 (the file also holds 4 anomalous rows dated 2023–2024, excluded; 787,422 rows in the file, 787,418 transactions in the model); September 2022 is the last complete month; yearly comparisons use the full years 2010–2021 | "data as of", "complete through 30 September" |
 | **Out-of-period row** | A transaction dated after the data period (4 rows) | stray row |
 | **Data quality issue** | A logged problem with evidence, impact, severity and treatment (38) | error, defect, problem |
-| **Validation check** (51), **data quality rule** (32), **test case** (security) | A test on the data; a check scored as a pass rate; a role-based access test | — |
+| **Validation check** (51), **data quality rule** (32) | A test on the data; a check scored as a pass rate | — |
 | **Control** / **audit check** | A control is a pass-or-fail gate that blocks a refresh (C01–C06 calendar validity; I01–I07 / J01–J05 integrity & join preservation); an audit check probes business logic and is not scored (T01–T14) | — |
 | **Sheet** (Excel), **page** (report) | Parts of a deliverable | tab |
 

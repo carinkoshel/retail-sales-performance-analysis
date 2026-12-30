@@ -4,7 +4,7 @@
 
 **Audience** The owner of the retail source data.
 
-**Status** Practice case: the data is not from a real company, so the questions show the step a real project would take. Stakeholder clarification step, documented as a method: 11 questions, each with the working assumption used and the effect if it differs. No answers exist; in an engagement the questions go to the data owner.
+**Status** Practice case: the data is not from a real company, so the questions show the step a real project would take. Stakeholder clarification step, documented as a method: 10 questions, each with the working assumption used and the effect if it differs. No answers exist; in an engagement the questions go to the data owner.
 
 Context: nine source files (787,422 rows in the transactions file, of which 4 dated 2023–2024 were excluded, leaving 787,418 transactions; amounts in CZK; continuous data 1 January 2010 to 9 October 2022; last complete month September 2022; comparison period 2010–2021) were analysed to find out why revenue declined. Where information was missing, a working assumption was made and used consistently. The order is by impact.
 
@@ -19,7 +19,6 @@ Context: nine source files (787,422 rows in the transactions file, of which 4 da
 | 7 | Are transactions without a customer ID expected (no loyalty card) or missing data? | It sizes the customer identification opportunity (40.3% of transactions) | Anonymous transactions |
 | 8 | In what unit are store and warehouse areas recorded, is the store area the sales area, and do the stores trade on the public holidays on which stores above 200 m² must be closed (transactions occurred on 1,192 of 1,989 store-days)? | Store warehouses were a median 12 times the store area; holiday trading contradicts the act on trading hours unless stores are exempt | Warehouse tables excluded; holiday pattern not used |
 | 9 | Why are employees who left before 2014 missing, and was store 175 ever opened? | Staffing history and the store count depend on it | Staffing compared with 2010–2021 revenue on 2021-12-31 (period-matched), with 2022-09-30 shown as the current-state snapshot; store 175 excluded from rankings |
-| 10 | Should store and regional managers see network benchmarks, for example the chain median revenue per m²? | A chain-wide figure discloses information about other stores to a user restricted by row-level security (`4_BI_Model/RLS_Design_and_Testing.md`) | Not shown; the proposed model has no benchmark table |
-| 11 | How is the planned headcount set, and which workload data exist: transactions by hour, opening hours by day, service time per transaction, footfall? | The plan tracks floor area (r = 0.96 with area) and not revenue (r = −0.09); whether that is right depends on workload, which the extract does not record (`1_Results/Business_Case.pdf`, action 4) | The plan is evaluated, not changed; no staffing figure is recommended |
+| 10 | How is the planned headcount set, and which workload data exist: transactions by hour, opening hours by day, service time per transaction, footfall? | The plan tracks floor area (r = 0.96 with area) and not revenue (r = −0.09); whether that is right depends on workload, which the extract does not record (`1_Results/Business_Case.pdf`, action 4) | The plan is evaluated, not changed; no staffing figure is recommended |
 
 Details and evidence for each question: `Quality_Tracker.xlsx`, sheets Issue log and Open questions.

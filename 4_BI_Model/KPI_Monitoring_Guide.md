@@ -52,7 +52,6 @@ Status rule: Green meets the target; Amber misses by at most 10% of the target (
 - **Automate the checks:** schedule the 32 rules, including the geodata rules (region confirmed by coordinates, distance to the town centre) and store each run with its date, so the data quality trend is a KPI in its own right.
 - **One place for definitions:** keep them in the KPI dictionary, version them, and change the model, the dashboard and the dictionary together.
 - **Code in version control:** SQL, DAX and the Power Query code in Git (Power BI project format); separate development, test and production workspaces.
-- **Security:** keep the `UserAccess` table current, review it quarterly, and repeat tests T1–T12 after any change (`4_BI_Model/RLS_Design_and_Testing.md`).
 - **Data contract with the owner:** dates in ISO format, decimal point, units documented, extraction date stamped, leavers and closed stores kept with their dates.
 - **Staffing dates:** measure staffing on an explicit date (the period end for comparison with period revenue, the reference date for the current gap) and keep a missing HR record blank, never zero.
 - **Alerts:** data-driven alerts in the Power BI Service for the status changes that matter, sent to the KPI owner.
@@ -69,8 +68,7 @@ The business actions 1–5 are defined in `1_Results/Business_Case.pdf` (page 4)
 | Days 1–60 | Action 2: review the 29 flagged stores, 20 first | They are low on both level and growth, so they are a place to start; their 29% of the decline is about what the rule itself produces | Regional managers, a checklist |
 | Days 1–60 | Action 3: find out why regular customers buy less often | 71% of the decline is outside the flagged stores | Purchase history per customer; a customer survey |
 | Days 31–60 | Run the monthly cycle twice and test the escalation path | Proves the runbook (sections 3–4) | Report owner |
-| Days 31–60 | Run the row-level security tests T1–T12 | Access must be proven before wider rollout | Power BI Service |
-| Days 30–90 | Action 4: check the staffing plan against workload | The plan follows area, not revenue or transactions; whether it should is untested | Workload data: transactions, opening hours, format, service time, footfall (questions 2 and 11) |
+| Days 30–90 | Action 4: check the staffing plan against workload | The plan follows area, not revenue or transactions; whether it should is untested | Workload data: transactions, opening hours, format, service time, footfall (questions 2 and 10) |
 | Days 60–90 | Action 5: explain the average transaction value, only if action 1 confirms current prices | About 69% of the real decline would then be unexplained | Item-level price and mix data; not in this extract |
 | Later | Customer identification experiment (section 7) | The +17% is probably selection bias, so it does not justify an investment now | Test and matched control stores, 8–12 weeks |
 | Later | Monthly instead of yearly readings; public data on competitors and local income | Timing, seasonality and differences between stores | Transactions data; public statistics |

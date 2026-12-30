@@ -50,7 +50,7 @@ Details: `3_Data_Quality/Data_Quality_Report.md`.
 | Data quality | 51 checks, 32 scored rules, 38 logged issues with a treatment each; store regions corrected from coordinates (`3_Data_Quality`) |
 | SQL | Staging, star schema, integrity gates and analytical queries, run end to end from the raw files (`2_Analysis/sql`) |
 | Analytical method | Decomposition of the decline, price adjustment under a stated assumption, 14 hypotheses of which 13 could be tested (`2_Analysis/Analysis_Evidence.xlsx`) |
-| BI design | Star-schema model, DAX measures, Power Query import, row-level security, KPI monitoring plan (`4_BI_Model`) |
+| BI design | Star-schema model, DAX measures, Power Query import, KPI monitoring plan (`4_BI_Model`) |
 | Communication | Business case, bilingual dashboard, Czech executive summary (`1_Results`) |
 
 ## Limits
@@ -58,7 +58,7 @@ Details: `3_Data_Quality/Data_Quality_Report.md`.
 - **The data is not from a real company,** so the results show the method, not a real market. It holds about one transaction per store per day, with no weekday or holiday pattern: trends and shares are safer than store totals.
 - **Associations, not causes:** the results show where to look. They do not prove why revenue fell.
 - **Real terms:** the −27.5% holds only if the recorded amounts are in current prices.
-- **Power BI:** the monitoring report is specified (model, DAX, Power Query, security) but not built. The access rules are tested in Python, not in Power BI.
+- **Power BI:** the monitoring report is specified (model, DAX, Power Query) but not built.
 
 ## How it was made
 
@@ -73,7 +73,7 @@ Each folder answers one question.
 | `1_Results` | What was found? | `Business_Case.pdf` (start here), `Dashboard_Interactive_Demo.html` (English and Czech), `Executive_Summary_CS.md`, `images/` (dashboard screenshot) |
 | `2_Analysis` | How was it computed? | `Analysis_Evidence.xlsx` (calculations, hypotheses, uncertainty), five SQL scripts, Python, tests, `run_sqlite.py` |
 | `3_Data_Quality` | Can the numbers be trusted? | `Data_Quality_Report.md` (start here), quality tracker, method audit, clarification questions, AI-augmented workflow and validation, `appendix/` (geodata, temporal audit) |
-| `4_BI_Model` | How is it built and run? | Data model, lineage, DAX, Power Query, security, data catalogue, KPI monitoring and roadmap; `README.md` is the build guide |
+| `4_BI_Model` | How is it built and run? | Data model, lineage, DAX, Power Query, data catalogue, KPI monitoring and roadmap; `README.md` is the build guide |
 | `5_Reference` | What went in, and what do the terms mean? | Terminology, data notes, CPI method and reference data (CSV); raw files are not included (they hold names, e-mails and birth dates) |
 
 ## Reading paths
@@ -81,7 +81,7 @@ Each folder answers one question.
 | Time and goal | Read |
 |---|---|
 | 5 minutes, the result | `1_Results/Business_Case.pdf` |
-| 15 minutes, explore | `1_Results/Dashboard_Interactive_Demo.html` (English and Czech; hover for details, click a store or region to open it; the *View as* selector previews row-level security) |
+| 15 minutes, explore | `1_Results/Dashboard_Interactive_Demo.html` (English and Czech; hover for details, click a store or region to open it) |
 | 30 minutes, the method | `4_BI_Model/Data_Model_Description.md`, `3_Data_Quality/Data_Quality_Report.md` |
 | Why these drivers and not others | `2_Analysis/Analysis_Evidence.xlsx`, sheet Hypotheses (tests, conclusions, data still needed) |
 | Verify a figure | `2_Analysis/Analysis_Evidence.xlsx`, then `2_Analysis/sql/04_Analytical_Queries.sql` |
@@ -98,7 +98,6 @@ python tests/test_date_validation.py                         # calendar controls
 python tests/test_integrity_and_joins.py                     # referential integrity & join-multiplication guard tests
 python tests/test_period_and_flag.py                         # period completeness, review flag equivalence, forecast guard
 python tests/test_reference_and_cpi.py                       # Power Query reference paths, CPI base year, SQL = Power Query CPI
-python tests/test_rls_logic.py                               # access file and row-level security logic (not Power BI itself)
 # add --data ../5_Reference/Source_Data to the last four to check the source-data expectations; otherwise generated test data is used
 ruff check . && ruff format --check .                        # code style (PEP 8), also run in CI
 

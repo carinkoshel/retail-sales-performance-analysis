@@ -66,4 +66,4 @@ The other 29 issues (formats, spelling, trailing spaces, missing values and mode
 
 ## 7. Where the details are
 
-`3_Data_Quality/Quality_Tracker.xlsx` (issue log, rules, validation checks, security tests, open questions) and `2_Analysis/sql/03_Data_Quality_Checks.sql`.
+`3_Data_Quality/Quality_Tracker.xlsx` (issue log, rules, validation checks, open questions) and `2_Analysis/sql/03_Data_Quality_Checks.sql`.

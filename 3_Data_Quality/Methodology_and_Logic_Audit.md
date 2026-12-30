@@ -44,7 +44,7 @@
 | Step | Status | Evidence or gap |
 |---|---|---|
 | Business understanding: question, decision, success measure | Partly | Question and deliverable defined; the success measure and the decision owner are not stated in one place |
-| Stakeholders and requirements | Partly | Roles are in the security design; no list of consumers with the question each one asks |
+| Stakeholders and requirements | Partly | No list of report consumers with the question each one asks |
 | Data gathering and inventory | Done | Nine files, formats, encodings, external CPI source with access date |
 | Lineage: source → table → measure | Done | `4_BI_Model/Data_Lineage.md` |
 | Profiling | Done | `01_Data_Inspection.sql`, data dictionary |
@@ -57,10 +57,10 @@
 | Validation and reproducibility | Done | SQL and Python; tests; CI. Packages listed in `2_Analysis/requirements.txt` |
 | Reporting and visualisation | Partly | HTML dashboard and PDF; the Power BI report is proposed, not built |
 | Deployment and refresh | Partly | Refresh logic and review-flag column designed; not run in Power BI |
-| Security and privacy | Partly | Data minimisation done; row-level security designed and its access logic simulated in Python; not implemented or tested in Power BI |
+| Privacy | Done | Names, e-mails and birth dates are not loaded into the model |
 | Monitoring and maintenance | Designed | `4_BI_Model/KPI_Monitoring_Guide.md`, freshness rule; not running |
 | Documentation and handover | Done | README, terminology, changelog, evidence workbooks |
-| Acceptance (user acceptance and sign-off) | Partly | Criteria in section 5; A7–A8 belong to the proposed Power BI monitoring report |
+| Acceptance (user acceptance and sign-off) | Partly | Criteria in section 5; A7 belongs to the proposed Power BI monitoring report |
 | Post-project review | Done | Lessons learned in the same file |
 
 ## 4. Status after the fixes
@@ -78,7 +78,7 @@
 | F14–F16 | Fixed | Two tests added to `python/uncertainty_check.py` and the sheet Uncertainty; wording of the share, the success measure of action 2 and the first step of action 3 changed in the business case, dashboard, summaries and KPI guide |
 | F9–F13 | Fixed | Queries Q15–Q19 added or replaced; business case, dashboard, summary and KPI guide rewritten around them; H14 added to the evidence workbook |
 
-Pending: the Power BI report and its reconciliation, and the security tests T1–T12.
+Pending: the Power BI report and its reconciliation.
 
 ## 5. Acceptance criteria
 
@@ -86,15 +86,14 @@ Pending: the Power BI report and its reconciliation, and the security tests T1�
 |---|---|---|---|
 | A1 | Every figure in the summary is reproduced by a query and a second method | `3_Data_Quality/AI_Augmented_Workflow_and_Validation.md`, section 3 | Met |
 | A2 | The pipeline runs from the source files to the figures in under 2 minutes with no manual step | `run_sqlite.py` (about 45 s) | Met |
-| A3 | All integrity, join and calendar gates return 0 and the five test suites pass | `2_Analysis/tests`; CI workflow | Met |
-| A4 | Each assumption has a question, an owner and a stated effect if wrong | `3_Data_Quality/Data_Owner_Questions.md` (11 questions) | Met |
+| A3 | All integrity, join and calendar gates return 0 and the four test suites pass | `2_Analysis/tests`; CI workflow | Met |
+| A4 | Each assumption has a question, an owner and a stated effect if wrong | `3_Data_Quality/Data_Owner_Questions.md` (10 questions) | Met |
 | A5 | Headline results are given with their conditions and intervals | `2_Analysis/Analysis_Evidence.xlsx`, sheet Uncertainty | Met |
 | A6 | Personal data (names, e-mails, birth dates) are not in the model | `4_BI_Model/Data_Model_Description.md` | Met |
 | A7 | The Power BI model matches the SQL totals (rows, revenue, headcount) | `2_Analysis/Analysis_Evidence.xlsx`, sheet Reconciliation | Pending, with the proposed Power BI monitoring report |
-| A8 | Row-level security tests T1–T12 pass in the Power BI Service | `4_BI_Model/RLS_Design_and_Testing.md` | Pending, with the proposed Power BI monitoring report |
-| A9 | Each open question has a working assumption and a stated effect if it differs (stakeholder clarification step) | `3_Data_Quality/Data_Owner_Questions.md` | Met |
+| A8 | Each open question has a working assumption and a stated effect if it differs (stakeholder clarification step) | `3_Data_Quality/Data_Owner_Questions.md` | Met |
 
-Sign-off: met for the analysis; A7–A8 belong to the proposed Power BI monitoring report.
+Sign-off: met for the analysis; A7 belongs to the proposed Power BI monitoring report.
 
 ## 6. Lessons learned
 

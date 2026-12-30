@@ -3,8 +3,8 @@
 // Purpose : Load the source CSV files with explicit settings and build the model tables.
 // Use     : Power BI Desktop -> Transform data -> New source -> Blank query -> Advanced editor.
 //           Create the parameter ProjectRoot, the two folder queries, the functions (ReadCsv, ReadReferenceCsv,
-//           CompletedYears, PercentileInc) and the shared queries (Stg_AddressRegion, Ref_CPI, Ref_Parameters,
-//           UserAccess) first, then one query per model table below.
+//           CompletedYears, PercentileInc) and the shared queries (Stg_AddressRegion, Ref_CPI, Ref_Parameters)
+//           first, then one query per model table below.
 // Status  : Static code only. This M code passed static tests, and its CPI, path and review-flag logic was re-implemented
 //           and tested in Python (2_Analysis/tests); it has NOT been run in Power BI Desktop.
 // Rules   : Same as 2_Analysis/sql/02_Data_Transformation.sql (the SQL views are the reference).
@@ -38,7 +38,7 @@ in
     Promoted
 
 // ---------- Function: ReadReferenceCsv (name the query "ReadReferenceCsv") - reference files in ReferenceFolder
-// Used for CPI_Czechia_2010_2021.csv, Region_Corrections.csv, Address_Region_Polygon_Check.csv and UserAccess.csv.
+// Used for CPI_Czechia_2010_2021.csv, Region_Corrections.csv and Address_Region_Polygon_Check.csv.
 (fileName as text) as table =>
 let
     Source   = Csv.Document(File.Contents(ReferenceFolder & fileName),
@@ -135,8 +135,8 @@ let
     Blank    = Table.ReplaceValue(InPeriod, "", null, Replacer.ReplaceValue, {"CustomerID"}),                          // anonymous transactions
     Ids      = Table.TransformColumnTypes(Blank, {{"TransactionID", Int64.Type}, {"StoreID", Int64.Type}, {"EmployeeID", Int64.Type}, {"CustomerID", Int64.Type}}),
     // CustomerKey carries the relationship to Dim_Customer: 0 = anonymous. CustomerID stays blank for anonymous transactions,
-    // so the measures Anonymous Share and ATV Uplift (ISBLANK on CustomerID) are unchanged. A blank key would make every
-    // anonymous transaction disappear for RLS users once Dim_Customer has a security filter (RLS removes the blank member).
+    // so the measures Anonymous Share and ATV Uplift (ISBLANK on CustomerID) are unchanged. The explicit key gives
+    // every transaction a customer row, so the anonymous group has a name in reports.
     Key      = Table.AddColumn(Ids, "CustomerKey", each if [CustomerID] = null then 0 else [CustomerID], Int64.Type)
 in
     Key
@@ -170,7 +170,7 @@ let
     WithAgg  = Table.ExpandTableColumn(Table.NestedJoin(Swap, {"StoreID"}, StoreAgg, {"StoreID"}, "Agg", JoinKind.LeftOuter), "Agg",
                                        {"TxAll", "Revenue2010", "Revenue2021"}),
     OpFlag   = Table.AddColumn(WithAgg, "IsOperating", each [TxAll] <> null and [TxAll] > 0, type logical),     // FALSE for Store 175
-    // Store performance columns computed at refresh across all operating stores (RLS cannot be removed in DAX).
+    // Store performance columns computed at refresh across all operating stores, so report filters cannot change the thresholds.
     RpM2     = Table.AddColumn(OpFlag, "RevenuePerM2_2021", each if [IsOperating] and [AreaM2] > 0 and [Revenue2021] <> null then [Revenue2021] / [AreaM2] else null, type number),
     Growth   = Table.AddColumn(RpM2, "Growth_2010_2021", each if [IsOperating] and [Revenue2010] <> null and [Revenue2010] > 0 and [Revenue2021] <> null then [Revenue2021] / [Revenue2010] - 1 else null, type number),
     Scored   = Table.SelectRows(Growth, each [RevenuePerM2_2021] <> null and [Growth_2010_2021] <> null),
@@ -219,31 +219,3 @@ let
     Final    = Table.Combine({WithKey, Anon})
 in
     Final
-
-// ---------- Query: Customer_Store (security bridge; hidden; one row per customer and store with at least one transaction)
-// Related Customer_Store[StoreID] -> Dim_Store[StoreID] (many-to-one, single direction), so the store filter of the role reaches it.
-// The Dim_Customer role filter looks up the permitted stores in it: a customer is visible only to users who may see a store where the customer bought.
-let
-    Pairs    = Table.SelectColumns(Table.SelectRows(Fact_Transactions, each [CustomerKey] <> 0), {"CustomerKey", "StoreID"}),
-    Distinct = Table.Distinct(Pairs)
-in
-    Distinct
-
-// ---------- Query: UserAccess (security mapping table for row-level security; hide it in report view)
-// Schema (5_Reference/UserAccess.csv, UTF-8, comma): UserPrincipalName (text, the sign-in name), AccessLevel (Executive | Region | Store),
-// Region (required when AccessLevel = Region, model spelling, e.g. "Jihočeský"), StoreID (required when AccessLevel = Store), Note.
-// One row = one grant; a user with several grants has several rows. The file in the repository holds fictional example.com users;
-// in production the table would come from a governed source (for example a security group export), not from a hand-edited CSV.
-// Rows that are not valid are dropped here, so a malformed grant gives no access (default deny); the test
-// 2_Analysis/tests/test_rls_logic.py rejects such rows before they reach the model.
-let
-    Raw      = ReadReferenceCsv("UserAccess.csv"),
-    Blanks   = Table.ReplaceValue(Raw, "", null, Replacer.ReplaceValue, {"Region", "StoreID"}),
-    Typed    = Table.TransformColumnTypes(Blanks, {{"UserPrincipalName", type text}, {"AccessLevel", type text}, {"Region", type nullable text}, {"StoreID", Int64.Type}}),
-    Clean    = Table.TransformColumns(Typed, {{"UserPrincipalName", each Text.Lower(Text.Trim(_)), type text}, {"AccessLevel", Text.Trim, type text}}),
-    Valid    = Table.SelectRows(Clean, each List.Contains({"Executive", "Region", "Store"}, [AccessLevel])
-                                       and ([AccessLevel] <> "Region" or [Region] <> null)
-                                       and ([AccessLevel] <> "Store" or [StoreID] <> null)),
-    Distinct = Table.Distinct(Table.SelectColumns(Valid, {"UserPrincipalName", "AccessLevel", "Region", "StoreID"}))
-in
-    Distinct
