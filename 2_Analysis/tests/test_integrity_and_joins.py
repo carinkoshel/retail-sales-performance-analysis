@@ -196,6 +196,10 @@ PLANTED = {
         "INSERT INTO raw_uctenka VALUES ('T20', '1', 'E1', '', '31.02.2015', '10,0', 'D')",
         {"I05"},
     ),
+    "amount with a thousands separator": (
+        "INSERT INTO raw_uctenka VALUES ('T20', '1', 'E1', '', '15.05.2015', '1.234,50', 'D')",
+        {"I11"},
+    ),
 }
 
 

@@ -153,6 +153,7 @@ UNION ALL SELECT 'I11', 'Amounts that are not a positive number',
        COUNT(*)
 FROM raw_uctenka
 WHERE TRIM(CASTKA) = '' OR TRIM(CASTKA) GLOB '*[^0-9.,]*' OR CAST(REPLACE(CASTKA, ',', '.') AS REAL) <= 0
+   OR LENGTH(CASTKA) - LENGTH(REPLACE(REPLACE(CASTKA, ',', ''), '.', '')) > 1   -- 1.234,50 would be read as 1.234
 UNION ALL SELECT 'I12', 'Rows left out of the fact table: difference from the documented number (v_param)',
        ABS((SELECT COUNT(*) FROM raw_uctenka) - (SELECT COUNT(*) FROM fact_transaction) - (SELECT excluded_rows FROM v_param))
 UNION ALL SELECT 'J01', 'Join row drift: stg_address vs raw_adresa',

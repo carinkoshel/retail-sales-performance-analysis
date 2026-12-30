@@ -94,4 +94,6 @@ python run_sqlite.py --data /tmp/demo_data --quiet        # SQL: cleaning, quali
 python python/analytics.py --data /tmp/demo_data          # Python: outliers, correlations, customer frequency
 ```
 
+Run the Python scripts only after the SQL run has passed: the controls do not stop them.
+
 With the source files in `5_Reference/Source_Data`, use that folder after `--data`; `pytest` accepts it too and then also checks the main published figures.
