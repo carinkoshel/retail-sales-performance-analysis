@@ -13,7 +13,7 @@
 | Scorecard | Eight KPIs with first reading (baseline), proposed target, status, trend and owner |
 | Priority Review List | The 29 stores meeting the review criteria (nine with the lowest revenue per m² shown), entry and exit rules, and a review record per store |
 | Data health | Data quality index, checks, and a refresh and reconciliation log |
-| Cadence and owners | Weekly, monthly, quarterly and annual routines, roles (RACI) and escalation |
+| Cadence and owners | Weekly, monthly, quarterly and annual routines, roles and escalation |
 
 ## 2. The KPI set
 

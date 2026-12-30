@@ -3,7 +3,7 @@
 -- Script  : 01_Data_Inspection.sql
 -- Purpose : Understand the raw data before any transformation.
 -- Input   : raw_* tables (the nine CSV files loaded as text, see run_sqlite.py)
--- Dialect : ANSI SQL; tested on SQLite 3.45 (see README for other engines)
+-- Dialect : SQLite; tested on version 3.45
 -- =====================================================================
 
 -- Q1 Row counts per source table (baseline for reconciliation)

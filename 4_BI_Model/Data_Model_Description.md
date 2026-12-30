@@ -6,11 +6,11 @@
 
 **Status** Proposal: designed, not built in Power BI. The same rules already run in SQL for the analysis.
 
-![Data model: source and proposed star schema](Data_Model.png)
+![Data model: proposed star schema](Data_Model.png)
 
 ## 1. From the source to the model
 
-The source was a snowflake of nine tables: a transactions table, stores, employees, customers, addresses, regions and two warehouse tables. A transaction reached its region only through three joins (transactions → stores → addresses → regions), customers had a second path to the same address table, and there was no date table. The proposed model is a star schema with one fact table, four dimensions, one reference table (CPI), one parameter table and one measure table.
+The nine source files hold transactions, stores, employees, customers, addresses, regions, two warehouse tables and a date file. A transaction reached its region only through three joins (transactions → stores → addresses → regions), customers had a second path to the same address table, and the date file covers only three days. The proposed model is a star schema with one fact table, four dimensions, one reference table (CPI), one parameter table and one measure table.
 
 | Model table | Type | One row = | Key | Built from (SQL view) |
 |---|---|---|---|---|
@@ -51,7 +51,7 @@ All relationships are one-to-many with single-direction filtering. Bidirectional
 
 ## 4. Where the details are
 
-- The ten proposed changes, with the reason for each: `4_BI_Model/Data_Catalogue.xlsx`, sheet Data Model.
+- The ten design decisions, with the reason for each: `4_BI_Model/Data_Catalogue.xlsx`, sheet Data Model.
 - Every column with its Czech source name: sheet Data Dictionary of the same workbook.
 - The transformation as code: `2_Analysis/sql/02_Data_Transformation.sql`.
 

@@ -13,4 +13,3 @@ The changes that mattered for the result or for how it can be used.
 | 7 | Share of the decline and purchase frequency added | The 29 stores hold 29% of the decline; purchases per customer −7.6% |
 | 8 | Selection rule tested on growth shuffled between stores | The 29 stores are a place to start; their money value is no longer reported |
 | 9 | Interactive dashboard: details on hover, zoom, reasons and questions for each store | No figure changed |
-| 10 | Scope reduced: row-level security, the forecast and six documents removed or merged | No figure changed |

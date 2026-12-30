@@ -8,11 +8,11 @@
 
 ## 1. Summary
 
-The data quality index was **94.8%** (unweighted mean of the seven dimension averages, 32 rules; weighting each rule equally instead gives 94.4%; severity is not weighted, so read it together with the issue counts below: 2 critical issues and 5 open). Reference integrity, validity and key uniqueness were clean. The lowest-performing dimension was accuracy (78.4%): about half of the transactions were dated before the hire date of the employee on them, and about half of the customer transactions before the customer's registration. **38 issues** were logged: 2 critical, 9 high, 14 medium and 13 low; 24 were resolved, 6 mitigated, 3 accepted and 5 remained open.
+The data quality index was **94.8%** (unweighted mean of the seven dimension averages, 32 rules; weighting each rule equally instead gives 94.4%; severity is not weighted, so read it together with the issue counts below: 1 critical issue and 5 open). Reference integrity, validity and key uniqueness were clean. The lowest-performing dimension was accuracy (78.4%): about half of the transactions were dated before the hire date of the employee on them, and about half of the customer transactions before the customer's registration. **27 issues** were logged: 1 critical, 9 high, 9 medium and 8 low; 13 were resolved, 6 mitigated, 3 accepted and 5 remained open.
 
 ## 2. Method
 
-Every source table was profiled, 44 validation checks were run on keys, completeness, ranges, consistency, business logic and coverage, and 32 scored rules were derived from them (`2_Analysis/sql/03_Data_Quality_Checks.sql`). A rule's pass rate is records passed divided by records tested. Thresholds were proposed by the analyst (completeness 95%, except 90% for the customer ID rule, which makes the dimension threshold 94.2%; validity 99%, uniqueness 99.9%, integrity 100%, consistency 98%, accuracy 95%, timeliness 95%) and need agreement with the data owner. Status: Green at or above the threshold, Amber up to 5 points below, Red further below.
+Every source table was profiled, 37 validation checks were run on keys, completeness, ranges, consistency, business logic and coverage, and 32 scored rules were derived from them (`2_Analysis/sql/03_Data_Quality_Checks.sql`). A rule's pass rate is records passed divided by records tested. Thresholds were proposed by the analyst (completeness 95%, except 90% for the customer ID rule, which makes the dimension threshold 94.2%; validity 99%, uniqueness 99.9%, integrity 100%, consistency 98%, accuracy 95%, timeliness 95%) and need agreement with the data owner. Status: Green at or above the threshold, Amber up to 5 points below, Red further below.
 
 ## 3. Results by dimension
 
@@ -33,16 +33,15 @@ The index is an average, so read it together with the lowest dimension (accuracy
 | Issue | Evidence | What was done |
 |---|---|---|
 | Decimal comma in amounts (critical) | 393,001 of 787,422 amounts (49.9%) | Imported with the Czech locale |
-| Report cards in the original model summed ID columns (critical) | `SUM` of `IDZAMESTNANEC` and `IDUCTENKA` | Rows are counted instead; the proposed model uses count measures |
 | Out-of-period transactions after the data period (high) | 4 rows dated 2023–2024 | Excluded and logged |
 | Partial last month (high) | October 2022 covered 9 days | Flagged; comparisons limited to 2010–2021 |
 | Leavers in the employee table (high) | 198 of 1,730 employees | Kept and flagged; only active headcount counted (13% inflation avoided) |
 | Transactions dated before the employee was hired (high) | 400,559 transactions (50.9%) | Analysis kept at store level |
 | Unit of the staffing plan unknown (high) | 62 vs 90 operating stores below plan, by headcount vs FTE | Assumed people; question raised |
 | Region from a town-name lookup (high) | 9 stores in the wrong region (5.3% of 2021 revenue); their coordinates were correct | Override table, confirmed by a spatial join to the official region boundaries (section 6) |
-| Personal data in the original model (high) | Names, e-mails, birth dates | Left out of the analysis tables and the proposed model; age band kept |
+| Personal data in the customer and employee files (high) | Names, e-mails, birth dates | Left out of the analysis tables; only age bands kept |
 
-The other 29 issues (formats, spelling, trailing spaces, missing values and model hygiene) are in `Quality_Tracker.xlsx`, sheet Issue log.
+The other 19 issues (formats, spelling, trailing spaces, missing values and unclear definitions) are in `Quality_Tracker.xlsx`, sheet Issue log.
 
 ### Conditions that were accepted
 
@@ -53,9 +52,9 @@ The other 29 issues (formats, spelling, trailing spaces, missing values and mode
 - Whether the amounts are in current or constant prices: the average transaction value was flat in current prices while consumer prices rose 24.7% (2010–2021; Czech Statistical Office, see `5_Reference/CPI_Source_and_Method.md`), which changes the main finding (see `1_Results/Business_Case.pdf`).
 - The unit of the planned headcount (people or FTE) and of the warehouse area.
 - Why transactions predated employee hire and customer registration dates, and what the 4 out-of-period transactions were.
-- Why 270 customers were registered before age 15 (E35).
-- Why transactions fall on public holidays when large stores are closed by law (E36).
-- Whether the extract is complete or a sample: about one transaction per store per day (E37).
+- Why 270 customers were registered before age 15 (E25).
+- Why transactions fall on public holidays when large stores are closed by law (E26).
+- Whether the extract is complete or a sample: about one transaction per store per day (E27).
 
 ## 6. Region check
 

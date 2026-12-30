@@ -32,7 +32,7 @@ Kraje, sezónnost, dny v týdnu, otevírací doba ani skupiny zákazníků pokle
 
 ## Spolehlivost a omezení
 
-- Před analýzou proběhlo 44 kontrol a 32 hodnocených pravidel (index kvality dat 94,8 %). Zaznamenáno bylo 38 problémů, 5 zůstává otevřených.
+- Před analýzou proběhlo 37 kontrol a 32 hodnocených pravidel (index kvality dat 94,8 %). Zaznamenáno bylo 27 problémů, 5 zůstává otevřených.
 - Zdrojem je devět souborů se 787 422 záznamy transakcí. Čtyři záznamy z let 2023–2024 byly vyřazeny, zbývá 787 418 transakcí. Souvislá data končí 9. 10. 2022, takže výsledky popisují toto období, ne současnost.
 - Data nepocházejí ze skutečné firmy, výsledky tedy ukazují postup, ne skutečný trh. Na prodejnu a den připadá asi jedna transakce a chybí týdenní i sváteční výkyvy. Trendy a podíly jsou spolehlivější než celkové tržby jednotlivých prodejen.
 - Zjištění jsou souvislosti, ne prokázané příčiny.

@@ -9,7 +9,7 @@
 --           dim_date, fact_transaction (indexed table), v_store_staffing, v_store_performance
 -- Rules   : see the comments at each view. Reference date 2022-09-30;
 --           the continuous data ends on 2022-10-09.
--- Dialect : ANSI SQL; SQLite date functions (PostgreSQL: to_date(x,'DD.MM.YYYY'))
+-- Dialect : SQLite
 -- =====================================================================
 
 CREATE INDEX IF NOT EXISTS ix_u_store    ON raw_uctenka(IDPRODEJNA);

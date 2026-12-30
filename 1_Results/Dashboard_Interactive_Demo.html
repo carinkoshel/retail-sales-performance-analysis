@@ -176,8 +176,8 @@ code{font-size:11px;background:var(--bg);padding:1px 4px;border-radius:3px}
 <script>
 const D=JSON.parse(document.getElementById('d').textContent);
 const CPI=[100.0,101.9,105.263,106.736,107.163,107.485,108.237,110.943,113.273,116.445,120.171,124.737];
-// v6 Data Quality & Temporal Integrity summary (32 scored rules across 7 dimensions; 38 logged issues)
-const DQ_RAW={idx:94.8,rules:32,checks:44,issues:38,dims:[
+// v6 Data Quality & Temporal Integrity summary (32 scored rules across 7 dimensions; 27 logged issues)
+const DQ_RAW={idx:94.8,rules:32,checks:37,issues:27,dims:[
   {k:'Completeness',k_cs:'Úplnost',v:93.2,th:94.2,st:'Amber',note_en:'40.3% of transactions lack a customer ID (kept & labelled anonymous)',note_cs:'40,3 % transakcí nemá ID zákazníka (ponecháno a označeno jako anonymní)'},
   {k:'Validity',k_cs:'Platnost',v:100.0,th:99.0,st:'Green',note_en:'4 out-of-period rows (2023–24) excluded; 49.9% decimal comma parsed; C01–C06 calendar checks pass (0 impossible dates)',note_cs:'4 řádky mimo období (2023–24) vyloučeny; 49,9 % desetinných čárek opraveno; kalendářní kontroly C01–C06 bez chyb'},
   {k:'Uniqueness',k_cs:'Jedinečnost',v:99.9,th:99.9,st:'Green',note_en:'All 6 primary keys 100% unique; 54 e-mails are shared by different customers (e-mails are not loaded: personal data)',note_cs:'Všech 6 primárních klíčů 100% jedinečných; 54 e-mailů sdílí různí zákazníci (e-maily se nenačítají: osobní údaje)'},
