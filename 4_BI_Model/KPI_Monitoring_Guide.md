@@ -1,6 +1,6 @@
 # KPI monitoring and roadmap
 
-**Purpose** Define how the findings are monitored after the analysis, and schedule the next steps (section 6).
+**Purpose** Define how the findings are monitored after the analysis, and schedule the next steps (section 5).
 
 **Audience** Head of retail, regional managers, BI lead, data owner.
 
@@ -47,16 +47,7 @@ Status rule: Green meets the target; Amber misses by at most 10% of the target (
 - No staffing alert on the plan alone: the plan follows floor area, so a store's gap is reviewed against workload once workload data exist (action 4). Watch a store whose anonymous transactions exceed 45% (an illustrative threshold).
 - A KPI red for two consecutive readings needs an action plan within 10 working days; red for four readings goes to the head of retail, who decides whether to change the target, the action or the owner.
 
-## 5. Technical guidance
-
-- **Automate the checks:** schedule the 32 rules, including the geodata rules (region confirmed by coordinates, distance to the town centre) and store each run with its date, so the data quality trend is a KPI in its own right.
-- **One place for definitions:** keep them in the KPI dictionary, version them, and change the model, the dashboard and the dictionary together.
-- **Code in version control:** SQL, DAX and the Power Query code in Git (Power BI project format); separate development, test and production workspaces.
-- **Data contract with the owner:** dates in ISO format, decimal point, units documented, extraction date stamped, leavers and closed stores kept with their dates.
-- **Staffing dates:** measure staffing on an explicit date (the period end for comparison with period revenue, the reference date for the current gap) and keep a missing HR record blank, never zero.
-- **Alerts:** data-driven alerts in the Power BI Service for the status changes that matter, sent to the KPI owner.
-
-## 6. Roadmap
+## 5. Roadmap
 
 The business actions 1–5 are defined in `1_Results/Business_Case.pdf` (page 4) and the dashboard; this roadmap schedules them together with the monitoring work. Each item appears once.
 
@@ -70,25 +61,12 @@ The business actions 1–5 are defined in `1_Results/Business_Case.pdf` (page 4)
 | Days 31–60 | Run the monthly cycle twice and test the escalation path | Proves the runbook (sections 3–4) | Report owner |
 | Days 30–90 | Action 4: check the staffing plan against workload | The plan follows area, not revenue or transactions; whether it should is untested | Workload data: transactions, opening hours, format, service time, footfall (questions 2 and 10) |
 | Days 60–90 | Action 5: explain the average transaction value, only if action 1 confirms current prices | About 69% of the real decline would then be unexplained | Item-level price and mix data; not in this extract |
-| Later | Customer identification experiment (section 7) | The +17% is probably selection bias, so it does not justify an investment now | Test and matched control stores, 8–12 weeks |
+| Later | Customer identification experiment | Identified customers spend about 17% more, but this is probably selection bias, so it does not justify an investment now | Test stores and similar control stores, 8–12 weeks, decision rule written before the start |
 | Later | Monthly instead of yearly readings; public data on competitors and local income | Timing, seasonality and differences between stores | Transactions data; public statistics |
 
-## 7. Designing the customer identification experiment
+## 6. Pitfalls
 
-1. **Unit and groups:** the store. Choose test stores and matched controls (same region, similar revenue per m² and growth before the test).
-2. **Baseline:** at least 12 months of history before the start; one fixed start date.
-3. **Run:** 8 to 12 weeks, with no other change in the test and control stores.
-4. **Measures:** primary: real average transaction value and share of transactions with a customer ID; guardrails: number of transactions and queue time.
-5. **Analysis:** difference in differences (test minus control, after minus before).
-6. **Sample size:** calculate it from the month-to-month variation of the average transaction value per store (a query on `fact_transaction`), not from a rule of thumb.
-7. **Decision rule:** written before the start. Watch for contamination between neighbouring stores and for customers choosing to identify themselves.
-
-## 8. Pitfalls
-
-- Comparing amounts across years without the price adjustment.
-- Changing a definition silently; treating a correlation as a cause.
-- Using the review flag as a rating of managers: it is a screening rule, not a conclusion.
-- Reading a recovery of the flagged stores as the effect of a review. Stores picked after a weak year tend to look better the next year without any action, so compare reviewed stores with similar flagged stores that have not been reviewed yet, on averages of several years.
-- Treating proposed targets as facts, or leaving an assumption undocumented.
-- Treating absolute `Revenue per m²` (`527–11,058`) as full physical store turnover without confirming sample coverage (`0.98` transactions/store/day in this extract).
-- Computing ages by dividing day differences by `365.25`; use completed calendar years so `29 Feb` birthdays increment on `1 Mar` in non-leap years.
+- The review flag is a screening rule, not a rating of a store or its manager.
+- Flagged stores tend to look better the next year without any action. Compare reviewed stores with similar flagged stores not yet reviewed, on averages of several years.
+- Do not compare amounts across years without stating the price basis.
+- Do not change a definition silently: change the model, the report and the KPI dictionary together.

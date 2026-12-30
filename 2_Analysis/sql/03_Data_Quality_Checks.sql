@@ -86,7 +86,7 @@ UNION ALL SELECT 'DQ28', 'Accuracy', 'Store has employees and transactions', COU
 FROM raw_prodejna p
 
 -- Q1 Accuracy against geography (DQ31-DQ32). A bounding-box test (coordinates inside the extreme points of Czechia) passes for every
--- address, so it is reported in 3_Data_Quality/appendix/Geodata_Check.md but not scored: a rule that cannot fail would only dilute the index.
+-- address, so it is not scored: a rule that cannot fail would only dilute the index.
 UNION ALL SELECT 'DQ31', 'Accuracy', 'Address within 30 km of the mean position of its town name', COUNT(*),
        SUM(CASE WHEN 111.2 * SQRT(POWER(lat - mlat, 2) + POWER(COS(RADIANS(lat)) * (lon - mlon), 2)) <= 30 THEN 1 ELSE 0 END)
 FROM (SELECT CAST(REPLACE(SOURADNICEX, ',', '.') AS REAL) AS lat, CAST(REPLACE(SOURADNICEY, ',', '.') AS REAL) AS lon,

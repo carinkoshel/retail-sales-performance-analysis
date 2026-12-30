@@ -22,11 +22,7 @@ The transactions are assumed to be recorded in current prices (a working assumpt
 | Role | Reference |
 |---|---|
 | **Primary** (the page checked) | Czech Statistical Office (ČSÚ). *Průměrná roční míra inflace v ČR v roce 2021 byla 3,8 %* (table of average annual inflation 2000–2021; updated 12 January 2022). https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38- |
-| Same publisher, time series | ČSÚ. *Inflace – druhy, definice, tabulky* (series from 1997), linked from the page above. https://csu.gov.cz/mira_inflace |
-| Second reading of the same series | ČSÚ. *Statistical Yearbook of the Czech Republic 2023*, inflation rate chart. https://www.czso.cz/documents/10180/227723252/32019823gr08.pdf |
 | **Independent cross-check** | OECD, Main Economic Indicators: Consumer Price Index, all items, Czech Republic, annual growth rate, via FRED series CPALTT01CZA657N. https://fred.stlouisfed.org/data/CPALTT01CZA657N |
-
-The ČSÚ measure is the percentage change of the average CPI of the last 12 months against the average of the previous 12 months, based on a basket of about 700 products and services weighted by household consumption.
 
 ## 3. Values used
 
@@ -74,18 +70,10 @@ The price basis of the amounts is question 1 in `3_Data_Quality/Data_Owner_Quest
 
 The headline in every document states −9.6% as recorded and −27.5% as conditional on Scenario A.
 
-| Status | Item |
-|---|---|
-| Confirmed | Recorded amounts and their totals (787,418 transactions in the model); CPI values published by ČSÚ, cross-checked with OECD |
-| Working assumption | The amounts are in current prices (Scenario A) |
-| Signal against Scenario A | The size of transactions did not change between 2010 and 2021 in any decile (at most 0.8%; query Q18), although consumer prices rose 24.7%. This is unusual for amounts in current prices and does not settle the question |
-| Conditional result | Real revenue −27.5%, real average transaction value −19.9%, split 31% / 69%: valid only under the working assumption |
-| Open question | Price basis (clarification question 1); not answerable in this case study |
-
-The deflator in Scenario A is the all-items CPI; a food and goods index from ČSÚ would give a somewhat different level, but not a different direction, and it is not used.
+One signal speaks against scenario A: the size of transactions did not change between 2010 and 2021 in any decile (at most 0.8%; query `Q18`), although consumer prices rose 24.7%. This is unusual for amounts in current prices, but it does not settle the question.
 
 ## 7. Limitations
 
 - The CPI is a general consumer CPI, not the chain's own prices, which may have moved differently.
 - Annual averages ignore price changes inside a year.
-- The amounts (CZK) were assumed to be in current prices; this is question 1 for the data owner (`3_Data_Quality/Data_Owner_Questions.md`).
+- Price changes for food and goods can differ from the all-items index; a goods index would change the level of the result, not its direction.

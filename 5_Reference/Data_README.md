@@ -29,7 +29,7 @@ Formats: decimal comma, dates as text `dd.mm.yyyy`, Czech characters. A default 
 - **Source:** Czech Statistical Office (ČSÚ), *Průměrná roční míra inflace v ČR v roce 2021 byla 3,8 %* (updated 12 January 2022), https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38- ; cross-checked with OECD (via FRED CPALTT01CZA657N). Accessed 14 November 2026.
 - **Method, justification, cross-check and limits:** `CPI_Source_and_Method.md`.
 
-`Region_Corrections.csv` lists nine stores whose region from the town-name lookup contradicted their coordinates (identified in the geodata check, `3_Data_Quality/appendix/Geodata_Check.md`); the SQL view `ref_region_override` and the Power Query step apply it. `Address_Region_Polygon_Check.csv` lists the 858 addresses (21,000 tested) whose lookup region differs from the region of the official boundaries; the model uses the boundary region for these addresses (G7 in the geodata check; it holds address IDs and town names only).
+`Region_Corrections.csv` lists nine stores whose region from the town-name lookup contradicted their coordinates (see `3_Data_Quality/Data_Quality_Report.md`, section 6); the SQL view `ref_region_override` and the Power Query step apply it. `Address_Region_Polygon_Check.csv` lists the 858 addresses (21,000 tested) whose lookup region differs from the region of the official boundaries; the model uses the boundary region for these addresses (it holds address IDs and town names only).
 
 ## 2. Why the raw files are not in this folder
 

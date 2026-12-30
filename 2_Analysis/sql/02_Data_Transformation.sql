@@ -78,8 +78,8 @@ LEFT JOIN ref_address_region pg ON pg.address_id = a.IDADRESA;
 
 -- Region corrections for stores. The ObecKraj lookup holds one row per town name, but Czech town names repeat across
 -- regions, so nine stores received the region of a different town with the same name. The coordinates of these stores
--- lie within 3 km of the real town. Evidence and list: 5_Reference/Region_Corrections.csv, 3_Data_Quality/appendix/Geodata_Check.md.
--- The spatial join to the official region boundaries (check G7) confirms these nine and is applied to all addresses above.
+-- lie within 3 km of the real town. Evidence and list: 5_Reference/Region_Corrections.csv, 3_Data_Quality/Data_Quality_Report.md (section 6).
+-- The spatial join to the official region boundaries confirms these nine and is applied to all addresses above.
 DROP VIEW IF EXISTS ref_region_override;
 CREATE VIEW ref_region_override AS
 SELECT column1 AS store_id, column2 AS region_corrected FROM (VALUES

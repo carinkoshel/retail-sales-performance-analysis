@@ -8,7 +8,7 @@
 
 ## 1. Summary
 
-The data quality index was **94.8%** (unweighted mean of the seven dimension averages, 32 rules; weighting each rule equally instead gives 94.4%; severity is not weighted, so read it together with the issue counts below: 2 critical issues and 5 open). Reference integrity, validity and key uniqueness were clean. The lowest-performing dimension was accuracy (78.4%): about half of the transactions were dated before the hire date of the employee on them, and about half of the customer transactions before the customer's registration. **38 issues** were logged: 2 critical, 9 high, 14 medium and 13 low; 24 were resolved, 6 mitigated, 3 accepted and 5 remained open. A date validation and temporal integrity audit (`appendix/Temporal_Audit.md`) added four of them (E35–E38): implausible registration ages, transactions on legally closed days, a possibly sampled extract, and a date rule that checked the format but not calendar validity.
+The data quality index was **94.8%** (unweighted mean of the seven dimension averages, 32 rules; weighting each rule equally instead gives 94.4%; severity is not weighted, so read it together with the issue counts below: 2 critical issues and 5 open). Reference integrity, validity and key uniqueness were clean. The lowest-performing dimension was accuracy (78.4%): about half of the transactions were dated before the hire date of the employee on them, and about half of the customer transactions before the customer's registration. **38 issues** were logged: 2 critical, 9 high, 14 medium and 13 low; 24 were resolved, 6 mitigated, 3 accepted and 5 remained open.
 
 ## 2. Method
 
@@ -26,7 +26,7 @@ Every source table was profiled, 51 validation checks were run on keys, complete
 | Accuracy | 5 | 78.4% | Red | Customer transaction on or after registration date (49.0%) |
 | Timeliness | 2 | 100.0% | Green | none |
 
-**Change from the first version (index 91.3%).** The timeliness rule had measured coverage against a hardcoded reporting month (2026-10) instead of the extract period, so it scored 87.9% and understated the index; it now uses the extract period from the parameters, and the age of the extract is reported separately as freshness (1,497 days at 14 November 2026) and is not scored. Two geodata rules were added to Accuracy (address within 30 km of its town name: 141 of 21,000 fail; store region confirmed by its coordinates: 9 of 175 fail). The rise of the index is therefore a correction of the method, not an improvement of the data. Because the index is an unweighted mean, rules that pass raise it: read it together with the lowest dimension (accuracy, 78.4%).
+The index is an average, so read it together with the lowest dimension (accuracy). The age of the extract is reported separately and is not scored.
 
 ## 4. The issues that changed the answer
 
@@ -39,12 +39,12 @@ Every source table was profiled, 51 validation checks were run on keys, complete
 | Leavers in the employee table (high) | 198 of 1,730 employees | Kept and flagged; only active headcount counted (13% inflation avoided) |
 | Transactions dated before the employee was hired (high) | 400,559 transactions (50.9%) | Analysis kept at store level |
 | Unit of the staffing plan unknown (high) | 62 vs 90 operating stores below plan, by headcount vs FTE | Assumed people; question raised |
-| Region from a town-name lookup (high) | 9 stores in the wrong region (5.3% of 2021 revenue); their coordinates were correct | Override table, confirmed by a spatial join to the official region boundaries (`appendix/Geodata_Check.md`, G7); the join is recommended in production |
+| Region from a town-name lookup (high) | 9 stores in the wrong region (5.3% of 2021 revenue); their coordinates were correct | Override table, confirmed by a spatial join to the official region boundaries (section 6) |
 | Personal data in the model (high) | Names, e-mails, birth dates | Removed at import; age band kept |
 
 The other 29 issues (formats, spelling, trailing spaces, missing values and model hygiene) are in `Quality_Tracker.xlsx`, sheet Issue log.
 
-## 4a. Conditions that were accepted
+### Conditions that were accepted
 
 40.3% of transactions had no customer ID (kept and labelled anonymous), 119 customers had no address, and 32 addresses had no coordinates (31 used by 43 customers, 1 by a warehouse): none of them affected a store-level result.
 
@@ -57,13 +57,45 @@ The other 29 issues (formats, spelling, trailing spaces, missing values and mode
 - Why transactions fall on public holidays when large stores are closed by law (E36).
 - Whether the extract is complete or a sample: about one transaction per store per day (E37).
 
-## 6. Recommendations for the source system
+## 6. Region check
+
+The source gives each town name one region, but Czech town names repeat, so some addresses received the region of another town with the same name. All coordinates were compared with the official region boundaries (`2_Analysis/python/geo_region_check.py`).
+
+| Checked | Region differs from the boundary | What was done |
+|---|---|---|
+| 174 operating stores | 9 (5.3% of 2021 revenue) | Corrected (`5_Reference/Region_Corrections.csv`); all 174 then match |
+| 21,000 addresses with coordinates | 858 (4.09%) | Boundary region used (`5_Reference/Address_Region_Polygon_Check.csv`) |
+| 18,283 customers | 734 (4.01%) live at one of these addresses | Corrected through the address |
+
+The effect was on regional results only: growth in Pardubický changed from −14.7% to −8.0%, and in Plzeňský from −7.3% to −12.8%. Totals and the 29 flagged stores did not change. A first check against neighbouring addresses found nothing, because the neighbours carried the same wrong region: a lookup cannot be tested with data taken from the same lookup.
+
+## 7. Date check
+
+Every date was tested for being a real calendar date (controls C01–C06), because SQLite silently turns 31 February into 3 March. No impossible date was found. Then the dates were compared with each other (T01–T14, `2_Analysis/sql/05_Date_and_Temporal_Checks.sql`):
+
+| Check | Failed | Consequence |
+|---|---|---|
+| Transaction on or after the employee's hire date | 400,559 of 787,418 (50.9%) | No analysis per employee |
+| First transaction on or after the customer's registration | 16,905 of 17,549 customers (96.3%) | No analysis by length of membership |
+| Customer aged 15 or more at registration | 270 of 18,283 | Registration dates are not trusted |
+| No sales in stores above 200 m² on public holidays when they must close | 1,192 of 1,989 store-days (59.9%) | The dates show no real trading calendar |
+| Every operating store trades in every month 2010–2021 | 0 of 25,056 | 2010 and 2021 can be compared |
+
+Three rules follow from this check:
+
+- Ages are completed years, not days ÷ 365.25, which is wrong on and just after a birthday.
+- Staffing is compared with revenue on 31 December 2021, the last day of the period. On that date 29 of 29 flagged stores and 43 of 145 other stores were below plan.
+- A store without employee records has a missing headcount, not zero.
+
+Closing days follow Act No. 223/2016 Coll.: https://www.epravo.cz/top/zakony/sbirka-zakonu/sb/2016/223
+
+## 8. Recommendations for the source system
 
 1. Export dates and numbers in one machine-readable format (ISO dates, decimal point) and document the unit of every measure column.
 2. Stamp each extract with its extraction date, so that a partial last period is visible.
 3. Validate that an employee is assigned to a transaction only within the employment period, and a customer only after registration.
 4. Keep leavers and closed stores in the extract with their dates, and enforce unique e-mails if they are used as identifiers.
 
-## 7. Where the details are
+## 9. Where the details are
 
 `3_Data_Quality/Quality_Tracker.xlsx` (issue log, rules, validation checks, open questions) and `2_Analysis/sql/03_Data_Quality_Checks.sql`.

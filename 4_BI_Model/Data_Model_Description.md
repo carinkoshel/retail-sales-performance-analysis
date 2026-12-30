@@ -15,7 +15,7 @@ The source was a snowflake of nine tables: a transactions table, stores, employe
 | Model table | Type | One row = | Key | Built from (SQL view) |
 |---|---|---|---|---|
 | `Fact_Transactions` | Fact | One transaction | `TransactionID` | `fact_transaction` |
-| `Dim_Store` | Dimension | One store | `StoreID` | `stg_store` (store + address + region; region corrected by coordinates for 9 stores, `ref_region_override`); the performance columns `Revenue2010`, `Revenue2021`, `RevenuePerM2_2021`, `Growth_2010_2021` and `ReviewFlag` are computed in Power Query (see section 5) |
+| `Dim_Store` | Dimension | One store | `StoreID` | `stg_store` (store + address + region; region corrected by coordinates for 9 stores, `ref_region_override`); the performance columns `Revenue2010`, `Revenue2021`, `RevenuePerM2_2021`, `Growth_2010_2021` and `ReviewFlag` are computed in Power Query (see section 6) |
 | `Dim_Customer` | Dimension | One customer, plus one row `CustomerKey` = 0 for anonymous transactions | `CustomerKey` | `stg_customer`; `RegistrationYear` only (no full dates) |
 | `Dim_Employee` | Dimension | One employee | `EmployeeID` | `stg_employee` |
 | `Dim_Date` | Dimension | One day | `Date` | calendar from 2010-01-01 to the end of the data year (`Year`, `Quarter`, `Month`), with `IsCompleteMonth` and `LastCompleteDate` derived from the last transaction date |
@@ -77,6 +77,23 @@ Why Power Query: Power BI reads the source CSV files, not the SQLite database, s
 
 The date table derives `LastCompleteDate` (the end of the last complete month, 2022-09-30) from the last transaction date, so it is not hardcoded. `Transactions YoY` is blank unless BOTH bounds are complete (`MIN(Dim_Date[Date])` is at least 12 months after the start of `Dim_Date` and `MAX(Dim_Date[Date]) <= LastCompleteDate`): the year 2022 and multi-year totals starting in 2010 return blank instead of partial or prior-less comparisons, while January–September 2022 compares cleanly with January–September 2021 (−2.8%).
 
-## 8. Referential integrity and join-multiplication protection
+## 8. Joins that must not lose or multiply rows
 
-`ObecKraj` (`Stg_AddressRegion` in M / `stg_address` in SQL) is deduplicated on trimmed lowercase `TownKey`, and its region is overridden by the boundary region from `Address_Region_Polygon_Check.csv` (`ref_address_region`; the lookup region is kept as `region_lookup`), `Region_Corrections.csv` is deduplicated on `store_id`, `Fact_Transactions` is bounded by both `DataStartDate` (`2010-01-01`) and `DataEndDate` (`2022-10-09`), and `03_Data_Quality_Checks.sql` (`Q3`: `I01–I07`, `J01–J05`) plus `tests/test_integrity_and_joins.py` verify zero orphan FKs and zero join row multiplication.
+Town names and store corrections are deduplicated before each join. The gates I01–I07 and J01–J05 in `03_Data_Quality_Checks.sql` stop the run if a key has no match or a join multiplies rows, and `tests/test_integrity_and_joins.py` tests the gates with planted errors.
+
+## 9. From source field to measure
+
+Column names in the source are in Czech; the full list is in `Data_Catalogue.xlsx`, sheet Data Dictionary.
+
+| Measure | Definition | Fields | Reproduced by |
+|---|---|---|---|
+| Revenue | Sum of `Amount` | `Uctenka.amount` | Q1; `analytics.py` |
+| Transactions | Count of rows | `Uctenka.transaction_id` | Q1 |
+| Average transaction value | Revenue ÷ Transactions | as above | Q2 |
+| Real Revenue | Revenue ÷ (`CPI2010` ÷ 100) | `Uctenka.amount`, `Ref_CPI` | Q2b |
+| Revenue per m² | Revenue 2021 ÷ `AreaM2`, operating stores | `Uctenka.amount`, `Prodejna.area` | Q3 |
+| Review flag | Revenue per m² in the bottom quartile and growth 2010 → 2021 at or below the median | as above | `v_store_performance`; Power Query column; `test_period_and_flag.py` |
+| Active Headcount | Employees hired and not left on the date | `zamestnanec.hire_date`, `leave_date` | Q5; `v_store_staffing` |
+| Staffing Gap | Planned headcount − Active Headcount | `Prodejna.plan`, as above | Q5 |
+| Purchases per Customer | Transactions with a customer ID ÷ buying customers | `Uctenka.customer_id` | Q17; `analytics.py` |
+| Home-region share | Transactions of customers in the store's region ÷ transactions with a customer ID | `zakaznik.address`, `Prodejna.address`, regions | Q14 |

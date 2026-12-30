@@ -11,7 +11,6 @@
 | File | Content |
 |---|---|
 | `Data_Model_Description.md`, `Data_Model.png` | Star schema, relationships, design decisions |
-| `Data_Lineage.md` | Each model field traced to its source column and transformation |
 | `DAX_Measures.md` | Measures with expected values for verification |
 | `Data_Catalogue.xlsx` | Sources, data dictionary, KPI dictionary |
 | `KPI_Monitoring_Guide.md` | KPI set, monthly runbook, alert rules and the roadmap |

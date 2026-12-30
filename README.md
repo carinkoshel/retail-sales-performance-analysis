@@ -69,7 +69,7 @@ This follows the GDPR principle of data minimisation: keep only what the questio
 
 ## How it was made
 
-The analyst developed the analytical approach, defined the KPIs and hypotheses, interpreted the findings and validated every figure with a second method, using an AI assistant for the code implementation and documentation drafting. Roles and cross-validation controls: `3_Data_Quality/AI_Augmented_Workflow_and_Validation.md`.
+The analyst developed the analytical approach, defined the KPIs and hypotheses, interpreted the findings and checked the main figures with a second method, using an AI assistant for the code implementation and documentation drafting. Roles, checks and mistakes found: `3_Data_Quality/How_the_Work_Was_Checked.md`.
 
 ## What is in this folder
 
@@ -79,9 +79,9 @@ Each folder answers one question.
 |---|---|---|
 | `1_Results` | What was found? | `Business_Case.pdf` (start here), `Dashboard_Interactive_Demo.html` (English and Czech), `Executive_Summary_CS.md`, `images/` (dashboard screenshot) |
 | `2_Analysis` | How was it computed? | `Analysis_Evidence.xlsx` (calculations, hypotheses, uncertainty), five SQL scripts, Python, tests, `run_sqlite.py` |
-| `3_Data_Quality` | Can the numbers be trusted? | `Data_Quality_Report.md` (start here), quality tracker, method audit, clarification questions, AI-augmented workflow and validation, `appendix/` (geodata, temporal audit) |
-| `4_BI_Model` | How is it built and run? | Data model, lineage, DAX, Power Query, data catalogue, KPI monitoring and roadmap; `README.md` is the build guide |
-| `5_Reference` | What went in, and what do the terms mean? | Terminology, data notes, CPI method and reference data (CSV); source files are not included (see Personal data) |
+| `3_Data_Quality` | Can the numbers be trusted? | `Data_Quality_Report.md` (start here), issue log (`Quality_Tracker.xlsx`), questions to the data owner, `How_the_Work_Was_Checked.md` |
+| `4_BI_Model` | How is it built and run? | Data model, DAX, Power Query, data catalogue with KPI definitions, KPI monitoring and roadmap; `README.md` is the build guide |
+| `5_Reference` | What went in? | Data notes, CPI method and reference data (CSV); source files are not included (see Personal data) |
 
 ## Reproduce
 
