@@ -21,7 +21,7 @@
 // AnalysisYear    = 2021   (last complete year of the comparison)
 
 // ---------- Folder queries (disable load). Both are derived from ProjectRoot, so the documented folder structure is the contract:
-//   SourceFolder    = ProjectRoot & "5_Reference\Source_Data\"   the nine source CSV files (not in the repository: personal data)
+//   SourceFolder    = ProjectRoot & "5_Reference\Source_Data\"   the nine source CSV files (not in the repository: treated like real personal data)
 //   ReferenceFolder = ProjectRoot & "5_Reference\"                reference files kept in the repository
 // Query "SourceFolder":
 let Folder = ProjectRoot & "5_Reference\Source_Data\" in Folder

@@ -1,16 +1,14 @@
-"""Tests for referential integrity gates (I01-I07), join-multiplication invariants (J01-J05),
-and static BI/M structural guards.
+"""Referential integrity (I01-I07), join multiplication (J01-J05) and guards on the Power BI code.
 
-Exercises both a clean fixture (including a duplicate case-colliding ObecKraj town key to prove
-stg_address deduplication prevents join multiplication) and a dirty fixture (orphan FKs, out-of-range
-transaction dates, missing town lookup, and duplicate override keys).
-
-Run: python tests/test_integrity_and_joins.py   (exit code 1 on any failed check)
+The clean fixture holds a town that appears twice with different capitals, to prove that
+the address table is deduplicated before the join. The dirty fixture holds orphan keys, a date out of range,
+a town missing from the lookup and duplicate override rows.
 """
 
 import os
 import sqlite3
-import sys
+
+import pytest
 
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.abspath(os.path.join(here, "..", ".."))
@@ -120,90 +118,49 @@ def build_base_db(con, dirty=False, polygon=False):
         con.execute(stmt)
 
 
-ok = True
-q3_stmt = [s for s in statements(sql_03) if "'I01'" in s][0]
+CONTROLS = [f"I0{i}" for i in range(1, 8)] + [f"J0{i}" for i in range(1, 6)]
 
-# 1. Clean path (with duplicate case-colliding ObecKraj row: stg_address must STILL preserve raw_adresa row count)
-c_clean = sqlite3.connect(":memory:")
-build_base_db(c_clean, dirty=False)
-got_clean = {r[0]: r[2] for r in c_clean.execute(q3_stmt).fetchall()}
-# I03 must report 1 duplicate case-folded key in ObecKraj, while J01..J05 MUST ALL BE 0 thanks to stg_address deduplication!
-expected_clean = {
-    "I01": 0,
-    "I02": 0,
-    "I03": 1,
-    "I04": 0,
-    "I05": 0,
-    "I06": 0,
-    "I07": 0,
-    "J01": 0,
-    "J02": 0,
-    "J03": 0,
-    "J04": 0,
-    "J05": 0,
-}
-for k, exp in expected_clean.items():
-    good = got_clean.get(k) == exp
-    ok &= good
-    print(
-        f"clean {k}: got {got_clean.get(k)} (expected {exp}) -> {'PASS' if good else 'FAIL'}"
-    )
 
-# 2. Dirty path: orphan customer address (I01=1), missing town lookup (I02=1), duplicate ObecKraj (I03=1), orphan warehouse FK (I06=2)
-c_dirty = sqlite3.connect(":memory:")
-build_base_db(c_dirty, dirty=True)
-got_dirty = {r[0]: r[2] for r in c_dirty.execute(q3_stmt).fetchall()}
-expected_dirty = {
-    "I01": 1,
-    "I02": 1,
-    "I03": 1,
-    "I04": 0,
-    "I05": 0,
-    "I06": 2,
-    "I07": 0,
-    "J01": 0,
-    "J02": 0,
-    "J03": 0,
-    "J04": 0,
-    "J05": 0,
-}
-for k, exp in expected_dirty.items():
-    good = got_dirty.get(k) == exp
-    ok &= good
-    print(
-        f"dirty {k}: got {got_dirty.get(k)} (expected {exp}) -> {'PASS' if good else 'FAIL'}"
-    )
+def build(**kwargs):
+    con = sqlite3.connect(":memory:")
+    build_base_db(con, **kwargs)
+    return con
 
-# 2b. Boundary-region override: applied once per address (duplicate rows must not multiply), lookup region kept, I07 reports the duplicate
-c_poly = sqlite3.connect(":memory:")
-build_base_db(c_poly, polygon=True)
-reg = c_poly.execute(
-    "SELECT region, region_lookup FROM stg_address WHERE address_id = 'A2'"
-).fetchall()
-good_poly = reg == [("Vysočina", "Jihomoravský")]
-ok &= good_poly
-print(
-    f"polygon override: A2 region/lookup = {reg} (expected [('Vysočina', 'Jihomoravský')]) -> {'PASS' if good_poly else 'FAIL'}"
-)
-got_poly = {r[0]: r[2] for r in c_poly.execute(q3_stmt).fetchall()}
-good_i07 = (
-    got_poly.get("I07") == 1 and got_poly.get("J01") == 0 and got_poly.get("J03") == 0
-)
-ok &= good_i07
-print(
-    f"polygon override duplicate: I07 = {got_poly.get('I07')} (expected 1), J01 = {got_poly.get('J01')}, J03 = {got_poly.get('J03')} (expected 0) -> {'PASS' if good_i07 else 'FAIL'}"
-)
 
-# Assert pre-2010 date was filtered out by fact_transaction lower bound (5 rows expected in dirty fact_transaction? Wait: T5 was 2009 -> excluded, so T1..T4 kept = 4)
-n_dirty_fact = c_dirty.execute("SELECT COUNT(*) FROM fact_transaction").fetchone()[0]
-good_lb = n_dirty_fact == 4
-ok &= good_lb
-print(
-    f"fact_transaction lower/upper date bounds in dirty fixture: {n_dirty_fact} rows (expected 4) -> {'PASS' if good_lb else 'FAIL'}"
-)
+def failed_rows(con):
+    """Run the integrity query and return {control: number of failed rows}."""
+    query = [s for s in statements(sql_03) if "'I01'" in s][0]
+    return {r[0]: r[2] for r in con.execute(query)}
 
-# 3. Static guards on Power Query M & DAX
-checks = [
+
+def test_clean_data_reports_only_the_duplicate_town():
+    expected = dict.fromkeys(CONTROLS, 0) | {"I03": 1}
+    assert failed_rows(build()) == expected
+
+
+def test_dirty_data_reports_every_planted_error():
+    expected = dict.fromkeys(CONTROLS, 0) | {"I01": 1, "I02": 1, "I03": 1, "I06": 2}
+    assert failed_rows(build(dirty=True)) == expected
+
+
+def test_region_override_is_applied_once_per_address():
+    con = build(polygon=True)
+    region = con.execute(
+        "SELECT region, region_lookup FROM stg_address WHERE address_id = 'A2'"
+    ).fetchall()
+    assert region == [("Vysočina", "Jihomoravský")]
+    found = failed_rows(con)
+    assert (found["I07"], found["J01"], found["J03"]) == (1, 0, 0)
+
+
+def test_transactions_outside_the_analysis_period_are_excluded():
+    # T5 (2009) and T6 (2023) are outside the period, T1-T4 stay
+    count = build(dirty=True).execute("SELECT COUNT(*) FROM fact_transaction")
+    assert count.fetchone()[0] == 4
+
+
+# Text checks: the M and DAX code cannot be run here, so only the presence of each rule is tested
+STATIC_CHECKS = [
     ("Ref_CPI query present in Power_Query_Import.m", "Query: Ref_CPI" in pq_m),
     (
         "Ref_Parameters table present in Power_Query_Import.m",
@@ -242,8 +199,10 @@ checks = [
         "MinPriorSupported" in dax_md,
     ),
 ]
-for label, cond in checks:
-    ok &= cond
-    print(f"static {label}: {'PASS' if cond else 'FAIL'}")
 
-sys.exit(0 if ok else 1)
+
+@pytest.mark.parametrize(
+    "label, found", STATIC_CHECKS, ids=[c[0] for c in STATIC_CHECKS]
+)
+def test_power_bi_code_contains(label, found):
+    assert found, label

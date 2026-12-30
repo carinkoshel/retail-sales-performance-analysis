@@ -33,7 +33,7 @@ Formats: decimal comma, dates as text `dd.mm.yyyy`, Czech characters. A default 
 
 ## 2. Why the raw files are not in this folder
 
-`zakaznik.csv` and `zamestnanec.csv` contain names, e-mail addresses and birth dates. They were therefore not copied here; the scripts read them from a local `5_Reference/Source_Data/` folder that each user fills from the original source. The model itself contains no direct identifiers.
+This is practice data, not data from a real company, but `zakaznik.csv` and `zamestnanec.csv` hold names, e-mails and birth dates, so they are treated like real personal data and not published. The scripts read them from a local `5_Reference/Source_Data/` folder that each user fills from the original source. The model holds no names, e-mails or birth dates.
 
 ## 3. Limits of the data
 

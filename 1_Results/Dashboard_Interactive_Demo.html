@@ -279,8 +279,6 @@ en:{
   wf_2010:'2010 Base',wf_vol:'Transactions',wf_prc:'ATV',wf_2021:'2021 Actual',
   bar_t:'Annual Transaction Volume (2010–2021, count)',
   bar_s:'<b>What it shows:</b> Stable plateau during 2010–2014 (~64k/yr), followed by 7 consecutive annual drops starting in 2015 (steepest in 2019: −3.4%).',
-  fc_btn:'Overlay 2022–2024 OLS trajectory',
-  fc_note:'<b>Method note:</b> Dashed bars project the 2015–2021 linear trend (OLS, R² = 0.965) with an 80% prediction interval to illustrate momentum only; it is not a forecast target. Exploratory, not a reliable business forecast: seven yearly points, no drivers.',
   idx_t:'Indexed Divergence (2010 = 100): Transactions, Revenue & ATV',
   idx_s:'<b>How to read:</b> every line starts at 100 in 2010, so counts and amounts can be compared on one scale. The axis does not start at zero.',
   s_rec:'Transactions',s_rev_r:'Revenue (2010 prices)',s_rev_n:'Revenue (as recorded)',s_avg_r:'Real ATV (2010 prices)',s_avg_n:'ATV (as recorded)',
@@ -400,8 +398,6 @@ cs:{
   wf_2010:'Základ 2010',wf_vol:'Transakce',wf_prc:'ATV',wf_2021:'Skutečnost 2021',
   bar_t:'Roční objem transakcí (2010–2021, počet)',
   bar_s:'<b>Co ukazuje:</b> Stabilní plató 2010–2014 (~64 tis./rok), od roku 2015 sedm nepřetržitých ročních poklesů v řadě (nejprudší v roce 2019: −3,4 %).',
-  fc_btn:'Zobrazit OLS projekci 2022–2024',
-  fc_note:'<b>Poznámka k metodě:</b> Čárkované sloupce promítají lineární trend 2015–2021 (OLS, R² = 0,965) s 80% predikčním intervalem pro ilustraci dynamiky; nejde o cíl ani rozpočet. Jde o průzkumný odhad, nikoli spolehlivou obchodní prognózu: sedm ročních bodů, žádné faktory.',
   idx_t:'Indexovaný vývoj (2010 = 100): Transakce, Tržby a ATV',
   idx_s:'<b>Jak číst:</b> všechny řady začínají v roce 2010 na hodnotě 100, takže lze porovnat počty i částky. Osa nezačíná nulou.',
   s_rec:'Transakce',s_rev_r:'Tržby (ceny 2010)',s_rev_n:'Tržby (zaznamenané)',s_avg_r:'Reálné ATV (ceny 2010)',s_avg_n:'ATV (zaznamenané)',
@@ -480,7 +476,7 @@ cs:{
 }};
 
 let lang='en';
-const st={tab:'overview',mode:'all',val:'',real:false,fc:false,storeView:'quad',metric:'growth',sel:null,showAllFlagged:false,zoom:{},grp:'',show:null};
+const st={tab:'overview',mode:'all',val:'',real:false,storeView:'quad',metric:'growth',sel:null,showAllFlagged:false,zoom:{},grp:'',show:null};
 const $=q=>document.querySelector(q);
 const t=(k,...a)=>{const v=L[lang][k]!==undefined?L[lang][k]:L.en[k];return typeof v==='function'?v(...a):v};
 const dec=(x,d=1)=>{const s=x.toFixed(d);return lang==='cs'?s.replace('.',','):s};
@@ -518,14 +514,6 @@ function storeTip(s){
 // Customers with an ID, whole chain, per year 2010-2021: purchases and buying customers (SQL Q17)
 const CUP=[38274,38137,37945,38200,38141,37688,37444,36893,36592,35225,35068,34507],CUB=[15519,15540,15541,15560,15619,15560,15433,15393,15341,15182,15168,15147];
 const tg=s=>(s.flag?`<span class="tag"${tt(TERM[s.start?'start':'rev']())}>${t(s.start?'tg_s':'tg_r')}</span> `:'')+(s.an?`<span class="tag a"${tt(TERM.an())}>${t('tg_o')}</span>`:'');
-
-function olsSeries(v){
-  const xs=[5,6,7,8,9,10,11],ys=xs.map(i=>v[i]),n=7,mx=8,my=ys.reduce((a,b)=>a+b)/n;
-  let sxx=0,sxy=0;xs.forEach((x,k)=>{sxx+=(x-mx)**2;sxy+=(x-mx)*(ys[k]-my)});
-  const b=sxy/sxx,a=my-b*mx;let ss=0;xs.forEach((x,k)=>ss+=(ys[k]-(a+b*x))**2);
-  const sd=Math.sqrt(ss/5);
-  return[12,13,14].map(x=>{const se=sd*Math.sqrt(1+1/n+(x-mx)**2/sxx),p=a+b*x;return{p,lo:p-1.476*se,hi:p+1.476*se}});
-}
 
 function waterfallSvg(r10,r21,dC,dAvg,share){
   const W=580,H=275,x0=56,x1=560,yTop=36,yBot=225,diff=r21-r10;
@@ -565,9 +553,9 @@ function waterfallSvg(r10,r21,dC,dAvg,share){
   return s+`</svg>`;
 }
 
-function barChartSvg(v,fc){
+function barChartSvg(v){
   const W=580,H=275,x0=50,x1=562,y0=225,h=188;
-  const all=v.concat(fc?fc.map(f=>f.hi):[]),ymax=nice(Math.max(...all)*1.16),n=v.length+(fc?fc.length:0),sl=(x1-x0)/n,bw=Math.min(28,sl*0.64),Y=a=>y0-a/ymax*h;
+  const ymax=nice(Math.max(...v)*1.16),n=v.length,sl=(x1-x0)/n,bw=Math.min(28,sl*0.64),Y=a=>y0-a/ymax*h;
   let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('bar_t')}">`;
   for(let i=0;i<=4;i++){const g=ymax*i/4;s+=`<line class="gl" x1="${x0}" x2="${x1}" y1="${Y(g)}" y2="${Y(g)}"/><text class="mt" x="${x0-8}" y="${Y(g)+4}" text-anchor="end">${abbr(g)}</text>`}
   v.forEach((a,i)=>{
@@ -580,11 +568,6 @@ function barChartSvg(v,fc){
   const xBreak=x0+5*sl;
   s+=`<line x1="${xBreak}" x2="${xBreak}" y1="16" y2="${y0}" stroke="var(--accx)" stroke-dasharray="3 3"/>`;
   s+=`<text x="${xBreak+4}" y="26" style="fill:var(--accx);font-size:10px;font-weight:700">${st.mode==='all'?c2('2015: decline starts','2015: začátek poklesu'):c2('2015: chain decline starts','2015: začátek poklesu řetězce')}</text>`;
-  if(fc)fc.forEach((f,j)=>{
-    const i=12+j,x=x0+i*sl+(sl-bw)/2,c=x+bw/2;
-    s+=`<rect x="${x}" y="${Y(f.p)}" width="${bw}" height="${y0-Y(f.p)}" style="fill:var(--acc);opacity:.30;stroke:var(--acc);stroke-dasharray:3 2"/>`;
-    s+=`<line class="ax" x1="${c}" x2="${c}" y1="${Y(f.lo)}" y2="${Y(f.hi)}"/><text class="mt bd" x="${c}" y="${Y(f.hi)-4}" text-anchor="middle" style="font-size:9px">${abbr(f.p)}</text><text class="mt" x="${c}" y="${y0+16}" text-anchor="middle" style="font-size:10px">${2022+j}F</text>`;
-  });
   return s+`</svg>`;
 }
 
@@ -722,7 +705,6 @@ function renderOverview(){
   const avg=rev.map((r,i)=>r/rec[i]);
   const dRev=rev[11]/rev[0]-1,dC=rec[11]/rec[0]-1,dAvg=avg[11]/avg[0]-1;
   const share=dRev<0&&dC<0&&dAvg<0?Math.max(0,Math.min(100,Math.round(Math.log(1+dC)/Math.log(1+dRev)*100))):Math.round(Math.log(1+dC)/Math.log(1+dRev)*100)||0;
-  const fc=(st.fc&&rec[0]>200)?olsSeries(rec):null;
   const who=st.mode==='store'?l[0].name:st.val;
   const head=st.mode==='all'?(R?t('ov_h_all',pct(dRev).replace(/^[−+]/,''),share):t('ov_h_all_n',pct(dRev).replace(/^[−+]/,''),pct(dC),pct(dAvg))):t('ov_h_sc',who,pct(dC),pct(dAvg));
 
@@ -745,10 +727,8 @@ function renderOverview(){
       <div class="pn s6">
         <div class="pn-head">
           <div><div class="ct">${t('bar_t')}${st.mode==='all'?info(t('bar_s')):''}</div></div>
-          <label class="pill-toggle"><input type="checkbox" id="fc" ${st.fc?'checked':''}> ${t('fc_btn')}</label>
         </div>
-        ${barChartSvg(rec,fc)}
-        ${fc?`<div class="note">${t('fc_note')}</div>`:''}
+        ${barChartSvg(rec)}
       </div>
       <div class="pn s12">
         <div class="pn-head"><div><div class="ct">${t('idx_t')}${info(t('idx_s'))}</div><div class="cs">${c2('The axis does not start at zero.','Osa nezačíná nulou.')}</div></div></div>
@@ -1234,7 +1214,6 @@ document.addEventListener('change',e=>{
   if(e.target.id==='scopeMode'){st.mode=e.target.value;st.sel=null;renderScopeSelects();render()}
   else if(e.target.id==='scopeVal'){st.val=e.target.value;st.sel=null;render()}
   else if(e.target.id==='real'){st.real=e.target.checked;render()}
-  else if(e.target.id==='fc'){st.fc=e.target.checked;render()}
   else if(e.target.id==='metric'){st.metric=e.target.value;render()}
 });
 render();

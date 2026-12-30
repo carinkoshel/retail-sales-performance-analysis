@@ -42,23 +42,22 @@ Five problems that would have distorted the analysis:
 
 Details: `3_Data_Quality/Data_Quality_Report.md`.
 
-## What this project demonstrates
-
-| Capability | Evidence |
-|---|---|
-| Business framing | One question, a recommendation, and actions with proposed owners and measures (`1_Results/Business_Case.pdf`) |
-| Data quality | 51 checks, 32 scored rules, 38 logged issues with a treatment each; store regions corrected from coordinates (`3_Data_Quality`) |
-| SQL | Staging, star schema, integrity gates and analytical queries, run end to end from the raw files (`2_Analysis/sql`) |
-| Analytical method | Decomposition of the decline, price adjustment under a stated assumption, 14 hypotheses of which 13 could be tested (`2_Analysis/Analysis_Evidence.xlsx`) |
-| BI design | Star-schema model, DAX measures, Power Query import, KPI monitoring plan (`4_BI_Model`) |
-| Communication | Business case, bilingual dashboard, Czech executive summary (`1_Results`) |
-
 ## Limits
 
 - **The data is not from a real company,** so the results show the method, not a real market. It holds about one transaction per store per day, with no weekday or holiday pattern: trends and shares are safer than store totals.
 - **Associations, not causes:** the results show where to look. They do not prove why revenue fell.
 - **Real terms:** the −27.5% holds only if the recorded amounts are in current prices.
 - **Power BI:** the monitoring report is specified (model, DAX, Power Query) but not built.
+
+## Personal data
+
+This is practice data, not data from a real company. Two of the files contain names, e-mails and birth dates, so they are treated the way real personal data would be:
+
+- The source files are not published; the tests run on generated data.
+- Names and e-mails were used only to check for duplicates. They are not in the analysis tables.
+- Birth dates are used for age checks and age bands; only the age band is kept.
+
+This follows the GDPR principle of data minimisation: keep only what the question needs.
 
 ## How it was made
 
@@ -74,33 +73,19 @@ Each folder answers one question.
 | `2_Analysis` | How was it computed? | `Analysis_Evidence.xlsx` (calculations, hypotheses, uncertainty), five SQL scripts, Python, tests, `run_sqlite.py` |
 | `3_Data_Quality` | Can the numbers be trusted? | `Data_Quality_Report.md` (start here), quality tracker, method audit, clarification questions, AI-augmented workflow and validation, `appendix/` (geodata, temporal audit) |
 | `4_BI_Model` | How is it built and run? | Data model, lineage, DAX, Power Query, data catalogue, KPI monitoring and roadmap; `README.md` is the build guide |
-| `5_Reference` | What went in, and what do the terms mean? | Terminology, data notes, CPI method and reference data (CSV); raw files are not included (they hold names, e-mails and birth dates) |
-
-## Reading paths
-
-| Time and goal | Read |
-|---|---|
-| 5 minutes, the result | `1_Results/Business_Case.pdf` |
-| 15 minutes, explore | `1_Results/Dashboard_Interactive_Demo.html` (English and Czech; hover for details, click a store or region to open it) |
-| 30 minutes, the method | `4_BI_Model/Data_Model_Description.md`, `3_Data_Quality/Data_Quality_Report.md` |
-| Why these drivers and not others | `2_Analysis/Analysis_Evidence.xlsx`, sheet Hypotheses (tests, conclusions, data still needed) |
-| Verify a figure | `2_Analysis/Analysis_Evidence.xlsx`, then `2_Analysis/sql/04_Analytical_Queries.sql` |
-| Maintain the model | `4_BI_Model/DAX_Measures.md`, `4_BI_Model/Data_Catalogue.xlsx` |
+| `5_Reference` | What went in, and what do the terms mean? | Terminology, data notes, CPI method and reference data (CSV); source files are not included (see Personal data) |
 
 ## Reproduce
+
+The source files are not included. This runs everything on generated test data:
 
 ```
 cd 2_Analysis
 pip install -r requirements.txt
-python run_sqlite.py --data ../5_Reference/Source_Data        # inspection, transformation, 32 quality rules, integrity/join gates, analysis
-python python/analytics.py --data ../5_Reference/Source_Data   # outliers, correlations, customer frequency, supplementary forecast
-python tests/test_date_validation.py                         # calendar controls & completed-years age boundary tests
-python tests/test_integrity_and_joins.py                     # referential integrity & join-multiplication guard tests
-python tests/test_period_and_flag.py                         # period completeness, review flag equivalence, forecast guard
-python tests/test_reference_and_cpi.py                       # Power Query reference paths, CPI base year, SQL = Power Query CPI
-# add --data ../5_Reference/Source_Data to the last four to check the source-data expectations; otherwise generated test data is used
-ruff check . && ruff format --check .                        # code style (PEP 8), also run in CI
-
-# No raw CSVs locally? Generate a zero-PII demo dataset and run the full pipeline:
-python tests/make_demo_data.py --out /tmp/demo_data && python run_sqlite.py --data /tmp/demo_data --quiet && python python/analytics.py --data /tmp/demo_data
+python -m pytest tests                                    # all tests
+python tests/make_demo_data.py --out /tmp/demo_data       # generate test data
+python run_sqlite.py --data /tmp/demo_data --quiet        # SQL: cleaning, quality rules, analysis
+python python/analytics.py --data /tmp/demo_data          # Python: outliers, correlations, customer frequency
 ```
+
+With the source files in `5_Reference/Source_Data`, use that folder after `--data`; `pytest` accepts it too and then also checks the published figures.

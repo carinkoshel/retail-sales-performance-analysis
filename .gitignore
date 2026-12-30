@@ -1,4 +1,4 @@
-# Raw source files contain personal data (names, e-mails, birth dates): never commit them
+# Source files hold names, e-mails and birth dates, treated like real personal data: never commit them
 5_Reference/Source_Data/*
 !5_Reference/Source_Data/README.txt
 
@@ -16,6 +16,7 @@ __pycache__/
 *.pyc
 .venv/
 .ruff_cache/
+.pytest_cache/
 
 # OS and editors
 .DS_Store
