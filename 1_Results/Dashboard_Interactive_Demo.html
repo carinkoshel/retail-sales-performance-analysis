@@ -346,7 +346,7 @@ en:{
   // Governance & Roadmap
   q_gv:'Data Governance · Can management trust these numbers & what next?',
   gv_h:'How the data was checked, what is still open, and what to do next',
-  gv_sub:'The tool follows the use: a one-time analysis needs only HTML. A Power BI report is designed for regular use, but not built.',
+  gv_sub:'The tool follows the use: a one-time analysis needs only HTML. A Power BI report is proposed for regular use, but not built.',
   gv_arch_t:'Deliverables and method',
   gv_dq_t:'Data quality scorecard (94.8%, 31 rules)',
   gv_dq_s:'Accuracy is the weakest area (78.4%): about half of the transactions are dated before the hire date of the employee or the registration of the customer.',
@@ -354,7 +354,7 @@ en:{
   gv_fix_t:'Material Cleaning Decisions & Open Clarification Questions',
   gv_geo_t:'Region correction and signs that the data is generated',
   gv_geo_b:'<b>1) 9 Store Regions Fixed:</b> Coordinate checks confirmed <code>ObecKraj.csv</code> assigned 9 stores (5.3% of 2021 revenue) to the wrong region due to homonym towns; fixed via <code>Region_Corrections.csv</code> (confirmed with the official region boundaries: all 174 operating stores match; 858 of 21,000 tested addresses had a lookup region that differs from the boundary region, and 734 of 18,283 customers (4.0%) live at one of them; their regions are taken from the boundary file).<br><b>2) The data is probably generated:</b> amounts are spread evenly from 20 to a fixed maximum, half of the transactions are dated before the employee was hired, stores average <b>0.98 transactions a day</b>, and large stores sell on 2,311 of 3,825 store-days when the law closes them (Act No. 223/2016 Coll.). The results show the method, not a real market.',
-  gv_act_t:'Prioritised Management Action Plan (proposed; schedule: 4_BI_Model/KPI_Monitoring_Guide.md)',
+  gv_act_t:'Prioritised Management Action Plan (proposed)',
   gv_kt:'The checks removed known errors: decimal commas, former employees, out-of-period rows and nine wrong regions. They do not remove the open assumptions: the price basis and whether the extract is complete. Confirm the price basis first.'
 },
 cs:{
@@ -469,7 +469,7 @@ cs:{
   gv_fix_t:'Klíčová pravidla čištění a otevřené upřesňující otázky',
   gv_geo_t:'Oprava krajů a známky vygenerovaných dat',
   gv_geo_b:'<b>1) Opraveno 9 krajů prodejen:</b> Souřadnice odhalily, že <code>ObecKraj.csv</code> zařadilo 9 prodejen (5,3 % tržeb 2021) do jiného kraje kvůli shodným názvům obcí; opraveno tabulkou <code>Region_Corrections.csv</code> (potvrzeno oficiálními hranicemi krajů: všech 174 provozovaných prodejen sedí; u 858 z 21 000 testovaných adres se region z tabulky měst lišil od regionu podle hranic a bydlí na nich 734 z 18 283 zákazníků (4,0 %); použit je region z hraničního souboru).<br><b>2) Data byla zřejmě vygenerována:</b> částky jsou rozloženy rovnoměrně od 20 po pevné maximum, polovina transakcí předchází nástupu zaměstnance, na prodejnu připadá <b>0,98 transakce denně</b> a velké prodejny prodávají ve 2 311 z 3 825 dnů, kdy mají mít podle zákona zavřeno (zák. 223/2016 Sb.). Výsledky ukazují postup, ne skutečný trh.',
-  gv_act_t:'Prioritizovaný akční plán vedení (návrh; harmonogram: 4_BI_Model/KPI_Monitoring_Guide.md)',
+  gv_act_t:'Prioritizovaný akční plán vedení (návrh)',
   gv_kt:'Kontroly odstranily známé chyby: desetinné čárky, odešlé zaměstnance, řádky mimo období a devět chybných krajů. Neodstraňují otevřené předpoklady: cenovou bázi a to, zda je výpis úplný. Nejdřív je třeba potvrdit cenovou bázi.'
 }};
 
@@ -1013,7 +1013,7 @@ function renderGovernance(){
   ]:[
     ['<b>Decimal comma (49.9%)</b>','Imported with explicit <code>cs-CZ</code> locale; raw CSVs untouched','Resolved','g'],
     ['<b>Leavers (198 / 1,730)</b>','Flagged via <code>IsActive</code>; period-matched on <code>31 Dec 2021</code> against 2021 revenue (1,467 active)','Resolved','g'],
-    ['<b>4 out-of-period rows (2023–24)</b>','Excluded by explicit date rule in SQL & Power Query; logged in Quality Tracker','Resolved','g'],
+    ['<b>4 out-of-period rows (2023–24)</b>','Excluded by explicit date rule in SQL; logged in Quality Tracker','Resolved','g'],
     ['<b>9 store regions corrected</b>','Corrected via <code>Region_Corrections.csv</code> from coordinates (5.3% of revenue); confirmed by the spatial join to the official boundaries','Resolved','g'],
     ['<b>Price basis</b>','Assumed current prices; deflated via ČSÚ CPI (cross-checked with OECD)','Open, critical · Q1',''],
     ['<b>Plan unit and holidays</b>','Assumed headcount; Store 175 excluded; sales on closed holidays remain an open question (T11)','Assumption · Q2, Q8','']
@@ -1054,7 +1054,7 @@ function renderGovernance(){
       <div class="split-grid">
         <div class="split-card"><small>${lang==='cs'?'1. Hotovo: jednorázová analýza (tento report)':'1. Done: one-time analysis (this report)'}</small><b>HTML + SQL + Python</b><span>${lang==='cs'?'Nevyžaduje licenci; hlavní čísla lze zopakovat skripty v SQL a Pythonu.':'Needs no licence; the main figures can be reproduced with the SQL and Python scripts.'}</span></div>
         <div class="split-card"><small>${lang==='cs'?'2. Hotovo: kontrola metodiky':'2. Done: method check'}</small><b>${lang==='cs'?'Provedené opravy':'Corrections applied'}</b><span>${lang==='cs'?'Cenová úprava podle CPI, kraje prodejen podle souřadnic, kontroly, které při chybě zastaví výpočet, počet zaměstnanců k poslednímu dni období a přesný věk.':'CPI price adjustment, store regions from coordinates, controls that stop the run on an error, period-matched headcount and exact ages.'}</span></div>
-        <div class="split-card"><small>${lang==='cs'?'3. Návrh: měsíční KPI v Power BI':'3. Proposed: monthly KPIs in Power BI'}</small><b>${lang==='cs'?'Hvězdicové schéma + DAX':'Star schema + DAX'}</b><span>${lang==='cs'?'<code>Fact_Transactions</code> + 4 dimenze, ČSÚ CPI tabulka a DAX metriky.':'<code>Fact_Transactions</code> + 4 dimensions, ČSÚ CPI reference table and DAX measures.'}</span></div>
+        <div class="split-card"><small>${lang==='cs'?'3. Návrh: měsíční KPI v Power BI':'3. Proposed: monthly KPIs in Power BI'}</small><b>${lang==='cs'?'Hvězdicové schéma + 8 KPI':'Star schema + 8 KPIs'}</b><span>${lang==='cs'?'<code>Fact_Transactions</code> + 4 dimenze, tabulka inflace ČSÚ a návrh KPI s cíli; zatím nevytvořeno.':'<code>Fact_Transactions</code> + 4 dimensions, a ČSÚ inflation table and proposed KPIs with targets; not built.'}</span></div>
       </div>
     </div>
     <div class="grid">

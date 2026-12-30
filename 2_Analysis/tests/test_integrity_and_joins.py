@@ -1,4 +1,4 @@
-"""Integrity gates (I01-I12), join multiplication (J01-J05) and guards on the Power BI code.
+"""Integrity gates (I01-I12), join multiplication (J01-J05).
 
 The clean fixture holds a town that appears twice with different capitals, to prove that
 the address table is deduplicated before the join. The dirty fixture holds orphan keys, a date out of range,
@@ -14,18 +14,11 @@ import sys
 import pytest
 
 here = os.path.dirname(os.path.abspath(__file__))
-root = os.path.abspath(os.path.join(here, "..", ".."))
 sql_02 = open(
     os.path.join(here, "..", "sql", "02_Data_Transformation.sql"), encoding="utf-8"
 ).read()
 sql_03 = open(
     os.path.join(here, "..", "sql", "03_Data_Quality_Checks.sql"), encoding="utf-8"
-).read()
-pq_m = open(
-    os.path.join(root, "4_BI_Model", "Power_Query_Import.m"), encoding="utf-8"
-).read()
-dax_md = open(
-    os.path.join(root, "4_BI_Model", "DAX_Measures.md"), encoding="utf-8"
 ).read()
 
 
@@ -270,52 +263,3 @@ def test_transactions_outside_the_analysis_period_are_excluded():
         "SELECT COUNT(*) FROM fact_transaction WHERE transaction_id IN ('T1', 'T2', 'T3', 'T5', 'T6')"
     )
     assert count.fetchone()[0] == 3
-
-
-# Text checks: the M and DAX code cannot be run here, so only the presence of each rule is tested
-STATIC_CHECKS = [
-    ("Ref_CPI query present in Power_Query_Import.m", "Query: Ref_CPI" in pq_m),
-    (
-        "Ref_Parameters table present in Power_Query_Import.m",
-        "Query: Ref_Parameters" in pq_m,
-    ),
-    (
-        "Active Headcount at Period End reads Ref_Parameters",
-        "Ref_Parameters[AnalysisEndDate]" in dax_md,
-    ),
-    (
-        "Stg_AddressRegion deduplicates TownKey in M",
-        "Table.Distinct(Table.Sort(RegKey" in pq_m,
-    ),
-    (
-        "Dim_Store deduplicates Region_Corrections store_id in M",
-        'Table.Distinct(FixRaw, {"store_id"})' in pq_m,
-    ),
-    (
-        "CompletedYears null-guarded in M",
-        "if dob = null or refDate = null then null" in pq_m,
-    ),
-    (
-        "Revenue per m2 filters IsOperating in DAX",
-        "CALCULATE ( MAX ( Dim_Store[IsOperating] ) ) = TRUE ()" in dax_md,
-    ),
-    (
-        "Active Headcount filters IsOperating in DAX",
-        "Dim_Employee[IsActive] = TRUE (), Dim_Store[IsOperating] = TRUE ()" in dax_md,
-    ),
-    (
-        "Staffing Gap guards ISBLANK in DAX",
-        "IF ( ISBLANK ( [Active Headcount] ), BLANK ()" in dax_md,
-    ),
-    (
-        "Period Is Complete checks both lower and upper date bounds in DAX",
-        "MinPriorSupported" in dax_md,
-    ),
-]
-
-
-@pytest.mark.parametrize(
-    "label, found", STATIC_CHECKS, ids=[c[0] for c in STATIC_CHECKS]
-)
-def test_power_bi_code_contains(label, found):
-    assert found, label

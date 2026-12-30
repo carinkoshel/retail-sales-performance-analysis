@@ -52,7 +52,7 @@ The other 17 issues, all medium or low (formats, spelling, trailing spaces, miss
 
 ## 5. What remained open
 
-- Whether the amounts are in current or constant prices: the average transaction value was flat in current prices while consumer prices rose 24.7% (2010–2021; Czech Statistical Office, see `5_Reference/CPI_Source_and_Method.md`), which changes the main finding (E28, critical).
+- Whether the amounts are in current or constant prices: the average transaction value was flat in current prices while consumer prices rose 24.7% (2010–2021; Czech Statistical Office, see `5_Reference/Data_README.md`), which changes the main finding (E28, critical).
 - The unit of the planned headcount (people or FTE) and of the warehouse area.
 - Why transactions predated employee hire and customer registration dates, and what the 4 out-of-period transactions were.
 - Why 270 customers were registered before age 15 (E25).

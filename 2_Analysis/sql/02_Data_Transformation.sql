@@ -31,7 +31,7 @@ SELECT '2022-09-30' AS reference_date,       -- current-state snapshot (staffing
 
 -- Price deflator: average annual consumer price inflation (percent), Czech Statistical Office (CZSO/ČSÚ):
 -- https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38-  (accessed 2026-11-14); cross-checked with
--- OECD MEI via FRED CPALTT01CZA657N. Method and justification: 5_Reference/CPI_Source_and_Method.md
+-- OECD MEI via FRED CPALTT01CZA657N. Method and justification: 5_Reference/Data_README.md
 -- cpi_2010 = cumulative CPI, 2010 = 100; real amounts = nominal amount / cpi_2010 * 100 (2010 prices).
 DROP VIEW IF EXISTS ref_cpi;
 CREATE VIEW ref_cpi AS

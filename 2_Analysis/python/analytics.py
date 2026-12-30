@@ -99,7 +99,7 @@ def main():
         s.IDPRODEJNA.map(y.get(2010)),
         s.IDPRODEJNA.map(y.get(2021)),
     )
-    # Match SQL v_store_performance & Power Query Dim_Store: score only stores with positive area and both base/end-year revenue
+    # Match SQL v_store_performance: score only stores with positive area and both base/end-year revenue
     s = s[
         (s.area > 0) & s.rev10.notna() & (s.rev10 > 0) & s.rev21.notna()
     ].copy()  # 174 operating stores
@@ -145,7 +145,7 @@ def main():
 
     # real terms: revenue and average transaction value in 2010 prices.
     # Source: Czech Statistical Office (ČSÚ), average annual consumer price inflation, %:
-    # https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38-  (see 5_Reference/CPI_Source_and_Method.md)
+    # https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38-  (see 5_Reference/Data_README.md)
     # Valid only if the recorded amounts are in current prices (a working assumption).
     infl = [0.0, 1.9, 3.3, 1.4, 0.4, 0.3, 0.7, 2.5, 2.1, 2.8, 3.2, 3.8]  # 2010..2021
     # CPI with 2010 = 100, cumulated from the yearly rates

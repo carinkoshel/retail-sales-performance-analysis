@@ -13,7 +13,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SQL_DIR = os.path.join(HERE, "..", "sql")
 SQL_02 = os.path.join(SQL_DIR, "02_Data_Transformation.sql")
 SQL_05 = os.path.join(SQL_DIR, "05_Date_and_Temporal_Checks.sql")
-POWER_QUERY = os.path.join(HERE, "..", "..", "4_BI_Model", "Power_Query_Import.m")
 
 VALID = [
     "29.02.2020",
@@ -183,7 +182,7 @@ def test_store_without_employee_records_has_missing_headcount_not_zero():
     assert got == want
 
 
-@pytest.mark.parametrize("path", [SQL_02, SQL_05, POWER_QUERY], ids=os.path.basename)
+@pytest.mark.parametrize("path", [SQL_02, SQL_05], ids=os.path.basename)
 def test_no_age_is_calculated_as_days_divided_by_365_25(path):
     code = re.sub(r"(--|//)[^\n]*", "", read_text(path))
     assert "365.25" not in code

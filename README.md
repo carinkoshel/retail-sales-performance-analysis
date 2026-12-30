@@ -47,7 +47,7 @@ Details: `3_Data_Quality/Data_Quality_Report.md`.
 |---|---|---|
 | Questions to the data owner | 10 questions, each with a working assumption, so the analysis could continue without a data owner (`3_Data_Quality/Data_Owner_Questions.md`) | Answers replace the assumptions |
 | Query optimisation | The date checks had not finished after 25 minutes; with the transactions saved as an indexed table, the whole run takes about one minute (`2_Analysis/sql/02_Data_Transformation.sql`) | The refresh is fast enough to repeat |
-| Monitoring | The tool follows the use: a one-time analysis needs only HTML. A Power BI report is designed for regular use, but not built (`4_BI_Model/KPI_Monitoring_Guide.md`) | KPIs are refreshed and flagged stores reviewed every month |
+| Monitoring | The tool follows the use: a one-time analysis needs only HTML. A Power BI report is proposed for regular use, but not built (`4_BI_Model/KPI_Monitoring_Guide.md`) | KPIs are refreshed and flagged stores reviewed every month |
 
 ## Limits
 
@@ -67,7 +67,7 @@ This follows the GDPR principle of data minimisation: keep only what the questio
 
 ## How it was made
 
-The analyst chose the business question, reviewed the KPIs, hypotheses and findings, and decided what to use, with an AI assistant for proposals, code and documentation drafts. The main figures were checked with a test or a second method. Roles, checks and mistakes found: `3_Data_Quality/How_the_Work_Was_Checked.md`.
+The analyst chose the business question, reviewed the KPIs, hypotheses and findings, and decided what to use, with an AI assistant for proposals, code and documentation drafts. The assistant also ran the tests and the audits; the analyst decided which corrections to apply. A second AI tool reviewed the code and documents, and each of its findings was checked before use. The main figures were calculated in two ways or tested: [results checked with a second method](2_Analysis/README.md#results-checked-with-a-second-method).
 
 ## What is in this folder
 
@@ -76,10 +76,10 @@ Each folder answers one question.
 | Folder | Question | Contents |
 |---|---|---|
 | `1_Results` | What was found? | `Business_Case.pdf` (start here), `Dashboard_Interactive_Demo.html` (English and Czech), `Executive_Summary_CS.md`, `images/` (dashboard screenshot) |
-| `2_Analysis` | How was it computed? | `Analysis_Evidence.xlsx` (calculations, hypotheses, uncertainty), five SQL scripts, Python, tests, `run_sqlite.py` |
-| `3_Data_Quality` | Can the numbers be trusted? | `Data_Quality_Report.md` (start here), issue log (`Quality_Tracker.xlsx`), questions to the data owner, `How_the_Work_Was_Checked.md` |
-| `4_BI_Model` | How could it be monitored? | Design of the Power BI report (data model, DAX, Power Query, KPI guide with roadmap); data catalogue with KPI definitions; `README.md` is the build guide |
-| `5_Reference` | What went in? | Data notes, CPI method and reference data (CSV); source files are not included (see Personal data) |
+| `2_Analysis` | How was it computed? | `Analysis_Evidence.xlsx` (calculations, hypotheses, uncertainty), five SQL scripts, Python, tests, `run_sqlite.py`; `README.md` lists the results checked with a second method |
+| `3_Data_Quality` | Can the numbers be trusted? | `Data_Quality_Report.md` (start here), issue log (`Quality_Tracker.xlsx`), questions to the data owner |
+| `4_BI_Model` | How could it be monitored? | Proposal for monthly KPIs (`KPI_Monitoring_Guide.md`), picture of the proposed data model, data catalogue with KPI definitions |
+| `5_Reference` | What went in? | Data notes with the inflation source, and reference data (CSV); source files are not included (see Personal data) |
 
 ## Reproduce
 

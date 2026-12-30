@@ -41,4 +41,4 @@ Kraje, sezónnost, dny v týdnu, otevírací doba ani skupiny zákazníků pokle
 
 - Český statistický úřad: *Průměrná roční míra inflace v ČR v roce 2021 byla 3,8 %* (aktualizováno 12. 1. 2022), https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38- (použity roční míry 2011–2021; cenová hladina 2010 = 100 je dopočtena).
 - Kontrolní zdroj: OECD, Main Economic Indicators, přes FRED (CPALTT01CZA657N): rozdíl proti ČSÚ nejvýše 0,06 procentního bodu v kterémkoli roce.
-- Postup, zdůvodnění a omezení: `5_Reference/CPI_Source_and_Method.md`.
+- Vzorec, podmínka a omezení: `5_Reference/Data_README.md`.

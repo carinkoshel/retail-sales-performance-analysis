@@ -16,7 +16,7 @@ FROM (SELECT CAST(STRFTIME('%Y', transaction_date) AS INTEGER) AS year, COUNT(*)
 ORDER BY year;
 
 -- Q1b Year on year for a period of complete months only: January to the last complete month of the extract (September 2022),
---     compared with the same months of 2021. The whole of 2022 is not comparable because October is partial (see Transactions YoY in DAX).
+--     compared with the same months of 2021. The whole of 2022 is not comparable because October is partial.
 WITH p AS (SELECT SUBSTR(last_complete_month, 1, 4) || '-01-01' AS d0, DATE(last_complete_month || '-01', '+1 month', '-1 day') AS d1 FROM v_param)
 SELECT p.d0 || ' to ' || p.d1 AS period,
        (SELECT COUNT(*) FROM fact_transaction WHERE transaction_date BETWEEN p.d0 AND p.d1) AS transactions,
