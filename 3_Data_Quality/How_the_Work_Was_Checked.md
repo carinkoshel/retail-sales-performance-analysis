@@ -8,14 +8,14 @@
 
 ## 1. Roles
 
-The analyst reviewed the proposals and decided what to use. An AI assistant made the proposals, wrote the code, drafted the documents and ran the checks. There was no data owner: in a real company, that person would confirm the definitions. A result counted only when a test or a second method reproduced it.
+The analyst directed the work, reviewed the proposals and decided what to use, with an AI assistant for proposals, code, document drafts and running the checks. There was no data owner: in a real company, that person would confirm the definitions. A result counted only when a test or a second method reproduced it.
 
 | Area | Analyst | Use of the AI assistant |
 |---|---|---|
-| Question and scope | Chose the business question and the limits of the case; reviewed the hypotheses | Proposed questions and hypotheses |
-| KPIs, data model, rules | Reviewed the proposed definitions and decided which to use | Proposed the definitions; wrote the SQL, Python, DAX and Power Query |
-| Conclusions | Reviewed the drafted findings and decided what to keep | Ran the tests and drafted the findings as associations, not causes |
-| Reviews | Asked for the audits and decided which proposed fixes to apply | Carried out the audits and the fixes |
+| Question and scope | Chose the business question and the limits of the case; reviewed the hypotheses | Proposals for questions and hypotheses |
+| KPIs, data model, rules | Reviewed the proposed definitions and decided which to use | Proposals for the definitions; SQL, Python, DAX and Power Query code |
+| Conclusions | Reviewed the drafted findings and decided what to keep | Running the tests; drafts of the findings, worded as associations, not causes |
+| Reviews | Asked for the audits and decided which proposed fixes to apply | Running the audits and making the fixes |
 
 A separate AI tool also audited the code and documents. Each of its findings was checked before use: a median error in query `Q15` was corrected, while a filter proposed for `analytics.py` alone was rejected, because it would have broken the match with the SQL.
 

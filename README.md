@@ -68,7 +68,7 @@ This follows the GDPR principle of data minimisation: keep only what the questio
 
 ## How it was made
 
-The analyst chose the business question, reviewed the proposed KPIs, hypotheses and findings, and decided what to use. An AI assistant made the proposals, wrote the code and drafted the documentation. The main figures were checked with a second method. Roles, checks and mistakes found: `3_Data_Quality/How_the_Work_Was_Checked.md`.
+The analyst chose the business question, reviewed the KPIs, hypotheses and findings, and decided what to use, with an AI assistant for proposals, code and documentation drafts. The main figures were checked with a second method. Roles, checks and mistakes found: `3_Data_Quality/How_the_Work_Was_Checked.md`.
 
 ## What is in this folder
 
