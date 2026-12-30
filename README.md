@@ -4,6 +4,8 @@
 
 **A 174-store retail chain's revenue fell 9.6% between 2010 and 2021. This case study shows what lies behind the fall, which stores to review first, and how far the data can be trusted.**
 
+**A practice case on data that is not from a real company.**
+
 ![Interactive dashboard: revenue and transactions](1_Results/images/dashboard_overview.png)
 
 **Start here:** [`Business_Case.pdf`](1_Results/Business_Case.pdf) (4 pages), or the [interactive dashboard](1_Results/Dashboard_Interactive_Demo.html) in English and Czech (download the file and open it in a browser).
@@ -53,7 +55,7 @@ Details: `3_Data_Quality/Data_Quality_Report.md`.
 
 ## Limits
 
-- **The extract is probably a sample:** about one transaction per store per day, with no weekday or holiday pattern. Trends and shares are safer than store totals.
+- **The data is not from a real company,** so the results show the method, not a real market. It holds about one transaction per store per day, with no weekday or holiday pattern: trends and shares are safer than store totals.
 - **Associations, not causes:** the results show where to look. They do not prove why revenue fell.
 - **Real terms:** the −27.5% holds only if the recorded amounts are in current prices.
 - **Power BI:** the monitoring report is specified (model, DAX, Power Query, security) but not built. The access rules are tested in Python, not in Power BI.
@@ -72,7 +74,7 @@ Each folder answers one question.
 | `2_Analysis` | How was it computed? | `Analysis_Evidence.xlsx` (calculations, hypotheses, uncertainty), five SQL scripts, Python, tests, `run_sqlite.py` |
 | `3_Data_Quality` | Can the numbers be trusted? | `Data_Quality_Report.md` (start here), quality tracker, method audit, clarification questions, AI-augmented workflow and validation, `appendix/` (geodata, temporal audit) |
 | `4_BI_Model` | How is it built and run? | Data model, lineage, DAX, Power Query, security, data catalogue, KPI monitoring and roadmap; `README.md` is the build guide |
-| `5_Reference` | What went in, and what do the terms mean? | Terminology, data notes, CPI method and reference data (CSV); raw files are not included (personal data) |
+| `5_Reference` | What went in, and what do the terms mean? | Terminology, data notes, CPI method and reference data (CSV); raw files are not included (they hold names, e-mails and birth dates) |
 
 ## Reading paths
 

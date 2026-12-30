@@ -4,7 +4,7 @@
 
 **Audience** The owner of the retail source data.
 
-**Status** Stakeholder clarification step, documented as a method: 11 questions, each with the working assumption used and the effect if it differs. No answers exist; in an engagement the questions go to the data owner.
+**Status** Practice case: the data is not from a real company, so the questions show the step a real project would take. Stakeholder clarification step, documented as a method: 11 questions, each with the working assumption used and the effect if it differs. No answers exist; in an engagement the questions go to the data owner.
 
 Context: nine source files (787,422 rows in the transactions file, of which 4 dated 2023–2024 were excluded, leaving 787,418 transactions; amounts in CZK; continuous data 1 January 2010 to 9 October 2022; last complete month September 2022; comparison period 2010–2021) were analysed to find out why revenue declined. Where information was missing, a working assumption was made and used consistently. The order is by impact.
 

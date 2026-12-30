@@ -210,6 +210,7 @@ def main():
     )
 
     # where the decline sits: share of the net revenue change in the flagged stores (SQL Q16) and the scenario of Q15
+    # (the gap is printed as a check of the query only; it is not reported as a result)
     f, change = s[s.review], (s.rev21 - s.rev10).sum()
     print(
         f"flagged stores: {(f.rev21 - f.rev10).sum() / change:.0%} of the revenue decline, {f.rev10.sum() / s.rev10.sum():.0%} of 2010 revenue; "

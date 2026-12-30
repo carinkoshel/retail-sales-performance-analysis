@@ -51,7 +51,7 @@ The extract contains no impossible date, so this is a control gap and not a data
 - **Registration ages are implausible for 270 customers** (registered before age 15, the youngest at 6.8 years).
 - **The base-year comparison is safe:** every operating store trades in every month of the period, so 2010 and 2021 are full years for all stores.
 - **Transaction dates show no trading calendar.** On the 13 public holidays tested, stores above 200 m² recorded 1,961 transactions on 1,192 store-days, about 151 per day against 146 on ordinary days; weekdays are flat (index 0.99–1.01). Real stores would show closures and weekday patterns. Whether the area column is the sales area and whether the stores are exempt is unconfirmed, so this is a question for the data owner, not a finding against the stores.
-- **Volume is about one transaction per store per day** (0.98), so the extract may be a sample; levels per store should be read with care, trends and shares less so.
+- **Volume is about one transaction per store per day** (0.98), so the extract does not look like complete trading data; levels per store should be read with care, trends and shares less so.
 - **No leaver is recorded before 2014-01-17**, 1,477 days after the data begins, so headcount before 2014 is understated (history is survivor-only).
 
 ## 5. Ages are completed years

@@ -34,7 +34,7 @@ python run_sqlite.py --data ../5_Reference/Source_Data
 python python/analytics.py --data ../5_Reference/Source_Data
 ```
 
-The raw files are not in this folder (they contain personal data); copy them into `5_Reference/Source_Data/` first.
+The raw files are not in this folder (they hold names, e-mails and birth dates); copy them into `5_Reference/Source_Data/` first.
 
 ## Notes
 

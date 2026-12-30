@@ -1,5 +1,7 @@
 # Proč klesly tržby a kde začít: shrnutí pro vedení
 
+**Cvičný případ: data nepocházejí ze skutečné firmy.**
+
 Zaznamenané tržby řetězce klesly mezi lety 2010 a 2021 o 9,6 %. Ubylo transakcí (−9,5 %), jejich průměrná hodnota se nezměnila. Známí zákazníci neodešli, ale nakupovali méně často. Pokles má celý řetězec; 29 prodejen tvoří 13 % tržeb a 29 % poklesu.
 
 **Doporučení:** potvrdit cenovou bázi dat, posoudit 29 označených prodejen (nejdřív 20 z nich) a zároveň zjistit, proč stálí zákazníci nakupují méně často. Samotné posouzení prodejen by většinu poklesu neřešilo.
@@ -32,7 +34,7 @@ Kraje, sezónnost, dny v týdnu, otevírací doba ani skupiny zákazníků pokle
 
 - Před analýzou proběhlo 51 kontrol a 32 hodnocených pravidel (index kvality dat 94,8 %). Zaznamenáno bylo 38 problémů, 5 zůstává otevřených.
 - Zdrojem je devět souborů se 787 422 záznamy transakcí. Čtyři záznamy z let 2023–2024 byly vyřazeny, zbývá 787 418 transakcí. Souvislá data končí 9. 10. 2022, takže výsledky popisují toto období, ne současnost.
-- Na prodejnu a den připadá asi jedna transakce, data jsou tedy pravděpodobně vzorek. Trendy a podíly jsou spolehlivější než celkové tržby jednotlivých prodejen.
+- Data nepocházejí ze skutečné firmy, výsledky tedy ukazují postup, ne skutečný trh. Na prodejnu a den připadá asi jedna transakce a chybí týdenní i sváteční výkyvy. Trendy a podíly jsou spolehlivější než celkové tržby jednotlivých prodejen.
 - Zjištění jsou souvislosti, ne prokázané příčiny.
 - Monitorovací report v Power BI je navržen, ale není vytvořen.
 

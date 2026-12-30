@@ -289,7 +289,7 @@ en:{
   // Stores
   q_st:'Question 2 · Which stores should management review first?',
   st_h:'29 stores to review first: 13% of 2010 revenue, 29% of the decline',
-  st_sub:'<b>Rule:</b> a store is flagged when its 2021 revenue per m² is in the lowest quarter AND its 2010–2021 growth is at or below the median. The flag selects stores to look at; it does not prove poor performance. <b>The other 145 stores hold 71% of the decline</b>, so store reviews alone are not the whole answer. <b>Low growth is part of the rule:</b> with growth shuffled at random between stores, the same rule also gives about 29% (23–36%). The data is probably a sample (about one transaction per store per day), so revenue per m² compares stores with each other; it is not their full turnover.',
+  st_sub:'<b>Rule:</b> a store is flagged when its 2021 revenue per m² is in the lowest quarter AND its 2010–2021 growth is at or below the median. The flag selects stores to look at; it does not prove poor performance. <b>The other 145 stores hold 71% of the decline</b>, so store reviews alone are not the whole answer. <b>Low growth is part of the rule:</b> with growth shuffled at random between stores, the same rule also gives about 29% (23–36%). The data is not from a real company and holds only about one transaction per store per day, so revenue per m² compares stores with each other; it is not their full turnover.',
   v_quad:'Quadrant Matrix (Level × Trend)',v_map:'Geographic Map',
   qm_t:'Level vs Trend Matrix: 2021 Revenue per m² (X) vs Growth 2010–2021 (Y)',
   qm_s:(q,m)=>'<b>How to read:</b> Shaded bottom-left quadrant = Priority Review (≤ '+q+'/m² and growth ≤ '+m+'). Click any dot or table row to inspect the store on the right.',
@@ -308,7 +308,7 @@ en:{
   h_store:'Store',h_reg:'Region',h_area:'Area m²',h_rev:'Rev 2021',h_rpm:'Rev / m²',h_gr:'Growth',h_stf:'31 Dec 21 / Plan',h_rph:'Rev / Head',h_flg:'Flags',
   tg_r:'REVIEW',tg_s:'START HERE',tg_o:'OUTLIER',
   st_conf_note:(f,o)=>'<strong>Why all 29 are below their staffing plan:</strong> the plan follows floor area (r = +0.96), not revenue (r = −0.09), and flagged stores are larger (513 m² against 351 m² on average). Revenue per employee is similar: <strong>'+f+'</strong> in flagged stores, <strong>'+o+'</strong> in the others. This is an association; why the plan follows area is not known.',
-  st_kt:'Begin with the stores marked START HERE and check location, layout, local competition and staffing. Larger stores tend to have lower revenue per m², so for the others the flag may only reflect their size. If all 29 had declined like the median store, they would have earned about 3.1M more in 2021; the whole chain lost 19.4M.',
+  st_kt:'Begin with the stores marked START HERE and check location, layout, local competition and staffing. Larger stores tend to have lower revenue per m², so for the others the flag may only reflect their size.',
   // Customers
   q_cu:'Question 3 · Did the chain lose customers, or did they buy less often?',
   cu_h:(a,b)=>a+'% of transactions lack a customer ID; the +'+b+'% higher ATV with ID is likely selection bias',
@@ -359,7 +359,7 @@ en:{
   gv_geo_t:'Geodata & Sampling Caveats Verified in Audit',
   gv_geo_b:'<b>1) 9 Store Regions Fixed:</b> Coordinate checks confirmed <code>ObecKraj.csv</code> assigned 9 stores (5.3% of 2021 revenue) to the wrong region due to homonym towns; fixed via <code>Region_Corrections.csv</code> (confirmed with the official region boundaries: all 174 operating stores match; 858 of 21,000 tested addresses had a lookup region that differs from the boundary region, and 734 of 18,283 customers (4.0%) live at one of them; their regions are taken from the boundary file in the model).<br><b>2) Sample & Trading-Calendar Signal (T11/T12):</b> Extract averages <b>0.98 transactions/store/day</b> and shows 1,192 closed-holiday store-days (&gt;200 m², Act No. 223/2016 Coll.) with flat weekday index (0.99–1.01); extract completeness and the store-area definition are kept as assumptions (clarification questions 3 and 8).',
   gv_act_t:'Prioritised Management Action Plan (delivery roadmap: 4_BI_Model/KPI_Monitoring_Guide.md)',
-  gv_kt:'The checks removed known errors: decimal commas, former employees, out-of-period rows and nine wrong regions. They do not remove the open assumptions: the price basis and whether the extract is a sample. Confirm the price basis first.'
+  gv_kt:'The checks removed known errors: decimal commas, former employees, out-of-period rows and nine wrong regions. They do not remove the open assumptions: the price basis and whether the extract is complete. Confirm the price basis first.'
 },
 cs:{
   kk:'ANALÝZA MALOOBCHODNÍHO PRODEJE · SHRNUTÍ PRO VEDENÍ',
@@ -409,7 +409,7 @@ cs:{
   ov_kt_n:(c,rn)=>'Zaznamenané tržby se změnily o '+rn+' a počet transakcí o '+c+'. Známí zákazníci celého řetězce zůstali, ale nakupovali méně často: <button type="button" data-tab="customers">zobrazit zákazníky</button>.',
   q_st:'Otázka 2 · Které prodejny má vedení posoudit jako první?',
   st_h:'29 prodejen k posouzení jako první: 13 % tržeb roku 2010, 29 % poklesu',
-  st_sub:'<b>Pravidlo:</b> prodejna je označena, když jsou její tržby na m² v roce 2021 v nejnižší čtvrtině A ZÁROVEŇ její růst 2010–2021 nepřevyšuje medián. Označení vybírá prodejny k posouzení; neprokazuje špatný výkon. <b>Na zbylých 145 prodejen připadá 71 % poklesu</b>, takže samotné posouzení prodejen nestačí. <b>Nízký růst je součástí pravidla:</b> i při náhodném rozložení růstu mezi prodejny dává stejné pravidlo asi 29 % (23–36 %). Data jsou pravděpodobně vzorek (asi jedna transakce na prodejnu a den), proto tržby na m² slouží k porovnání prodejen, ne jako jejich skutečný obrat.',
+  st_sub:'<b>Pravidlo:</b> prodejna je označena, když jsou její tržby na m² v roce 2021 v nejnižší čtvrtině A ZÁROVEŇ její růst 2010–2021 nepřevyšuje medián. Označení vybírá prodejny k posouzení; neprokazuje špatný výkon. <b>Na zbylých 145 prodejen připadá 71 % poklesu</b>, takže samotné posouzení prodejen nestačí. <b>Nízký růst je součástí pravidla:</b> i při náhodném rozložení růstu mezi prodejny dává stejné pravidlo asi 29 % (23–36 %). Data nepocházejí ze skutečné firmy a na prodejnu a den připadá jen asi jedna transakce, proto tržby na m² slouží k porovnání prodejen, ne jako jejich skutečný obrat.',
   v_quad:'Kvadrantová matice (Úroveň × Trend)',v_map:'Geografická mapa',
   qm_t:'Matice úroveň vs trend: Tržby na m² (2021) vs Růst 2010–2021',
   qm_s:(q,m)=>'<b>Jak číst:</b> Podbarvený levý dolní kvadrant = Prioritní posouzení (≤ '+q+'/m² a růst ≤ '+m+'). Kliknutím na bod nebo řádek otevřete detail prodejny vpravo.',
@@ -428,7 +428,7 @@ cs:{
   h_store:'Prodejna',h_reg:'Kraj',h_area:'Plocha m²',h_rev:'Tržby 2021',h_rpm:'Tržby / m²',h_gr:'Růst',h_stf:'31. 12. 21 / Plán',h_rph:'Tržby / zam.',h_flg:'Příznaky',
   tg_r:'POSOUDIT',tg_s:'ZAČÍT ZDE',tg_o:'EXTRÉM',
   st_conf_note:(f,o)=>'<strong>Proč je všech 29 prodejen pod personálním plánem:</strong> plán sleduje plochu (r = +0,96), ne tržby (r = −0,09), a označené prodejny jsou větší (průměrně 513 m² oproti 351 m²). Tržby na zaměstnance jsou podobné: <strong>'+f+'</strong> v označených prodejnách, <strong>'+o+'</strong> v ostatních. Jde o souvislost; proč plán sleduje plochu, není známo.',
-  st_kt:'Začněte prodejnami s označením ZAČÍT ZDE a ověřte polohu, uspořádání, místní konkurenci a personál. Větší prodejny mívají nižší tržby na m², takže u ostatních může označení odrážet jen velikost. Kdyby všech 29 prodejen klesalo jako mediánová prodejna, měly by v roce 2021 tržby asi o 3,1M vyšší; celý řetězec ztratil 19,4M.',
+  st_kt:'Začněte prodejnami s označením ZAČÍT ZDE a ověřte polohu, uspořádání, místní konkurenci a personál. Větší prodejny mívají nižší tržby na m², takže u ostatních může označení odrážet jen velikost.',
   q_cu:'Otázka 3 · Ztratil řetězec zákazníky, nebo nakupovali méně často?',
   cu_h:(a,b)=>a+' % transakcí nemá ID zákazníka; o '+b+' % vyšší ATV s ID je zřejmě výběrové zkreslení',
   cu_sub:(tot,n)=>'<b>Rozsah a cenová báze:</b> '+tot+' transakcí v '+n+' prodejnách souhrnně za 2010–2021 v zaznamenaných částkách. Podíl anonymních transakcí je stabilní: 40,1–40,6 % každý rok a 37,9–41,9 % napříč prodejnami.',
@@ -476,7 +476,7 @@ cs:{
   gv_geo_t:'Ověřená omezení geodat a vzorkování v auditu',
   gv_geo_b:'<b>1) Opraveno 9 krajů prodejen:</b> Souřadnice odhalily, že <code>ObecKraj.csv</code> zařadilo 9 prodejen (5,3 % tržeb 2021) do jiného kraje kvůli shodným názvům obcí; opraveno tabulkou <code>Region_Corrections.csv</code> (potvrzeno oficiálními hranicemi krajů: všech 174 provozovaných prodejen sedí; u 858 z 21 000 testovaných adres se region z tabulky měst lišil od regionu podle hranic a bydlí na nich 734 z 18 283 zákazníků (4,0 %); v modelu se bere region z hraničního souboru).<br><b>2) Signál vzorkování a svátků (T11/T12):</b> Extrakt má v průměru <b>0,98 transakce/prodejnu/den</b> a vykazuje 1 192 transakčních dnů o zákonem uzavřených svátcích (&gt;200 m², zák. 223/2016 Sb.) při plochém rozložení v týdnu (0,99–1,01); úplnost výpisu a definice plochy zůstávají předpoklady (upřesňující otázky 3 a 8).',
   gv_act_t:'Prioritizovaný akční plán vedení (plán dodávky: 4_BI_Model/KPI_Monitoring_Guide.md)',
-  gv_kt:'Kontroly odstranily známé chyby: desetinné čárky, odešlé zaměstnance, řádky mimo období a devět chybných krajů. Neodstraňují otevřené předpoklady: cenovou bázi a to, zda je výpis jen vzorek. Nejdřív je třeba potvrdit cenovou bázi.'
+  gv_kt:'Kontroly odstranily známé chyby: desetinné čárky, odešlé zaměstnance, řádky mimo období a devět chybných krajů. Neodstraňují otevřené předpoklady: cenovou bázi a to, zda je výpis úplný. Nejdřív je třeba potvrdit cenovou bázi.'
 }};
 
 let lang='en';
@@ -502,7 +502,7 @@ const TERM={
   an:()=>c2('<b>OUTLIER</b><br>Growth or revenue per m² is unusually far from the other stores (robust z-score above 2.5). Check the data before drawing conclusions.','<b>EXTRÉM</b><br>Růst nebo tržby na m² jsou neobvykle daleko od ostatních prodejen (robustní z-skóre nad 2,5). Před závěrem ověřte data.'),
   stf:()=>c2('Active employees on 31 Dec 2021 against the planned number. The plan follows floor area, so a gap does not prove understaffing.','Aktivní zaměstnanci k 31. 12. 2021 oproti plánu. Plán sleduje plochu, takže rozdíl nedokazuje nedostatek personálu.'),
   rph:()=>c2('Revenue 2021 divided by active employees on 31 Dec 2021.','Tržby 2021 dělené počtem aktivních zaměstnanců k 31. 12. 2021.'),
-  rpm:()=>c2('Revenue 2021 divided by floor area. The data may be a sample, so use it to compare stores, not as full turnover.','Tržby 2021 dělené plochou prodejny. Data mohou být jen vzorek, proto slouží k porovnání prodejen, ne jako plný obrat.'),
+  rpm:()=>c2('Revenue 2021 divided by floor area. The data holds only about one transaction per store per day, so use it to compare stores, not as full turnover.','Tržby 2021 dělené plochou prodejny. Na prodejnu a den připadá v datech jen asi jedna transakce, proto slouží k porovnání prodejen, ne jako plný obrat.'),
   gr:()=>c2('Revenue 2021 against 2010.','Tržby 2021 oproti roku 2010.'),
   spk:()=>c2('Yearly revenue of the store. Each line has its own scale, so compare the shapes, not the heights.','Roční tržby prodejny. Každá čára má vlastní měřítko, porovnávejte tvar, ne výšku.'),
   r:()=>c2('<b>r</b> is a correlation between −1 and +1. Close to 0 means no clear relation. It does not show what causes what.','<b>r</b> je korelace od −1 do +1. Hodnota blízko 0 znamená žádný zřejmý vztah. Neukazuje, co je příčinou čeho.')
@@ -765,7 +765,7 @@ function renderOverview(){
 // Why the store is (not) on the list, what changed since 2010 and what to ask; the wording follows the same rule as the flag
 function storeWhy(s,defl){
   const R=st.real,q=R?NET.q25_real:NET.q25_nom,m=R?NET.medG_real:NET.medG_nom,g=R?s.gReal:s.gNom,rpm=s.rpmNom/defl,li=a=>`<ul class="why">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,h=x=>`<div class="wh">${x}</div>`;
-  const dC=s.rec[11]/s.rec[0]-1,v=R?s.revR:s.rev,dA=(v[11]/s.rec[11])/(v[0]/s.rec[0])-1,gap=v[0]*(1+m)-v[11],low=rpm<=q+1e-6,slow=g<=m+1e-9;
+  const dC=s.rec[11]/s.rec[0]-1,v=R?s.revR:s.rev,dA=(v[11]/s.rec[11])/(v[0]/s.rec[0])-1,low=rpm<=q+1e-6,slow=g<=m+1e-9;
   const a=[`${c2('Revenue per m²','Tržby na m²')} <b>${fmt(rpm)}</b>: ${low?c2('in the lowest quarter (limit ','v nejnižší čtvrtině (hranice '):c2('above the lowest quarter (limit ','nad nejnižší čtvrtinou (hranice ')}${fmt(q)})`,
     `${t('h_gr')} <b>${pct(g)}</b>: ${slow?c2('at or below the median (','nejvýše na mediánu ('):c2('above the median (','nad mediánem (')}${pct(m)})`];
   if(s.flag)a.push(s.start?c2('Total revenue is also low, so size does not explain it','Nízké jsou i celkové tržby, velikost to tedy nevysvětluje'):c2('Total revenue is not low, so floor area may be part of the reason','Celkové tržby nízké nejsou, část důvodu může být plocha'));
@@ -776,7 +776,7 @@ function storeWhy(s,defl){
     if(s.hc!==null&&s.hc<s.plan)ask.push(c2(`${s.hc} of ${s.plan} planned staff: is that too few for the workload, or is the plan too high for the revenue?`,`${s.hc} z ${s.plan} plánovaných zaměstnanců: je to málo na danou práci, nebo je plán vzhledem k tržbám příliš vysoký?`));
   }
   return h(s.flag?c2('Why it is on the list','Proč je na seznamu'):c2('Why it is not on the list','Proč není na seznamu'))+li(a)
-    +h(c2('What changed since 2010','Co se od roku 2010 změnilo'))+li([`${t('s_rec')} ${fmt(s.rec[0])} → ${fmt(s.rec[11])} (<b>${pct(dC)}</b>), ATV <b>${pct(dA)}</b>`].concat(gap>0&&s.flag?[`${c2('With median growth, 2021 revenue would be','S mediánovým růstem by tržby 2021 byly')} <b>${abbr(gap)}</b> ${c2('higher','vyšší')}`]:[]))
+    +h(c2('What changed since 2010','Co se od roku 2010 změnilo'))+li([`${t('s_rec')} ${fmt(s.rec[0])} → ${fmt(s.rec[11])} (<b>${pct(dC)}</b>), ATV <b>${pct(dA)}</b>`])
     +(ask.length?h(c2('Questions for the store','Otázky pro prodejnu'))+li(ask):'');
 }
 
@@ -1140,7 +1140,7 @@ function renderChrome(){
   renderScopeSelects();
   $('#badge').title=st.mode==='all'?'':c2('Show all stores','Zobrazit všechny prodejny');$('#badge').disabled=st.mode==='all';
   $('#badge').textContent=(st.mode==='all'?'':'✕ ')+(st.mode==='all'?t('b_all'):st.mode==='region'?t('b_reg',st.val):t('b_sto',(S.find(s=>String(s.id)===st.val)||{}).name));
-  $('#ctx').innerHTML=`<div>${c2('Period <b>2010–2021</b> · Headcount <b>31 Dec 2021</b> · Currency <b>CZK</b>','Období <b>2010–2021</b> · Personál <b>31. 12. 2021</b> · Měna <b>CZK</b>')}${info(t('ctx_base'))}</div><div class="ctx-right"><label${st.tab==='customers'||st.tab==='governance'?' hidden':''}><input type="checkbox" id="real" ${st.real?'checked':''}> ${t('price_toggle')}</label><button type="button" class="trust-pill" data-tab="governance">${t('trust_btn')}</button></div>`;
+  $('#ctx').innerHTML=`<div>${c2('Period <b>2010–2021</b> · Headcount <b>31 Dec 2021</b> · Currency <b>CZK</b> · <b>Practice case: not a real company</b>','Období <b>2010–2021</b> · Personál <b>31. 12. 2021</b> · Měna <b>CZK</b> · <b>Cvičný případ: nejde o skutečnou firmu</b>')}${info(t('ctx_base'))}</div><div class="ctx-right"><label${st.tab==='customers'||st.tab==='governance'?' hidden':''}><input type="checkbox" id="real" ${st.real?'checked':''}> ${t('price_toggle')}</label><button type="button" class="trust-pill" data-tab="governance">${t('trust_btn')}</button></div>`;
   $('#ft').innerHTML=lang==='cs'
     ?'Zdroj: 9 souborů CSV (787 422 řádků v <code>Uctenka.csv</code>, v modelu 787 418 transakcí, 174 provozovaných prodejen); kraje opraveny dle <code>Region_Corrections.csv</code>; reálné částky v cenách 2010 podle průměrné roční míry inflace ČSÚ (<a href="https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38-" target="_blank" rel="noopener">csu.gov.cz</a>; kontrola OECD FRED CPALTT01CZA657N).'
     :'Source: 9 CSV extract files (787,422 rows in <code>Uctenka.csv</code>, 787,418 transactions in the model, 174 operating stores); 9 store regions fixed via <code>Region_Corrections.csv</code>; real (2010 prices) deflated with the average annual consumer price inflation of the Czech Statistical Office (ČSÚ, <a href="https://csu.gov.cz/pak/prumerna-rocni-mira-inflace-v-cr-v-roce-2021-byla-38-" target="_blank" rel="noopener">csu.gov.cz</a>; cross-checked with OECD FRED CPALTT01CZA657N).';

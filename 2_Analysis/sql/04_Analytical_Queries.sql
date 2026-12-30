@@ -177,6 +177,7 @@ WHERE c.region <> 'Unknown' AND f.transaction_date BETWEEN (SELECT first_month |
 -- Q15 Opportunity size: how much more the flagged stores would have earned in 2021 if their revenue had changed since 2010
 -- like the median store. Scenario, not a forecast: it says nothing about why the gap exists or whether it can be closed.
 -- Growth is used instead of revenue per m2, because revenue per m2 largely mirrors store area.
+-- Not reported as a result: with growth shuffled at random between stores, the same rule gives a gap of about the same size.
 SELECT COUNT(*) AS flagged_stores,
        ROUND(SUM(rev_2021), 0)                                    AS revenue_2021,
        ROUND(SUM(rev_2010 * (1 + median_growth)), 0)              AS revenue_2021_at_median_growth,
